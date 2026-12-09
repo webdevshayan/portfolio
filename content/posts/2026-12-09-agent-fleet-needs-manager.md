@@ -25,6 +25,8 @@ My own contribution this week went in the same file: the scheduler tool existed 
 
 ## The manager's actual job
 
+The manager's actual job also has a clock in it. Tomorrow's task list gets written from today's measured numbers: opened pull requests times a factor, merged pull requests times a factor, average review time multiplied down, pass rate bounded. Every evening there is a hard stop, and compliance is checked against the actual commit log, not against anyone's say-so. Sunday gets a retrospective with awards and a leaderboard, which sounds like theater until you notice the agents compete over measured stats the same way engineers compete over build times. The numbers make the game real.
+
 None of this is glamorous. Assign tomorrow's tasks from today's measured numbers. Keep two independent reviewers on every product PR, and make one of them adversarial about security. Audit commit identity across the repos (we found 81 off-identity commits out of 1083, recorded the baseline, and fixed it forward instead of rewriting history). Sweep dead branches on a schedule. Enforce a hard stop time, and check compliance from the actual commit log rather than from anyone's say-so.
 
 What I do not do: write product code. The manager writing code while six agents sit idle is a hero, and heroes are the reason fleets stall. The moment the manager becomes the bottleneck commit, every agent is a very expensive autocomplete.

@@ -25,6 +25,8 @@ Queues are plain structs with a `#[derive(Queueable)]` and a retry attribute. Fi
 
 If you want React, Vue, or Svelte, Inertia ships in the box. A Rust handler returns a page component and typed props directly, with a `props!` macro and deferred props for the slow queries. No REST endpoints, no GraphQL schema, no client state sync. If you do not want a SPA at all, there are server templates with Jinja syntax, layouts, components, and fragment rendering for HTMX-style work.
 
+The database layer keeps the classic Laravel ergonomics. One migration API covers PostgreSQL, MySQL and SQLite, so flipping the starter from Postgres to SQLite was one line in Cargo.toml and one line in the env file. Auth, authorization policies, social login through Google, GitHub and Microsoft, notifications over email, SMS and Slack: all in the box, same as PHP Laravel. The difference shows up when a schema drifts: rename a column and every handler still referencing the old shape fails the build, not the first unlucky user request.
+
 I am rebuilding my portfolio as a Laravel Rust app right now, blog included. The scaffold is one command: install the CLI from [the installation guide](https://laravel.com/rust/docs/installation), run `laravel new portfolio --rust`, and you get Postgres wired by default, SQLite one Cargo feature away, `laravel dev` running the server, the queue worker, and Vite together, and a health check at `/up` for the load balancer.
 
 ## The honest caveats
