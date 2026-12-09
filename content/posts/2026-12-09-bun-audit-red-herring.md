@@ -35,4 +35,6 @@ Local gates must match CI exactly, tool for tool, flag for flag. Our local gates
 
 Dependency bumps for real CVEs outrank audit exit codes. Merge the lockfile, ship the patch, and treat scanner noise as inventory rather than verdict.
 
+One more rule, learned the hard way with an agent fleet: whatever story explains the red X first gets repeated louder and louder. Agents, like tired humans, pattern-match the scariest word in a log and build a narrative around it. The fix is boring and structural: the first response to any red check is the job log itself, line by line, before anyone writes a single sentence about root cause. My fleet's runbooks now say it explicitly, and the review gate rejects any diagnosis that does not link the log line it is based on.
+
 bun audit exited 1 the whole time and told us nothing. The lint log told us everything in one read. Keep the signal, delete the theater, and when the build is red, read before you theorize.
