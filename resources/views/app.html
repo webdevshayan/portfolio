@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Shayan Ali: full-stack engineer and AI agent fleet manager. Entityflow, agentic operating systems, and a Laravel Rust portfolio with a daily blog.">
+        <meta name="theme-color" content="#09090b">
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|jetbrains-mono:400,500">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+        <script>
+            // Theme before first paint: stored preference wins, otherwise dark.
+            (function () {
+                var theme = 'dark';
+                try { theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+                document.documentElement.dataset.theme = theme;
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', theme === 'light' ? '#fafafa' : '#09090b');
+            })();
+        </script>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Shayan Ali",
+                "jobTitle": "Full-stack engineer and AI agent fleet manager",
+                "email": "mailto:webdevshayan@gmail.com",
+                "sameAs": ["https://github.com/webdevshayan"]
+            }
+        </script>
+
+        {{ vite_react_refresh() }}
+        {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
+        {{ inertia_head }}
+    </head>
+    <body class="antialiased">
+        {{ inertia }}
+    </body>
+</html>

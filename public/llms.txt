@@ -1,0 +1,26 @@
+# Shayan Ali
+
+Full-stack engineer and AI agent fleet manager. Six coding agents under
+management, one skills registry of 119 agent skills, public repos for the
+work: entityflow (AI-native CRM), agentic-restaurant-os, agentic-commerce-os,
+agent-droid (Android agent runtime), skills (the registry), portfolio (this
+site, a Laravel Rust app with a file-backed blog).
+
+## Site
+
+- Stack: Laravel Rust (Axum + Tokio), Inertia React, TypeScript, Tailwind v4.
+- Blog: markdown files in content/posts, rendered server-side with comrak.
+- Motion: deterministic only. No Math.random anywhere; scramble order is
+  seeded, preloader counts by rAF, reduced-motion users get opacity-only.
+
+## Key routes
+
+- / : home, stats, work, stack, contact
+- /blog : post index
+- /blog/{slug} : rendered post
+- /up : health check
+
+## Contact
+
+webdevshayan@gmail.com
+https://github.com/webdevshayan

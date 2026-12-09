@@ -1,0 +1,26 @@
+name: Daily queue
+
+on:
+    schedule:
+        - cron: '45 4 * * *'
+    workflow_dispatch:
+
+permissions:
+    issues: write
+    contents: read
+
+jobs:
+    open-daily-issue:
+        name: Open the daily duty issue
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - name: Open the daily blog + portfolio + profile duty issue
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  TODAY=$(date -u +%F)
+                  gh issue create \
+                    --repo "$GITHUB_REPOSITORY" \
+                    --title "Daily duty ($TODAY): minimum 3 blog posts + portfolio/profile update" \
+                    --body "Standing order from POLICY section 9 of webdevshayan/agents-db. Minimum 3 blog posts today, AI or frameworks only, Theo/Primeagen voice, read skills/house-style/references/ai-tells.md first, zero em dash and en dash in every published file. Posts land in content/posts/YYYY-MM-DD-slug.md. Portfolio and profile get a real, measured update the same shift. Log the day in agents-db targets/blog-log.md. Runbook: runbooks/daily-blog-duty.md in agents-db."
