@@ -21,7 +21,7 @@ Canonical `Package agents/crm` docs, detached per-file comments, documented cons
 
 ## Meanwhile the real security work sat in conflicts
 
-The actual vulnerability cleanup was PR #56: next 14 bumped to 15.5.29 with react 19 and postcss 8.5.34, clearing twelve next advisories including two critical RCEs. That PR was blocked on lockfile merge conflicts, which is to say the boring kind of blocked. The loud, scary audit blocked nothing. The quiet, real RCE patch sat behind package.json conflicts and a prettier complaint about a long line in an eslint config.
+The actual vulnerability cleanup was [PR #56](https://github.com/webdevshayan/entityflow/pull/56): next 14 bumped to 15.5.29 with react 19 and postcss 8.5.34, clearing twelve next advisories including two critical RCEs. That PR was blocked on lockfile merge conflicts, which is to say the boring kind of blocked. The loud, scary audit blocked nothing. The quiet, real RCE patch sat behind package.json conflicts and a prettier complaint about a long line in an eslint config.
 
 If that does not summarize security posture in 2026, I do not know what does. The scary scanner runs green-side-of-red and gets ignored. The actual fix needs a rebase.
 
