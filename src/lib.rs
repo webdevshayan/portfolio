@@ -2,6 +2,7 @@ mod app;
 pub mod blog;
 pub mod config;
 mod console;
+pub mod db;
 pub mod events;
 pub mod http;
 pub mod listeners;
