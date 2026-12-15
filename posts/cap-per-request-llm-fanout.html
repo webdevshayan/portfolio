@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>one resolve request could fire 124,750 paid LLM calls — Shayan Ali</title>
+<meta name="description" content="Twelve duplicate leads measured 66 adjudications in a failing test. At 500 leads the math says 124,750. The fix is a per-request budget, fail closed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#1B1E28',
+          surface: '#232735',
+          'surface-2': '#2D3244',
+          ink: '#E4F0FB',
+          'ink-2': '#D0D6EC',
+          'ink-3': '#A6ACCD',
+          muted: '#8E95B8',
+          line: '#30364A',
+          'line-2': '#434B66',
+          accent: '#5DE4C7',
+          'accent-btn': '#5DE4C7',
+          'on-accent': '#0B1917',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          sans: ['Ubuntu', 'system-ui', 'sans-serif'],
+          mono: ['"Space Mono"', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+
+  :root {
+    --bg: #1B1E28;
+    --surface: #232735;
+    --surface-2: #2D3244;
+    --ink: #E4F0FB;
+    --muted: #8E95B8;
+    --line: #30364A;
+    --line-2: #434B66;
+    --accent: #5DE4C7;
+    --accent-btn: #5DE4C7;
+    --accent-hover: #4AD3B6;
+    --on-accent: #0B1917;
+  }
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: 'Ubuntu', system-ui, sans-serif; overflow-x: hidden; }
+  .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.025em; }
+  .font-mono { font-family: 'Space Mono', monospace; font-feature-settings: "tnum"; }
+  ::selection { background: var(--accent-btn); color: var(--on-accent); }
+
+  /* Subtle tactical scanlines */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #ffffff 2px, #ffffff 3px);
+    mix-blend-mode: overlay;
+  }
+
+  /* Dot matrix hero backdrop */
+  .dot-grid {
+    background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+  }
+
+  /* HUD Panel & Corner Brackets */
+  .hud-panel {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .hud-panel::before, .hud-panel::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--accent);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  /* Chamfered gaming buttons */
+  .btn-hud-primary {
+    background: var(--accent-btn);
+    color: var(--on-accent);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 20px -6px var(--accent-btn);
+  }
+  .btn-hud-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px -4px var(--accent);
+  }
+  .btn-hud-secondary {
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-hud-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Bento project card */
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+  .bento-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  .status-dot {
+    animation: pulse-dot 2.2s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .copy-feedback { opacity: 0; transition: opacity 0.25s ease; }
+  .copy-feedback.show { opacity: 1; }
+
+  /* Article body typography */
+  .article-body { font-size: 1rem; line-height: 1.75; }
+  .article-body p { margin-bottom: 1.25rem; color: #D0D6EC; overflow-wrap: break-word; }
+  .article-body h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; color: #E4F0FB; margin: 2.5rem 0 1rem; }
+  .article-body h2::before { content: '// '; color: #5DE4C7; font-family: 'Space Mono', monospace; font-size: 0.85rem; }
+  .article-body h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 1.15rem; color: #E4F0FB; margin: 2rem 0 0.75rem; }
+  .article-body a { color: #5DE4C7; text-decoration: underline; text-decoration-color: #434B66; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .article-body a:hover { text-decoration-color: #5DE4C7; color: #4AD3B6; }
+  .article-body code { font-family: 'Space Mono', monospace; font-size: 0.82em; background: #2D3244; border: 1px solid #30364A; padding: 0.15em 0.4em; color: #E4F0FB; word-break: break-word; }
+  .article-body pre { background: #1B1E28; border: 1px solid #30364A; padding: 1rem 1.25rem; overflow-x: auto; margin: 0 0 1.5rem; line-height: 1.6; }
+  .article-body pre code { background: transparent; border: 0; padding: 0; font-size: 0.82rem; color: #D0D6EC; white-space: pre; word-break: normal; overflow-wrap: normal; }
+  .article-body ul, .article-body ol { margin: 0 0 1.25rem 1.25rem; color: #D0D6EC; }
+  .article-body ul { list-style: square; }
+  .article-body ul li::marker { color: #5DE4C7; }
+  .article-body ol { list-style: decimal; }
+  .article-body ol li::marker { color: #5DE4C7; font-family: 'Space Mono', monospace; font-size: 0.85em; }
+  .article-body li { margin-bottom: 0.5rem; }
+  .article-body strong { color: #E4F0FB; font-weight: 600; }
+  .article-body blockquote { border-left: 2px solid #5DE4C7; padding-left: 1rem; color: #A6ACCD; font-style: italic; margin: 0 0 1.5rem; }
+  .article-body hr { border-color: #30364A; margin: 2rem 0; }
+  .article-body img { max-width: 100%; height: auto; }
+
+</style>
+</head>
+<body class="relative antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
+<header class="sticky top-0 z-50 backdrop-blur-md bg-bg/90 border-b border-line">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
+    <a href="../index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+      <div class="w-9 h-9 shrink-0 border border-accent text-accent flex items-center justify-center font-display font-bold text-base group-hover:bg-accent-btn group-hover:border-accent-btn group-hover:text-on-accent transition-colors">SA</div>
+      <div class="flex flex-col min-w-0">
+        <span class="font-display font-bold text-sm text-ink leading-none truncate">SHAYAN ALI</span>
+        <span class="font-mono text-[11px] sm:text-xs text-muted mt-0.5 truncate">FLEET_CMD // 2026</span>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-wider">
+      <a href="../index.html#work" class="text-ink-3 hover:text-accent transition-colors">01.Work</a>
+      <a href="../index.html#stack" class="text-ink-3 hover:text-accent transition-colors">02.Stack</a>
+      <a href="../index.html#claude" class="text-ink-3 hover:text-accent transition-colors">03.Claude</a>
+      <a href="../posts.html" class="text-accent transition-colors">04.Notes</a>
+      <a href="../index.html#contact" class="text-ink-3 hover:text-accent transition-colors">05.Contact</a>
+    </nav>
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 border border-line-2 bg-surface">
+        <span class="w-2 h-2 rounded-full bg-accent status-dot shrink-0"></span>
+        <span class="font-mono text-[11px] sm:text-xs text-ink-2 whitespace-nowrap"><span class="hidden sm:inline">CLAUDE CODE · </span>OPEN TO WORK</span>
+      </div>
+      <button id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" class="md:hidden w-9 h-9 border border-line-2 bg-surface flex items-center justify-center text-ink-2 hover:border-accent hover:text-accent transition-colors">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="hidden md:hidden border-t border-line bg-bg/95 px-4 py-3 font-mono text-xs uppercase tracking-wider">
+    <div class="grid grid-cols-2 gap-2">
+      <a href="../index.html#work" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">01.Work</a>
+      <a href="../index.html#stack" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">02.Stack</a>
+      <a href="../index.html#claude" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">03.Claude</a>
+      <a href="../posts.html" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-accent transition-colors">04.Notes</a>
+      <a href="../index.html#contact" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors col-span-2">05.Contact</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <article class="py-12 sm:py-16 lg:py-20">
+    <div class="max-w-[760px] mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-4 font-mono text-xs mb-8">
+        <a href="../posts.html" class="text-accent uppercase tracking-wider hover:underline shrink-0">← All dispatches</a>
+        <span class="text-muted">POST_05 / 08</span>
+      </div>
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 border border-line-2 bg-surface font-mono text-[11px] sm:text-xs text-accent uppercase tracking-widest mb-5">
+        <span>FLEET BLOG</span>
+        <span class="text-line-2">/</span>
+        <span class="text-ink-3">4 MIN READ · 844 WORDS</span>
+      </div>
+      <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight mb-6 break-words">"one resolve request could fire 124,750 paid LLM calls"</h1>
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-muted mb-6">
+        <span class="text-accent">2026-12-10</span>
+        <span>·</span>
+        <span>BY SHAYAN ALI</span>
+      </div>
+      <div class="flex flex-wrap gap-2 pb-8 mb-10 border-b border-line"><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">go</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">llm</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">rate-limiting</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">cost-control</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">backend</span></div>
+      <div class="article-body">
+<p>The dedup feature in <a href="https://github.com/webdevshayan/entityflow">entityflow</a> asks an LLM whether two CRM leads are the same company. One pair, one chat completion, paid on the user's own key. That price per call is small. The problem is the shape above it: for every group of similar leads, the pipeline checks every pair. Twelve leads in one block measured 66 adjudications in a failing test I wrote this week. At 500 leads, 500 times 499 divided by 2, the bill is 124,750 calls. One request. One user. <a href="https://github.com/webdevshayan/entityflow/pull/73">PR #73</a> closes that hole, and the way it closes it is the point of this post.</p>
+<h2>The math nobody ran</h2>
+<p>The clustering stage groups leads by normalized name, pre-scores every pair with a cheap string similarity, and sends the pairs above 0.8 to the model. Pre-scoring is free. Adjudication is not. The loop over a block of n leads costs n times n minus 1 over 2 model calls, and nothing in the old code put a ceiling on n. The per-tenant rate limiter from issue <a href="https://github.com/webdevshayan/entityflow/issues/64">#64</a> allows 10 resolve requests per minute per tenant. At 10 requests times 124,750 calls, the limiter was counting the bullets while the gun fired 1.2 million shots.</p>
+<p>I pinned the pathology first. The test in <a href="https://github.com/webdevshayan/entityflow/blob/b1/issue-39-cluster-budget/apps/api/resolve/cluster_budget_test.go">cluster_budget_test.go</a> seeds twelve leads named "Acme Corp" and counts provider calls. Against the old code it measured 66. The test failed with that number in the output, which is exactly what a failing test is for: it names the bug in a sentence a reviewer can check.</p>
+<h2>A rate limit was never going to catch this</h2>
+<p>A rate limit counts requests. The cost here lives inside one request, in its fan-out. Those are different axes, and covering one says nothing about the other. So the fix adds a budget in the unit the money actually spends: adjudications.</p>
+<p>The rule is fail closed. The pipeline collects every candidate pair, and if the pool is bigger than the per-request budget of 60, it returns a typed error before the first provider call. The response is a 429 with the limit and the candidate count in the body. Zero calls spent, because a partial answer would be worse than an error here. A resolve request that only got through half its pairs would still return 200 with entities that look complete, and a dedup UI built on it would show the user a clean list while half the duplicates stayed merged. Failed loud beats finished wrong.</p>
+<p>The same PR fixes the second instance of the identical hole, one package over. The CSV import wrote row by row, so a store failure on row 200 answered 500 while rows 1 through 199 stayed in the tenant's list. The RED test measured exactly that: one row persisted past a 500. Imports now go through one <a href="https://pkg.go.dev/database/sql#DB.BeginTx">atomic batch</a> or nothing. Validation failures were already all-or-nothing before the first write; the fix extends that guarantee to store failures mid-write, which is the only failure class that actually corrupted state.</p>
+<h2>Top-K with a stable tie-break</h2>
+<p>The per-block cap takes the 20 highest-similarity pairs. Ordering matters for something beyond cost: the result must be deterministic, so tests and reviews can reproduce it. Pairs sort by score descending with <a href="https://pkg.go.dev/sort#SliceStable">a stable sort</a>, which keeps equal scores in their original order, so the lowest-index pairs win a tie and the same input always adjudicates the same pairs. Twelve identical names still merge the same four leads every run. The cap changes how much the pipeline spends, never which leads it can reach on a small request.</p>
+<h2>Bounded concurrency without order bugs</h2>
+<p>Parallelizing a paid fan-out is the obvious next step and the obvious place to introduce races. The version that shipped keeps it boring. A fixed pool of four workers pulls pair indexes off a channel, each verdict lands in its own slot, and the union pass that assembles entities runs after the workers finish, sequentially, in one goroutine. No shared mutation, no lock needed, and the race detector stays quiet. When a provider call fails, the handler calls cancel on a <a href="https://pkg.go.dev/context#WithCancel">derived context</a>, so queued jobs drain without spending while in-flight calls finish. One failure costs one call, and everything behind it costs zero.</p>
+<h2>What to budget next</h2>
+<p>The general shape is worth stealing: a rate limit bounds how often a client can knock, and it says nothing about what one knock sets in motion. Wherever one request fans out into paid work, model calls, rows written, emails sent, that fan-out needs a budget in its own unit, enforced before the first unit of spend. <a href="https://sqlite.org/lang_transaction.html">SQLite's own docs</a> make the same argument from the storage side: errors mid-transaction can force a rollback of the whole thing, which is the database telling you partial writes were never a promise it made.</p>
+<p>The test that guards this costs nothing to run. Seed a block, count the calls, assert the ceiling. If the number that comes back is bigger than the product can afford, the test just told you, before your users' keys did.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="laravel-rust-monolith-compiler.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">← OLDER</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"Laravel Rust: the monolith just got a compiler"</div></a><a href="min-w-0-90px-overflow.html" class="bento-card p-5 sm:p-7 min-w-0 group sm:text-right"><div class="font-mono text-xs text-muted mb-3">NEWER →</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"min-w-0 and the 90px overflow dev mode never showed"</div></a></div>
+    </div>
+  </article>
+</main>
+<footer class="border-t border-line py-6 sm:py-8 bg-bg">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 font-mono text-[11px] sm:text-xs text-muted text-center sm:text-left">
+    <span>© 2026 SHAYAN ALI · ALL RIGHTS MEASURED</span>
+    <span>CLAUDE CODE WORKFLOW · STATIC BUILD · MEASURED SHIPPING</span>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileNav.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+    mobileNav.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>
+</body>
+</html>

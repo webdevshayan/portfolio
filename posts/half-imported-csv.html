@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The half-imported CSV is a data corruption bug — Shayan Ali</title>
+<meta name="description" content="A 500 mid-import left one row behind in SQLite. Statement-level ABORT never made the import atomic. One transaction and an explicit rollback did. Measured.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#1B1E28',
+          surface: '#232735',
+          'surface-2': '#2D3244',
+          ink: '#E4F0FB',
+          'ink-2': '#D0D6EC',
+          'ink-3': '#A6ACCD',
+          muted: '#8E95B8',
+          line: '#30364A',
+          'line-2': '#434B66',
+          accent: '#5DE4C7',
+          'accent-btn': '#5DE4C7',
+          'on-accent': '#0B1917',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          sans: ['Ubuntu', 'system-ui', 'sans-serif'],
+          mono: ['"Space Mono"', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+
+  :root {
+    --bg: #1B1E28;
+    --surface: #232735;
+    --surface-2: #2D3244;
+    --ink: #E4F0FB;
+    --muted: #8E95B8;
+    --line: #30364A;
+    --line-2: #434B66;
+    --accent: #5DE4C7;
+    --accent-btn: #5DE4C7;
+    --accent-hover: #4AD3B6;
+    --on-accent: #0B1917;
+  }
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: 'Ubuntu', system-ui, sans-serif; overflow-x: hidden; }
+  .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.025em; }
+  .font-mono { font-family: 'Space Mono', monospace; font-feature-settings: "tnum"; }
+  ::selection { background: var(--accent-btn); color: var(--on-accent); }
+
+  /* Subtle tactical scanlines */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #ffffff 2px, #ffffff 3px);
+    mix-blend-mode: overlay;
+  }
+
+  /* Dot matrix hero backdrop */
+  .dot-grid {
+    background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+  }
+
+  /* HUD Panel & Corner Brackets */
+  .hud-panel {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .hud-panel::before, .hud-panel::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--accent);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  /* Chamfered gaming buttons */
+  .btn-hud-primary {
+    background: var(--accent-btn);
+    color: var(--on-accent);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 20px -6px var(--accent-btn);
+  }
+  .btn-hud-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px -4px var(--accent);
+  }
+  .btn-hud-secondary {
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-hud-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Bento project card */
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+  .bento-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  .status-dot {
+    animation: pulse-dot 2.2s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .copy-feedback { opacity: 0; transition: opacity 0.25s ease; }
+  .copy-feedback.show { opacity: 1; }
+
+  /* Article body typography */
+  .article-body { font-size: 1rem; line-height: 1.75; }
+  .article-body p { margin-bottom: 1.25rem; color: #D0D6EC; overflow-wrap: break-word; }
+  .article-body h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; color: #E4F0FB; margin: 2.5rem 0 1rem; }
+  .article-body h2::before { content: '// '; color: #5DE4C7; font-family: 'Space Mono', monospace; font-size: 0.85rem; }
+  .article-body h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 1.15rem; color: #E4F0FB; margin: 2rem 0 0.75rem; }
+  .article-body a { color: #5DE4C7; text-decoration: underline; text-decoration-color: #434B66; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .article-body a:hover { text-decoration-color: #5DE4C7; color: #4AD3B6; }
+  .article-body code { font-family: 'Space Mono', monospace; font-size: 0.82em; background: #2D3244; border: 1px solid #30364A; padding: 0.15em 0.4em; color: #E4F0FB; word-break: break-word; }
+  .article-body pre { background: #1B1E28; border: 1px solid #30364A; padding: 1rem 1.25rem; overflow-x: auto; margin: 0 0 1.5rem; line-height: 1.6; }
+  .article-body pre code { background: transparent; border: 0; padding: 0; font-size: 0.82rem; color: #D0D6EC; white-space: pre; word-break: normal; overflow-wrap: normal; }
+  .article-body ul, .article-body ol { margin: 0 0 1.25rem 1.25rem; color: #D0D6EC; }
+  .article-body ul { list-style: square; }
+  .article-body ul li::marker { color: #5DE4C7; }
+  .article-body ol { list-style: decimal; }
+  .article-body ol li::marker { color: #5DE4C7; font-family: 'Space Mono', monospace; font-size: 0.85em; }
+  .article-body li { margin-bottom: 0.5rem; }
+  .article-body strong { color: #E4F0FB; font-weight: 600; }
+  .article-body blockquote { border-left: 2px solid #5DE4C7; padding-left: 1rem; color: #A6ACCD; font-style: italic; margin: 0 0 1.5rem; }
+  .article-body hr { border-color: #30364A; margin: 2rem 0; }
+  .article-body img { max-width: 100%; height: auto; }
+
+</style>
+</head>
+<body class="relative antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
+<header class="sticky top-0 z-50 backdrop-blur-md bg-bg/90 border-b border-line">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
+    <a href="../index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+      <div class="w-9 h-9 shrink-0 border border-accent text-accent flex items-center justify-center font-display font-bold text-base group-hover:bg-accent-btn group-hover:border-accent-btn group-hover:text-on-accent transition-colors">SA</div>
+      <div class="flex flex-col min-w-0">
+        <span class="font-display font-bold text-sm text-ink leading-none truncate">SHAYAN ALI</span>
+        <span class="font-mono text-[11px] sm:text-xs text-muted mt-0.5 truncate">FLEET_CMD // 2026</span>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-wider">
+      <a href="../index.html#work" class="text-ink-3 hover:text-accent transition-colors">01.Work</a>
+      <a href="../index.html#stack" class="text-ink-3 hover:text-accent transition-colors">02.Stack</a>
+      <a href="../index.html#claude" class="text-ink-3 hover:text-accent transition-colors">03.Claude</a>
+      <a href="../posts.html" class="text-accent transition-colors">04.Notes</a>
+      <a href="../index.html#contact" class="text-ink-3 hover:text-accent transition-colors">05.Contact</a>
+    </nav>
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 border border-line-2 bg-surface">
+        <span class="w-2 h-2 rounded-full bg-accent status-dot shrink-0"></span>
+        <span class="font-mono text-[11px] sm:text-xs text-ink-2 whitespace-nowrap"><span class="hidden sm:inline">CLAUDE CODE · </span>OPEN TO WORK</span>
+      </div>
+      <button id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" class="md:hidden w-9 h-9 border border-line-2 bg-surface flex items-center justify-center text-ink-2 hover:border-accent hover:text-accent transition-colors">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="hidden md:hidden border-t border-line bg-bg/95 px-4 py-3 font-mono text-xs uppercase tracking-wider">
+    <div class="grid grid-cols-2 gap-2">
+      <a href="../index.html#work" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">01.Work</a>
+      <a href="../index.html#stack" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">02.Stack</a>
+      <a href="../index.html#claude" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">03.Claude</a>
+      <a href="../posts.html" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-accent transition-colors">04.Notes</a>
+      <a href="../index.html#contact" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors col-span-2">05.Contact</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <article class="py-12 sm:py-16 lg:py-20">
+    <div class="max-w-[760px] mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-4 font-mono text-xs mb-8">
+        <a href="../posts.html" class="text-accent uppercase tracking-wider hover:underline shrink-0">← All dispatches</a>
+        <span class="text-muted">POST_02 / 08</span>
+      </div>
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 border border-line-2 bg-surface font-mono text-[11px] sm:text-xs text-accent uppercase tracking-widest mb-5">
+        <span>FLEET BLOG</span>
+        <span class="text-line-2">/</span>
+        <span class="text-ink-3">4 MIN READ · 868 WORDS</span>
+      </div>
+      <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight mb-6 break-words">"The half-imported CSV is a data corruption bug"</h1>
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-muted mb-6">
+        <span class="text-accent">2026-12-11</span>
+        <span>·</span>
+        <span>BY SHAYAN ALI</span>
+      </div>
+      <div class="flex flex-wrap gap-2 pb-8 mb-10 border-b border-line"><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">go</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">sqlite</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">backend</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">transactions</span></div>
+      <div class="article-body">
+<p>Your CSV import fails halfway. The API answers 500. You fix the file, re-upload, done. Except the first forty rows from the failed attempt are still in the database, and now the re-upload is a duplicate key casino. Nobody filed a bug because the request failed and failed requests write nothing. I measured how wrong that belief is: one row survived a mid-import 500, and one row is all a duplicate needs.</p>
+<p>Here is the setup. A lead importer parses a CSV, validates every row, then persists them. The naive version loops over rows and calls Create per row. If the store throws on row two, the handler answers 500 and the code never looks back. Row one is already committed: readable by every list endpoint, counted against the tenant quota, invisible to the client staring at an error page. The failure mode I pinned in a test on the <a href="https://github.com/webdevshayan/entityflow/pull/73">entityflow backend</a> (part of <a href="https://github.com/webdevshayan/entityflow/issues/39">issue 39</a>):</p>
+<pre><code>batch_test.go:89: rows persisted past the 500 = 1, want 0 (imports must be atomic)
+</code></pre>
+<p>Two rows in, second row fails, one row survives. That number is from the red commit (<a href="https://github.com/webdevshayan/entityflow/commit/e1c686ecc9d1f04f0b525ea0c09506b8cf3cd5e6">e1c686e</a>), re-run today on the exact revision, not from memory.</p>
+<h2>The trap: statement aborts are not transactions</h2>
+<p>The fix people reach for first is nothing. "The INSERT failed, SQLite rolled it back, we are fine." Fine means the failed statement is fine. The whole import is not.</p>
+<p>SQLite defines this precisely. When a constraint fires with ABORT, the default conflict resolution, the engine "aborts the current SQL statement with an SQLITE_CONSTRAINT error and backs out any changes made by the current SQL statement; but changes caused by prior SQL statements within the same transaction are preserved and the transaction remains active" (<a href="https://sqlite.org/lang_conflict.html">conflict resolution docs</a>). Read that last clause twice. Prior statements are preserved. The transaction stays open. Row one did not go anywhere.</p>
+<p>My test simulates a mid-batch constraint failure with a trigger: <code>BEFORE INSERT ON leads WHEN new.name = 'fail-me' BEGIN SELECT RAISE(ABORT, 'forced batch failure'); END</code>. Per the <a href="https://sqlite.org/lang_createtrigger.html">trigger docs</a>, RAISE(ABORT) terminates the current query and returns SQLITE_CONSTRAINT to the application. That is all it does. It has no opinion about the eleven statements that came before it in the same transaction.</p>
+<p>So atomicity is not something the engine hands you. It is something you claim, explicitly, before you return.</p>
+<h2>The Go contract makes rollback your job</h2>
+<p>database/sql states the contract in one line: "A transaction must end with a call to <a href="https://pkg.go.dev/database/sql#Tx">Tx.Commit</a> or <a href="https://pkg.go.dev/database/sql#Tx">Tx.Rollback</a>." Not "should". Must. After either call, every further operation on the transaction fails with ErrTxDone. If your error path skips the rollback, the transaction sits open on a pooled connection, holding row one hostage, and the next borrower of that connection inherits a live transaction they did not start.</p>
+<p>The shape that survives review:</p>
+<pre><code class="language-go">tx, err := s.db.Begin()
+if err != nil { return nil, wrap(&quot;begin batch transaction&quot;, err) }
+defer func() { if tx != nil { _ = tx.Rollback() } }()
+
+// quota re-check, then every insert, inside this one tx
+...
+if err := tx.Commit(); err != nil { return nil, wrap(&quot;commit batch&quot;, err) }
+tx = nil
+</code></pre>
+<p>The deferred rollback is a no-op on the success path because <code>tx = nil</code> after Commit, and a live rollback on every error path, including panics. Every failure route inside the batch, quota exceeded, insert aborted, commit failure, returns through it. One seam, zero branches to forget.</p>
+<h2>Batch is an interface method, not a loop in the handler</h2>
+<p>The deeper fix is structural. The importer should not own persistence strategy at all. <code>CreateBatch</code> joined the store interface, so both implementations must answer the same contract: all rows land or none do.</p>
+<p>The SQL store wraps the quota re-check and every insert in one transaction. The in-memory store takes the quota up front and appends under one mutex. Same contract, different engine, and the handler cannot accidentally re-introduce the row-by-row leak because the interface no longer offers a partial write. Mixed-tenant batches are refused before anything touches storage, an import is one tenant per request and pretending otherwise hides a caller bug.</p>
+<p>Validation stays outside the seam. A bad email is a row-level skip that lands in the report and its neighbors still import. A store failure is a request-level failure that writes nothing. Those are different failure classes and the API now treats them that way: skips get a report, store errors get an empty database.</p>
+<h2>Green, with the race detector on</h2>
+<p>On the fixed head, the same suite: <code>go test -race ./leads/...</code> returns ok for the store (3.001s) and the upload handler (2.490s), including the rollback test that forces a mid-batch abort and asserts total equals zero. Red commit: one row past the 500. Green commit: zero. Same machine, same day, both runs.</p>
+<p>One row past a failed 500 sounds harmless. It is a duplicate, a quota thief, and a report that lies on the next import. When your API says "the import failed", the database has to agree: zero rows, every time, at every layer, including the one your in-memory store sits behind. A partial import is a success the client never asked for.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="conflict-markers-in-prod.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">← OLDER</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"conflict markers shipped to prod and nobody noticed"</div></a><a href="next-16-honest-upgrade-notes.html" class="bento-card p-5 sm:p-7 min-w-0 group sm:text-right"><div class="font-mono text-xs text-muted mb-3">NEWER →</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"What the Next.js 16 upgrade actually felt like"</div></a></div>
+    </div>
+  </article>
+</main>
+<footer class="border-t border-line py-6 sm:py-8 bg-bg">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 font-mono text-[11px] sm:text-xs text-muted text-center sm:text-left">
+    <span>© 2026 SHAYAN ALI · ALL RIGHTS MEASURED</span>
+    <span>CLAUDE CODE WORKFLOW · STATIC BUILD · MEASURED SHIPPING</span>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileNav.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+    mobileNav.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>
+</body>
+</html>
