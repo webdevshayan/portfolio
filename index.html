@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Design — Poimandres</title>
+<meta name="description" content="Full-stack engineer and AI agent fleet manager. I build AI-native products and run a six-agent fleet that ships them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#1B1E28',
+          surface: '#232735',
+          'surface-2': '#2D3244',
+          ink: '#E4F0FB',
+          'ink-2': '#D0D6EC',
+          'ink-3': '#A6ACCD',
+          muted: '#8E95B8',
+          line: '#30364A',
+          'line-2': '#434B66',
+          accent: '#5DE4C7',
+          'accent-btn': '#5DE4C7',
+          'on-accent': '#0B1917',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          sans: ['Ubuntu', 'system-ui', 'sans-serif'],
+          mono: ['"Space Mono"', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+    --bg: #1B1E28;
+    --surface: #232735;
+    --surface-2: #2D3244;
+    --ink: #E4F0FB;
+    --muted: #8E95B8;
+    --line: #30364A;
+    --line-2: #434B66;
+    --accent: #5DE4C7;
+    --accent-btn: #5DE4C7;
+    --accent-hover: #4AD3B6;
+    --on-accent: #0B1917;
+  }
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: 'Ubuntu', system-ui, sans-serif; overflow-x: hidden; }
+  .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.025em; }
+  .font-mono { font-family: 'Space Mono', monospace; font-feature-settings: "tnum"; }
+  ::selection { background: var(--accent-btn); color: var(--on-accent); }
+
+  /* Subtle tactical scanlines */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #ffffff 2px, #ffffff 3px);
+    mix-blend-mode: overlay;
+  }
+
+  /* Dot matrix hero backdrop */
+  .dot-grid {
+    background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+  }
+
+  /* HUD Panel & Corner Brackets */
+  .hud-panel {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .hud-panel::before, .hud-panel::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--accent);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  /* Chamfered gaming buttons */
+  .btn-hud-primary {
+    background: var(--accent-btn);
+    color: var(--on-accent);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 20px -6px var(--accent-btn);
+  }
+  .btn-hud-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px -4px var(--accent);
+  }
+  .btn-hud-secondary {
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-hud-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Bento project card */
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+  .bento-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  .status-dot {
+    animation: pulse-dot 2.2s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .copy-feedback { opacity: 0; transition: opacity 0.25s ease; }
+  .copy-feedback.show { opacity: 1; }
+</style>
+</head>
+<body class="relative antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
+
+<!-- Command Bar -->
+<header class="sticky top-0 z-50 backdrop-blur-md bg-bg/90 border-b border-line">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 border border-accent text-accent flex items-center justify-center font-display font-bold text-base group-hover:bg-accent-btn group-hover:border-accent-btn group-hover:text-on-accent transition-colors">SA</div>
+      <div class="flex flex-col">
+        <span class="font-display font-bold text-sm text-ink leading-none">SHAYAN ALI</span>
+        <span class="font-mono text-xs text-muted mt-0.5">FLEET_CMD // 2026</span>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-wider">
+      <a href="#work" class="text-ink-3 hover:text-accent transition-colors">01.Work</a>
+      <a href="#stack" class="text-ink-3 hover:text-accent transition-colors">02.Stack</a>
+      <a href="#writing" class="text-ink-3 hover:text-accent transition-colors">03.Notes</a>
+      <a href="#contact" class="text-ink-3 hover:text-accent transition-colors">04.Contact</a>
+    </nav>
+    <div class="flex items-center gap-2.5 px-3.5 py-1.5 border border-line-2 bg-surface">
+      <span class="w-2 h-2 rounded-full bg-accent status-dot"></span>
+      <span class="font-mono text-xs text-ink-2">6 AGENTS · OPEN TO WORK</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Asymmetric Command Hero -->
+  <section id="top" class="relative overflow-hidden border-b border-line">
+    <div class="absolute inset-0 dot-grid opacity-50 pointer-events-none"></div>
+    <div class="relative max-w-[1280px] mx-auto px-6 lg:px-10 py-16 lg:py-24">
+      <div class="grid grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left: Identity & Pitch -->
+        <div class="col-span-12 lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 border border-line-2 bg-surface font-mono text-xs text-accent uppercase tracking-widest mb-6">
+            <span>SYS_PROFILE</span>
+            <span class="text-line-2">/</span>
+            <span class="text-ink-3">LARAVEL RUST · TOKIO</span>
+          </div>
+          <h1 class="font-display font-extrabold text-6xl sm:text-7xl lg:text-8xl leading-none text-ink mb-6">
+            Shayan <span class="text-accent italic">Ali</span>
+          </h1>
+          <p class="font-mono text-sm uppercase tracking-wider text-muted mb-5">
+            Full-stack engineer &amp; AI agent fleet manager
+          </p>
+          <p class="text-base lg:text-lg text-ink-2 leading-relaxed max-w-xl mb-8">
+            I build AI-native products and run a six-agent fleet that ships them: reviews, verdicts, lessons files, measured numbers. Zero runtime magic—just a compiler checking every query.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#work" class="btn-hud-primary inline-flex items-center gap-2.5 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider">
+              Inspect Shipped Systems
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.5"/></svg>
+            </a>
+            <a href="#writing" class="btn-hud-secondary inline-flex items-center gap-2 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+              Read Field Notes
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Live Fleet Telemetry Console -->
+        <div class="col-span-12 lg:col-span-5">
+          <div class="hud-panel p-6 lg:p-7">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-line">
+              <span class="font-mono text-xs uppercase tracking-widest text-accent">FLEET TELEMETRY</span>
+              <span class="font-mono text-xs text-muted">2026-12-09</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="p-4 bg-bg border border-line">
+                <div class="font-display font-bold text-4xl text-accent leading-none">6</div>
+                <div class="font-mono text-xs text-muted uppercase mt-2">Agents Active</div>
+              </div>
+              <div class="p-4 bg-bg border border-line">
+                <div class="font-display font-bold text-4xl text-ink leading-none">119</div>
+                <div class="font-mono text-xs text-muted uppercase mt-2">Registry Skills</div>
+              </div>
+              <div class="p-4 bg-bg border border-line">
+                <div class="font-display font-bold text-4xl text-ink leading-none">184</div>
+                <div class="font-mono text-xs text-muted uppercase mt-2">PRs Opened</div>
+              </div>
+              <div class="p-4 bg-bg border border-line">
+                <div class="font-display font-bold text-4xl text-accent leading-none">168</div>
+                <div class="font-mono text-xs text-muted uppercase mt-2">PRs Merged</div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-line">
+              <div class="flex items-center justify-between font-mono text-xs text-muted mb-3">
+                <span>MERGE_RATE</span>
+                <span class="text-ink font-semibold">91.3% DETERMINISTIC</span>
+              </div>
+              <div class="w-full h-1.5 bg-bg border border-line overflow-hidden">
+                <div class="h-full bg-accent" style="width: 91.3%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 // Bento Project Grid -->
+  <section id="work" class="py-16 lg:py-24 border-b border-line">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-accent mb-2">01 // SHIPPED SYSTEMS</div>
+          <h2 class="font-display font-bold text-4xl lg:text-5xl text-ink leading-tight">
+            Measured in <span class="text-accent italic">production</span>.
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-muted max-w-xs">Six selected repositories from the fleet registry with verified telemetry.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a href="#" class="bento-card p-7 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-accent">SYS_01</span>
+              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors">entityflow</h3>
+            <p class="text-sm text-ink-3 leading-relaxed mb-6">AI-native CRM with an agentic layer: deterministic follow-up tasks, per-tenant scoping, and contract tests.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Go</span>
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Next.js</span>
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">CI</span>
+          </div>
+        </a>
+
+        <a href="#" class="bento-card p-7 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-accent">SYS_02</span>
+              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors">agentic-restaurant-os</h3>
+            <p class="text-sm text-ink-3 leading-relaxed mb-6">Restaurant operations run by agents: orders, kitchen routing, and staff flows on one operating system.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">AI agents</span>
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Automation</span>
+          </div>
+        </a>
+
+        <a href="#" class="bento-card p-7 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-accent">SYS_03</span>
+              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors">agentic-commerce-os</h3>
+            <p class="text-sm text-ink-3 leading-relaxed mb-6">Commerce operations with agents in the loop, orchestrating everything from catalog to fulfillment.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">AI agents</span>
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Automation</span>
+          </div>
+        </a>
+
+        <a href="#" class="bento-card p-7 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-accent">SYS_04</span>
+              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors">agent-droid</h3>
+            <p class="text-sm text-ink-3 leading-relaxed mb-6">Agent runtime for Android devices: per-launch token minting, handshake auth, and zero ADB required.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Android</span>
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Agents</span>
+          </div>
+        </a>
+
+        <a href="#" class="bento-card p-7 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-accent">SYS_05</span>
+              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors">skills</h3>
+            <p class="text-sm text-ink-3 leading-relaxed mb-6">The fleet skills registry: 119 curated agent skills with a strict sync contract every agent reads.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Markdown</span>
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Registry</span>
+          </div>
+        </a>
+
+        <a href="#" class="bento-card p-7 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-accent">SYS_06</span>
+              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors">portfolio</h3>
+            <p class="text-sm text-ink-3 leading-relaxed mb-6">This site: Laravel Rust, Inertia React, deterministic animation, and a file-backed blog engine.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Rust</span>
+            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">React</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 // Tech Stack Matrix -->
+  <section id="stack" class="py-16 lg:py-24 bg-surface border-b border-line">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10">
+      <div class="mb-12">
+        <div class="font-mono text-xs uppercase tracking-widest text-accent mb-2">02 // LOADOUT</div>
+        <h2 class="font-display font-bold text-4xl lg:text-5xl text-ink leading-tight">
+          Tools the fleet <span class="text-accent italic">commits with</span>.
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="hud-panel p-6 bg-bg">
+          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-4">Systems &amp; Core</div>
+          <ul class="space-y-2.5 font-display font-semibold text-lg text-ink">
+            <li>Rust</li>
+            <li>Tokio</li>
+            <li>Axum</li>
+            <li>Laravel Rust</li>
+            <li>Go</li>
+          </ul>
+        </div>
+        <div class="hud-panel p-6 bg-bg">
+          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-4">Frontend &amp; UI</div>
+          <ul class="space-y-2.5 font-display font-semibold text-lg text-ink">
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>Inertia</li>
+            <li>Next.js</li>
+            <li>Tailwind CSS</li>
+          </ul>
+        </div>
+        <div class="hud-panel p-6 bg-bg">
+          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-4">Data &amp; Storage</div>
+          <ul class="space-y-2.5 font-display font-semibold text-lg text-ink">
+            <li>PostgreSQL</li>
+            <li>SQLite</li>
+            <li>Compile-time SQL</li>
+          </ul>
+        </div>
+        <div class="hud-panel p-6 bg-bg">
+          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-4">Runtime &amp; CI</div>
+          <ul class="space-y-2.5 font-display font-semibold text-lg text-ink">
+            <li>bun</li>
+            <li>GitHub Actions</li>
+            <li>6-Agent Fleet</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 // Field Notes -->
+  <section id="writing" class="py-16 lg:py-24 border-b border-line">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-accent mb-2">03 // FIELD NOTES</div>
+          <h2 class="font-display font-bold text-4xl lg:text-5xl text-ink leading-tight">
+            Latest <span class="text-accent italic">dispatches</span>.
+          </h2>
+        </div>
+        <a href="#" class="font-mono text-xs uppercase tracking-wider text-accent hover:underline">All Posts →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bento-card p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
+              <span class="text-accent">2026-12-11</span>
+              <span>POST_01</span>
+            </div>
+            <h3 class="font-display font-bold text-xl lg:text-2xl text-ink leading-snug mb-3">"The half-imported CSV is a data corruption bug"</h3>
+            <p class="text-sm text-ink-3 leading-relaxed mb-6">A 500 mid-import left one row behind in SQLite. Statement-level atomicity fixes it.</p>
+          </div>
+          <div class="font-mono text-xs text-muted pt-4 border-t border-line">SQLite · Data integrity</div>
+        </article>
+
+        <article class="bento-card p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
+              <span class="text-accent">2026-12-11</span>
+              <span>POST_02</span>
+            </div>
+            <h3 class="font-display font-bold text-xl lg:text-2xl text-ink leading-snug mb-3">"conflict markers shipped to prod and nobody noticed"</h3>
+            <p class="text-sm text-ink-3 leading-relaxed mb-6">A big commit shipped unresolved git conflict markers to 13 live pages.</p>
+          </div>
+          <div class="font-mono text-xs text-muted pt-4 border-t border-line">Git · CI</div>
+        </article>
+
+        <article class="bento-card p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
+              <span class="text-accent">2026-12-10</span>
+              <span>POST_03</span>
+            </div>
+            <h3 class="font-display font-bold text-xl lg:text-2xl text-ink leading-snug mb-3">"min-w-0 and the 90px overflow dev mode never showed"</h3>
+            <p class="text-sm text-ink-3 leading-relaxed mb-6">A 28-combination viewport audit found a 90px horizontal overflow on production.</p>
+          </div>
+          <div class="font-mono text-xs text-muted pt-4 border-t border-line">CSS · Tailwind</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 // Contact Command -->
+  <section id="contact" class="py-16 lg:py-24 bg-surface">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10">
+      <div class="hud-panel p-8 lg:p-12 bg-bg">
+        <div class="grid grid-cols-12 gap-8 items-center">
+          <div class="col-span-12 lg:col-span-8">
+            <div class="font-mono text-xs uppercase tracking-widest text-accent mb-3">04 // OPEN CHANNEL</div>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-ink leading-none mb-6">
+              Have something <span class="text-accent italic">ambitious</span>?
+            </h2>
+            <div class="flex flex-wrap items-center gap-4">
+              <button id="copyEmail" class="btn-hud-primary inline-flex items-center gap-3 px-6 py-3.5 font-mono text-sm font-semibold">
+                webdevshayan@gmail.com
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <span id="copyFeedback" class="copy-feedback font-mono text-xs text-accent">COPIED TO CLIPBOARD</span>
+            </div>
+          </div>
+          <div class="col-span-12 lg:col-span-4 space-y-4 font-mono text-xs border-t lg:border-t-0 lg:border-l border-line pt-6 lg:pt-0 lg:pl-8">
+            <div class="flex justify-between">
+              <span class="text-muted">GITHUB</span>
+              <a href="#" class="text-ink hover:text-accent">entityflow ↗</a>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted">STATUS</span>
+              <span class="text-accent">OPEN TO WORK</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted">LOCATION</span>
+              <span class="text-ink">REMOTE / UTC+5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line py-8 bg-bg">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 font-mono text-xs text-muted">
+    <span>© 2026 SHAYAN ALI · ALL RIGHTS MEASURED</span>
+    <span>BUILT WITH LARAVEL RUST ON TOKIO · DETERMINISTIC BUILD</span>
+  </div>
+</footer>
+
+<script>
+  const copyBtn = document.getElementById('copyEmail');
+  const feedback = document.getElementById('copyFeedback');
+  if (copyBtn && feedback) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('webdevshayan@gmail.com');
+      } catch (e) {
+        const temp = document.createElement('input');
+        temp.value = 'webdevshayan@gmail.com';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      feedback.classList.add('show');
+      setTimeout(() => feedback.classList.remove('show'), 2200);
+    });
+  }
+</script>
+</body>
+</html>
