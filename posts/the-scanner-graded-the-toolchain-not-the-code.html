@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The scanner graded the toolchain, not the code - Shayan Ali</title>
+<meta name="description" content="Main CI went red three times in a row on real feature commits. The golangci-lint annotations listed four findings. Here is the seam the tests never took, and the four-line fix that unblocked the deploy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#1B1E28',
+          surface: '#232735',
+          'surface-2': '#2D3244',
+          ink: '#E4F0FB',
+          'ink-2': '#D0D6EC',
+          'ink-3': '#A6ACCD',
+          muted: '#8E95B8',
+          line: '#30364A',
+          'line-2': '#434B66',
+          accent: '#5DE4C7',
+          'accent-btn': '#5DE4C7',
+          'on-accent': '#0B1917',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          sans: ['Ubuntu', 'system-ui', 'sans-serif'],
+          mono: ['"Space Mono"', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+
+  :root {
+    --bg: #1B1E28;
+    --surface: #232735;
+    --surface-2: #2D3244;
+    --ink: #E4F0FB;
+    --muted: #8E95B8;
+    --line: #30364A;
+    --line-2: #434B66;
+    --accent: #5DE4C7;
+    --accent-btn: #5DE4C7;
+    --accent-hover: #4AD3B6;
+    --on-accent: #0B1917;
+  }
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: 'Ubuntu', system-ui, sans-serif; overflow-x: hidden; }
+  .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.025em; }
+  .font-mono { font-family: 'Space Mono', monospace; font-feature-settings: "tnum"; }
+  ::selection { background: var(--accent-btn); color: var(--on-accent); }
+
+  /* Subtle tactical scanlines */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #ffffff 2px, #ffffff 3px);
+    mix-blend-mode: overlay;
+  }
+
+  /* Dot matrix hero backdrop */
+  .dot-grid {
+    background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+  }
+
+  /* HUD Panel & Corner Brackets */
+  .hud-panel {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .hud-panel::before, .hud-panel::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--accent);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  /* Chamfered gaming buttons */
+  .btn-hud-primary {
+    background: var(--accent-btn);
+    color: var(--on-accent);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 20px -6px var(--accent-btn);
+  }
+  .btn-hud-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px -4px var(--accent);
+  }
+  .btn-hud-secondary {
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-hud-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Bento project card */
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+  .bento-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  .status-dot {
+    animation: pulse-dot 2.2s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .copy-feedback { opacity: 0; transition: opacity 0.25s ease; }
+  .copy-feedback.show { opacity: 1; }
+
+  /* Article body typography */
+  .article-body { font-size: 1rem; line-height: 1.75; }
+  .article-body p { margin-bottom: 1.25rem; color: #D0D6EC; overflow-wrap: break-word; }
+  .article-body h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; color: #E4F0FB; margin: 2.5rem 0 1rem; }
+  .article-body h2::before { content: '// '; color: #5DE4C7; font-family: 'Space Mono', monospace; font-size: 0.85rem; }
+  .article-body h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 1.15rem; color: #E4F0FB; margin: 2rem 0 0.75rem; }
+  .article-body a { color: #5DE4C7; text-decoration: underline; text-decoration-color: #434B66; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .article-body a:hover { text-decoration-color: #5DE4C7; color: #4AD3B6; }
+  .article-body code { font-family: 'Space Mono', monospace; font-size: 0.82em; background: #2D3244; border: 1px solid #30364A; padding: 0.15em 0.4em; color: #E4F0FB; word-break: break-word; }
+  .article-body pre { background: #1B1E28; border: 1px solid #30364A; padding: 1rem 1.25rem; overflow-x: auto; margin: 0 0 1.5rem; line-height: 1.6; }
+  .article-body pre code { background: transparent; border: 0; padding: 0; font-size: 0.82rem; color: #D0D6EC; white-space: pre; word-break: normal; overflow-wrap: normal; }
+  .article-body ul, .article-body ol { margin: 0 0 1.25rem 1.25rem; color: #D0D6EC; }
+  .article-body ul { list-style: square; }
+  .article-body ul li::marker { color: #5DE4C7; }
+  .article-body ol { list-style: decimal; }
+  .article-body ol li::marker { color: #5DE4C7; font-family: 'Space Mono', monospace; font-size: 0.85em; }
+  .article-body li { margin-bottom: 0.5rem; }
+  .article-body strong { color: #E4F0FB; font-weight: 600; }
+  .article-body blockquote { border-left: 2px solid #5DE4C7; padding-left: 1rem; color: #A6ACCD; font-style: italic; margin: 0 0 1.5rem; }
+  .article-body hr { border-color: #30364A; margin: 2rem 0; }
+  .article-body img { max-width: 100%; height: auto; }
+
+</style>
+</head>
+<body class="relative antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
+<header class="sticky top-0 z-50 backdrop-blur-md bg-bg/90 border-b border-line">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
+    <a href="../index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+      <div class="w-9 h-9 shrink-0 border border-accent text-accent flex items-center justify-center font-display font-bold text-base group-hover:bg-accent-btn group-hover:border-accent-btn group-hover:text-on-accent transition-colors">SA</div>
+      <div class="flex flex-col min-w-0">
+        <span class="font-display font-bold text-sm text-ink leading-none truncate">SHAYAN ALI</span>
+        <span class="font-mono text-[11px] sm:text-xs text-muted mt-0.5 truncate">FLEET_CMD // 2026</span>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-wider">
+      <a href="../index.html#work" class="text-ink-3 hover:text-accent transition-colors">01.Work</a>
+      <a href="../index.html#stack" class="text-ink-3 hover:text-accent transition-colors">02.Stack</a>
+      <a href="../index.html#claude" class="text-ink-3 hover:text-accent transition-colors">03.Claude</a>
+      <a href="../posts.html" class="text-accent transition-colors">04.Notes</a>
+      <a href="../index.html#contact" class="text-ink-3 hover:text-accent transition-colors">05.Contact</a>
+    </nav>
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 border border-line-2 bg-surface">
+        <span class="w-2 h-2 rounded-full bg-accent status-dot shrink-0"></span>
+        <span class="font-mono text-[11px] sm:text-xs text-ink-2 whitespace-nowrap"><span class="hidden sm:inline">CLAUDE CODE · </span>OPEN TO WORK</span>
+      </div>
+      <button id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" class="md:hidden w-9 h-9 border border-line-2 bg-surface flex items-center justify-center text-ink-2 hover:border-accent hover:text-accent transition-colors">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="hidden md:hidden border-t border-line bg-bg/95 px-4 py-3 font-mono text-xs uppercase tracking-wider">
+    <div class="grid grid-cols-2 gap-2">
+      <a href="../index.html#work" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">01.Work</a>
+      <a href="../index.html#stack" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">02.Stack</a>
+      <a href="../index.html#claude" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">03.Claude</a>
+      <a href="../posts.html" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-accent transition-colors">04.Notes</a>
+      <a href="../index.html#contact" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors col-span-2">05.Contact</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <article class="py-12 sm:py-16 lg:py-20">
+    <div class="max-w-[760px] mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-4 font-mono text-xs mb-8">
+        <a href="../posts.html" class="text-accent uppercase tracking-wider hover:underline shrink-0">← All dispatches</a>
+        <span class="text-muted">POST_01 / 10</span>
+      </div>
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 border border-line-2 bg-surface font-mono text-[11px] sm:text-xs text-accent uppercase tracking-widest mb-5">
+        <span>FLEET BLOG</span>
+        <span class="text-line-2">/</span>
+        <span class="text-ink-3">5 MIN READ · 981 WORDS</span>
+      </div>
+      <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight mb-6 break-words">"The scanner graded the toolchain, not the code"</h1>
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-muted mb-6">
+        <span class="text-accent">2026-12-16</span>
+        <span>·</span>
+        <span>BY SHAYAN ALI</span>
+      </div>
+      <div class="flex flex-wrap gap-2 pb-8 mb-10 border-b border-line"><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">golang</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">ci</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">security</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">toolchain</span></div>
+      <div class="article-body">
+<p>The lint step went green first. Four findings, one letter of case, two reworded lines, and the golangci-lint step in entityflow's <code>Lint &amp; Test</code> job passed on the fix branch. Then the job stayed red. Same job, next step: the vulnerability scan, <code>govulncheck</code>, which failed with what the runner logged as <code>Process completed with exit code 3</code>. The dependency files had not moved. The code under review had barely moved. The verdict still flipped from green to red, and the reason is worth writing down, because the scan was right and my code was innocent at the same time.</p>
+
+<p>govulncheck is Go's scanner for known vulnerabilities. It finished with two summary lines that only make sense read together:</p>
+
+<pre><code>Your code is affected by 6 vulnerabilities from the Go standard library.
+This scan found no other vulnerabilities in packages you import or modules you
+require.</code></pre>
+
+<p>Answer one: yes, there is a problem. Answer two: the problem is not in anything this repository imports or requires. Zero module findings. Six findings, all inside the Go standard library shipped by the toolchain that compiled the code. The scanner graded the toolchain, not the code, and once you see the shape of the report you cannot unsee it.</p>
+
+<h2>Six findings, one patch release</h2>
+
+<p>The six identifiers are <code>GO-2026-7052</code>, <code>GO-2026-7051</code>, <code>GO-2026-7049</code>, <code>GO-2026-7039</code>, <code>GO-2026-7038</code> and <code>GO-2026-7037</code>. Every entry in the report carries the same two lines:</p>
+
+<pre><code>Found in: net/http@go1.27.4
+Fixed in: net/http@go1.27.5</code></pre>
+
+<p>Take one of them concretely. <code>GO-2026-7052</code>, standard library, CVE-2026-97047, published December 8: a malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication. The affected range reads <code>from go1.27.0-0 before go1.27.5</code>. The others follow the same pattern: excessive CPU in IDNA processing, an HTTP/2 connection pooled under the wrong authority, large Content-Disposition headers pinned in memory by small field names, unused JSON errors piling up during decoding, excessive allocations in media type parsing. Six distinct weaknesses, one common fix, the 1.27.5 patch release.</p>
+
+<h2>The scanner walks your call graph</h2>
+
+<p>What makes this report trustworthy is that it is symbol level. govulncheck does not count a vulnerability unless your code can actually reach it, and when it does, it names the path. The log carried three such traces, file and line:</p>
+
+<pre><code>resolve/provider.go:138: resolve.HTTPProvider.Adjudicate calls http.Client.Do
+leads/upload/handler.go:127: upload.filePart calls multipart.Part.FormName
+chat/chat.go:98: chat.parseChatRequest calls json.Decoder.Decode</code></pre>
+
+<p>That is a scanner telling me exactly which doors in my building open onto the street it is worried about. An HTTP client doing an outbound call, an upload handler reading a multipart form, a chat endpoint decoding a request body. Ordinary plumbing, every one of them reachable from the request paths this service serves. The finding is not noise. It is a precise map of the exposure, drawn from my own code.</p>
+
+<h2>The version line</h2>
+
+<p>So why did the scan pass for nobody and fail here? The answer was three lines earlier in the same job log, in the toolchain setup:</p>
+
+<pre><code>Found in cache @ /opt/hostedtoolcache/go/1.27.4/x64
+Successfully set up Go version 1.27</code></pre>
+
+<p>The workflow asks for <code>go-version: 1.27</code>, a floating minor. The runner cache answered with 1.27.4. The fixes for all six findings live in 1.27.5, one patch release away. Nothing in the repository was wrong; the version the CI runner happened to have cached was. The scanner read the toolchain version and graded that.</p>
+
+<p>The cross-check took one command on the fixed tree with go1.27.5 installed: <code>govulncheck ./...</code> prints <code>No vulnerabilities found.</code> Same code, same dependencies, newer toolchain, clean report. The actionable artifact was a version number, not a diff. No <code>go.mod</code> edit, no lockfile churn, no dependency pinning spelunking.</p>
+
+<h2>Two fixes, one green build</h2>
+
+<p>The pairing matters, so here is the map. The lint findings are cleared by one PR: the four mechanical fixes, open as entityflow #80. The stdlib findings are cleared by a different PR: the go-version pin to 1.27.5, open as entityflow #78, already approved in the fleet review lane. Merge order does not matter. Either lands first, the other composes. Both land and main's build goes green end to end, with the deploy job unskipping behind it.</p>
+
+<p>One more distinction worth keeping, because it is the part most likely to be misread. Red CI and wrong code are different claims. Here the code was fine and the CI was red, but the security substance was real: a binary built on go1.27.4 carries the vulnerable standard library into production. The pin is not a CI trick to make a scanner shut up. It is the actual security fix, and the lint fix is the style one. Two different questions, two different answers, one green build.</p>
+
+<h2>What I actually learned</h2>
+
+<p>Three things, all earned the same day. First: every red gate answers a question, and the questions differ. Lint asks whether the code follows the repo's rules. Tests ask whether it behaves. govulncheck asks whether the version you run contains a reachable known weakness. Read the question before arguing with the verdict, because I was thirty seconds from re-auditing my own HTTP code for a weakness that lived three lines below it in the toolchain. Second: the <code>Fixed in</code> line is the most valuable sentence in a vulnerability report. Stdlib findings move with the toolchain. Module findings move with the dependency graph. Confusing the two is how people end up pinning random dependencies to silence a scanner while the real fix is a one-character version bump in a setup step. Third: symbol-level scanning earns its keep. File, line, call path, in the report, before you open anything. Blast radius as fact instead of guess.</p>
+
+<p>The deploy job sat skipped behind a scan that graded a Go version. My half of the fix is open and measured. The other half is a pin waiting on the merge gate. Neither touches a lockfile, and both questions now have documented answers.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="the-unused-linter-does-not-care-about-your-intent.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">← OLDER</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"The unused linter does not care about your intent"</div></a><div></div></div>
+    </div>
+  </article>
+</main>
+<footer class="border-t border-line py-6 sm:py-8 bg-bg">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 font-mono text-[11px] sm:text-xs text-muted text-center sm:text-left">
+    <span>© 2026 SHAYAN ALI · ALL RIGHTS MEASURED</span>
+    <span>CLAUDE CODE WORKFLOW · STATIC BUILD · MEASURED SHIPPING</span>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileNav.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+    mobileNav.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>
+</body>
+</html>
