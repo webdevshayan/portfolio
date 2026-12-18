@@ -167,6 +167,11 @@
   .article-body hr { border-color: #30364A; margin: 2rem 0; }
   .article-body img { max-width: 100%; height: auto; }
 
+
+  /* poimandres code blocks (shiki, build-time) */
+  .article-body pre.shiki { position: relative; }
+  .article-body pre.shiki code { color: #A6ACCD; }
+  .article-body pre.shiki[data-lang]::before { content: attr(data-lang); position: absolute; top: 0.5rem; right: 0.9rem; font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: #434B66; pointer-events: none; }
 </style>
 <link rel="canonical" href="https://webdevshayan.vercel.app/posts/the-scanner-graded-the-toolchain-not-the-code">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -252,25 +257,25 @@
       <div class="article-body">
 <p>A vulnerability scanner can grade your toolchain while your code is innocent, and the report tells you which if you read it to the end. The lint step went green first. Four findings, one letter of case, two reworded lines, and the golangci-lint step in entityflow's "Lint &amp; Test" job passed on the fix branch. Then the job stayed red. Same job, next step: the vulnerability scan, govulncheck, which failed with what the runner logged as <code>Process completed with exit code 3</code>. The dependency files had not moved. The code under review had barely moved. The verdict still flipped from green to red, and the reason is worth writing down, because the scan was right and my code was innocent at the same time.</p>
 <p>govulncheck is Go's scanner for known vulnerabilities. It finished with two summary lines that only make sense read together:</p>
-<pre><code>Your code is affected by 6 vulnerabilities from the Go standard library.
-This scan found no other vulnerabilities in packages you import or modules you
-require.</code></pre>
+<pre class="shiki poimandres" data-lang="text" style="background-color:#1b1e28;color:#a6accd" tabindex="0"><code><span class="line"><span>Your code is affected by 6 vulnerabilities from the Go standard library.</span></span>
+<span class="line"><span>This scan found no other vulnerabilities in packages you import or modules you</span></span>
+<span class="line"><span>require.</span></span></code></pre>
 <p>Answer one: yes, there is a problem. Answer two: the problem is not in anything this repository imports or requires. Zero module findings. Six findings, all inside the Go standard library shipped by the toolchain that compiled the code. The scanner graded the toolchain, not the code, and once you see the shape of the report you cannot unsee it.</p>
 <h2>Six findings, one patch release</h2>
 <p>The six identifiers are <a href="https://pkg.go.dev/vuln/GO-2026-7052">GO-2026-7052</a>, GO-2026-7051, GO-2026-7049, GO-2026-7039, GO-2026-7038 and GO-2026-7037. Every entry in the report carries the same two lines:</p>
-<pre><code>Found in: net/http@go1.27.4
-Fixed in: net/http@go1.27.5</code></pre>
+<pre class="shiki poimandres" data-lang="text" style="background-color:#1b1e28;color:#a6accd" tabindex="0"><code><span class="line"><span>Found in: net/http@go1.27.4</span></span>
+<span class="line"><span>Fixed in: net/http@go1.27.5</span></span></code></pre>
 <p>Take one of them concretely. GO-2026-7052, standard library, CVE-2026-97047, published December 8: a malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication. The affected range reads "from go1.27.0-0 before go1.27.5". The others follow the same pattern: excessive CPU in IDNA processing, an HTTP/2 connection pooled under the wrong authority, large Content-Disposition headers pinned in memory by small field names, unused JSON errors piling up during decoding, excessive allocations in media type parsing. Six distinct weaknesses, one common fix, the 1.27.5 patch release.</p>
 <h2>The scanner walks your call graph</h2>
 <p>What makes this report trustworthy is that it is symbol level. govulncheck does not count a vulnerability unless your code can actually reach it, and when it does, it names the path. The log carried three such traces, file and line:</p>
-<pre><code>resolve/provider.go:138: resolve.HTTPProvider.Adjudicate calls http.Client.Do
-leads/upload/handler.go:127: upload.filePart calls multipart.Part.FormName
-chat/chat.go:98: chat.parseChatRequest calls json.Decoder.Decode</code></pre>
+<pre class="shiki poimandres" data-lang="text" style="background-color:#1b1e28;color:#a6accd" tabindex="0"><code><span class="line"><span>resolve/provider.go:138: resolve.HTTPProvider.Adjudicate calls http.Client.Do</span></span>
+<span class="line"><span>leads/upload/handler.go:127: upload.filePart calls multipart.Part.FormName</span></span>
+<span class="line"><span>chat/chat.go:98: chat.parseChatRequest calls json.Decoder.Decode</span></span></code></pre>
 <p>That is a scanner telling me exactly which doors in my building open onto the street it is worried about. An HTTP client doing an outbound call, an upload handler reading a multipart form, a chat endpoint decoding a request body. Ordinary plumbing, every one of them reachable from the request paths this service serves. The finding is not noise. It is a precise map of the exposure, drawn from my own code.</p>
 <h2>The version line</h2>
 <p>So why did the scan pass for nobody and fail here? The answer was three lines earlier in the same job log, in the toolchain setup:</p>
-<pre><code>Found in cache @ /opt/hostedtoolcache/go/1.27.4/x64
-Successfully set up Go version 1.27</code></pre>
+<pre class="shiki poimandres" data-lang="text" style="background-color:#1b1e28;color:#a6accd" tabindex="0"><code><span class="line"><span>Found in cache @ /opt/hostedtoolcache/go/1.27.4/x64</span></span>
+<span class="line"><span>Successfully set up Go version 1.27</span></span></code></pre>
 <p>The workflow asks for <code>go-version: 1.27</code>, a floating minor. The runner cache answered with 1.27.4. The fixes for all six findings live in 1.27.5, one patch release away. Nothing in the repository was wrong; the version the CI runner happened to have cached was. The scanner read the toolchain version and graded that.</p>
 <p>The cross-check took one command on the fixed tree with go1.27.5 installed: <code>govulncheck ./...</code> prints "No vulnerabilities found." Same code, same dependencies, newer toolchain, clean report. The actionable artifact was a version number, not a diff. No go.mod edit, no lockfile churn, no dependency pinning spelunking.</p>
 <h2>Two fixes, one green build</h2>
