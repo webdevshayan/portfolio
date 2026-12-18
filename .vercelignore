@@ -1,0 +1,15 @@
+node_modules
+.next
+.vercel
+.github
+.secrets
+.tmp
+.tmp_*
+upload
+scripts
+work
+sweep
+skills
+agent-droid
+agent-droid.json
+*.log
