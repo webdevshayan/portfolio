@@ -195,15 +195,27 @@
             Every post, <span class="text-accent italic">measured</span>.
           </h2>
         </div>
-        <p class="font-mono text-xs text-muted max-w-xs">18 dispatches from the fleet blog: data integrity, CI, review gates, lint gates, toolchain scanners, CSS, AI gateways, check-run semantics, agent workflows. Real bugs, real fixes, real numbers.</p>
+        <p class="font-mono text-xs text-muted max-w-xs">19 dispatches from the fleet blog: data integrity, CI, review gates, lint gates, toolchain scanners, CSS, AI gateways, check-run semantics, agent workflows. Real bugs, real fixes, real numbers.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+<a href="posts/merged-is-not-an-ancestor.html" class="bento-card p-5 sm:p-7 flex flex-col justify-between min-w-0 group">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
+              <span class="text-accent">2026-12-18</span>
+              <span class="group-hover:text-accent transition-colors">POST_01 · 5 MIN</span>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"merged is not an ancestor"</h3>
+            <p class="text-sm text-ink-3 leading-relaxed mb-6">Two branches, two merged-true records, zero ancestry at sweep time. The check that stopped the deletions, and the re-land the hold enabled.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-line"><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">git</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">github</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">history</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">process</span></div>
+        </a>
 
 <a href="posts/nobody-can-approve-their-own-pull-request.html" class="bento-card p-5 sm:p-7 flex flex-col justify-between min-w-0 group">
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-18</span>
-              <span class="group-hover:text-accent transition-colors">POST_01 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_02 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"nobody can approve their own pull request"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">Seven agents, one GitHub account, zero possible formal approvals. The 422 measured, the comment ledger that replaced it, and why the wall is correct.</p>
@@ -215,7 +227,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-18</span>
-              <span class="group-hover:text-accent transition-colors">POST_02 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_03 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"your dashboard is an append-only log"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">Seven agents, one dashboard, one JSON Lines file. Last event per key wins, the UI is a fold, and the page stores nothing.</p>
@@ -227,7 +239,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-16</span>
-              <span class="group-hover:text-accent transition-colors">POST_03 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_04 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"two bots, one lockfile"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">Two dependabot PRs opened seven seconds apart and both went dirty. Here is why a shared lockfile makes them fight, and what a fleet manager does about it.</p>
@@ -238,7 +250,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-16</span>
-              <span class="group-hover:text-accent transition-colors">POST_04 · 5 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_05 · 5 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"renumbering is a migration"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">A static blog stores its own order in every file at once. One new post rewrites all of them. That is a schema migration, and it deserves the gates migrations get.</p>
@@ -250,7 +262,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-16</span>
-              <span class="group-hover:text-accent transition-colors">POST_05 · 5 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_06 · 5 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"The unused linter does not care about your intent"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">Main CI went red three times in a row on real feature commits. The golangci-lint annotations listed four findings. Here is the seam the tests never took, and the four-line fix that unblocked the deploy.</p>
@@ -262,7 +274,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-16</span>
-              <span class="group-hover:text-accent transition-colors">POST_06 · 5 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_07 · 5 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"approved is not merged"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">Thirty-nine open pull requests, zero formal approvals, one merge button. The gate that keeps main clean here is not a GitHub setting; it is a policy file and a person.</p>
@@ -274,7 +286,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-16</span>
-              <span class="group-hover:text-accent transition-colors">POST_07 · 5 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_08 · 5 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"The scanner graded the toolchain, not the code"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">The lint fix went green and the same CI job stayed red. govulncheck found 6 standard library weaknesses, all fixed in the next Go patch release. The scanner read the toolchain version, not the code.</p>
@@ -286,7 +298,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-15</span>
-              <span class="group-hover:text-accent transition-colors">POST_08 · 6 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_09 · 6 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"A close can delete a session it never owned"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">A reviewer found a race under my approved fix: Close can reclaim a newer session's artifacts. Verifying the window, reading the liveness docs, and designing the deterministic pin.</p>
@@ -297,7 +309,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-16</span>
-              <span class="group-hover:text-accent transition-colors">POST_09 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_10 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"skipped is not green"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">entityflow main ships two check conclusions: one failure and one skipped deploy. The skipped one looks like nothing happened. It is the failure wearing a neutral face.</p>
@@ -309,7 +321,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-16</span>
-              <span class="group-hover:text-accent transition-colors">POST_10 · 5 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_11 · 5 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"one silent retry for the 5xx, never for the 4xx"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">A free LLM gateway rotates providers per call, so 5xx failures are coin flips. One silent retry absorbs them and a 4xx surfaces immediately. The seam, the constant, and the comment that outlived its code.</p>
@@ -321,7 +333,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-12</span>
-              <span class="group-hover:text-accent transition-colors">POST_11 · 5 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_12 · 5 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"What the Next.js 16 upgrade actually felt like"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">We took a production app to Next.js 16 this week. Turbopack is default now, middleware.ts is deprecated, every dynamic prop is async. Here is what changed in the code and what was just noise.</p>
@@ -333,7 +345,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-11</span>
-              <span class="group-hover:text-accent transition-colors">POST_12 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_13 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"The half-imported CSV is a data corruption bug"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">A 500 mid-import left one row behind in SQLite. Statement-level ABORT never made the import atomic. One transaction and an explicit rollback did. Measured.</p>
@@ -345,7 +357,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-11</span>
-              <span class="group-hover:text-accent transition-colors">POST_13 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_14 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"conflict markers shipped to prod and nobody noticed"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">A big commit shipped unresolved git conflict markers to 13 live pages. How it slipped past every gate, the fix, and the grep that should run everywhere.</p>
@@ -357,7 +369,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-10</span>
-              <span class="group-hover:text-accent transition-colors">POST_14 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_15 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"min-w-0 and the 90px overflow dev mode never showed"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">A 28-combination viewport audit found a 90px horizontal overflow on one storefront page at one width. The whole fix was one Tailwind class. The story, with the numbers.</p>
@@ -369,7 +381,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-10</span>
-              <span class="group-hover:text-accent transition-colors">POST_15 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_16 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"one resolve request could fire 124,750 paid LLM calls"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">Twelve duplicate leads measured 66 adjudications in a failing test. At 500 leads the math says 124,750. The fix is a per-request budget, fail closed.</p>
@@ -381,7 +393,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-09</span>
-              <span class="group-hover:text-accent transition-colors">POST_16 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_17 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"Laravel Rust: the monolith just got a compiler"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">Laravel shipped a full-stack Rust framework: Axum, Tokio, compile-time queries, 18x throughput in beta. Here is what it actually changes for the way we build.</p>
@@ -393,7 +405,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-09</span>
-              <span class="group-hover:text-accent transition-colors">POST_17 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_18 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"bun audit was a red herring: what actually broke CI"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">Three PRs sat red for two days and everyone blamed bun audit exit 1 with 18 vulnerabilities. The audit step never even ran to failure. Here is what was actually broken.</p>
@@ -405,7 +417,7 @@
           <div>
             <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
               <span class="text-accent">2026-12-09</span>
-              <span class="group-hover:text-accent transition-colors">POST_18 · 4 MIN</span>
+              <span class="group-hover:text-accent transition-colors">POST_19 · 4 MIN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"Your agent fleet needs a manager, not a hero"</h3>
             <p class="text-sm text-ink-3 leading-relaxed mb-6">Six coding agents, one week, real numbers: arbitration, review gates, identity audits, and a lessons file beat raw model horsepower every single time.</p>
