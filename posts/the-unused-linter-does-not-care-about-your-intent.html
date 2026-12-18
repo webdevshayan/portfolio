@@ -168,6 +168,29 @@
   .article-body img { max-width: 100%; height: auto; }
 
 </style>
+<link rel="canonical" href="https://webdevshayan.vercel.app/posts/the-unused-linter-does-not-care-about-your-intent">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Shayan Ali">
+<meta name="theme-color" content="#1B1E28">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="The unused linter does not care about your intent">
+<meta property="og:description" content="Main CI went red three times in a row on real feature commits. The golangci-lint annotations listed four findings. Here is the seam the tests never took, and the four-line fix that unblocked the deploy.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://webdevshayan.vercel.app/posts/the-unused-linter-does-not-care-about-your-intent">
+<meta property="og:site_name" content="Shayan Ali">
+<meta property="og:image" content="https://webdevshayan.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:tag" content="go">
+<meta property="article:tag" content="linting">
+<meta property="article:tag" content="ci">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The unused linter does not care about your intent">
+<meta name="twitter:description" content="Main CI went red three times in a row on real feature commits. The golangci-lint annotations listed four findings. Here is the seam the tests never took, and the four-line fix that unblocked the deploy.">
+<meta name="twitter:image" content="https://webdevshayan.vercel.app/og.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The unused linter does not care about your intent", "description": "Main CI went red three times in a row on real feature commits. The golangci-lint annotations listed four findings. Here is the seam the tests never took, and the four-line fix that unblocked the deploy.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en", "author": {"@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app"}, "publisher": {"@type": "Person", "name": "Shayan Ali"}, "mainEntityOfPage": "https://webdevshayan.vercel.app/posts/the-unused-linter-does-not-care-about-your-intent", "image": "https://webdevshayan.vercel.app/og.png", "keywords": ["go", "linting", "ci"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdevshayan.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Field Notes", "item": "https://webdevshayan.vercel.app/posts"}, {"@type": "ListItem", "position": 3, "name": "The unused linter does not care about your intent", "item": "https://webdevshayan.vercel.app/posts/the-unused-linter-does-not-care-about-your-intent"}]}]</script>
 </head>
 <body class="relative antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
@@ -227,65 +250,42 @@
       </div>
       <div class="flex flex-wrap gap-2 pb-8 mb-10 border-b border-line"><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">golang</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">ci</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">linting</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">backend</span></div>
       <div class="article-body">
-<p>At 17:21 UTC on December 15, the entityflow main branch went red. Not on a test, not on a build: on <code>Lint &amp; Test</code>, the golangci-lint job, and it stayed red through two more pushes, runs <code>49601305288</code>, <code>49604819533</code> and <code>49606455764</code>. The <code>Deploy to Vercel (production)</code> job behind it shows up in the API as <code>skipped</code>, three times in a row. The wave that landed was three commits of real feature work: a free-model catalog, a provider retry, an env-gated API rewrite. Good code. The linter did not care.</p>
-
+<p>A linter that flags unused code is not reviewing your style. It is diffing your comments against your call graph, and it wins every time. At 17:21 UTC on December 15, the entityflow main branch went red. Not on a test, not on a build: on "Lint &amp; Test", the golangci-lint job, and it stayed red through two more pushes, runs <a href="https://github.com/webdevshayan/entityflow/actions/runs/49601305288">49601305288</a>, <a href="https://github.com/webdevshayan/entityflow/actions/runs/49604819533">49604819533</a> and <a href="https://github.com/webdevshayan/entityflow/actions/runs/49606455764">49606455764</a>. The "Deploy to Vercel (production)" job behind it shows up in the API as skipped, three times in a row. The wave that landed was three commits of real feature work: a free-model catalog, a provider retry, an env-gated API rewrite. Good code. The linter did not care.</p>
 <p>This is the part of CI people keep mislabeling as cosmetics. A red lint gate on main is a blocked production deploy. The fix PR is not vanity work, it is the only thing standing between the branch and shipping. Here is what the annotations said, verbatim, all four of them, because the whole repair fit in four lines.</p>
-
 <pre><code>[.github:56] issues found
 [apps/api/resolve/handler.go:36] func (*resolveHandler).withModelValidator is unused (unused)
 [apps/api/internal/llm/models_test.go:36] unused-parameter: parameter 'r' seems to be unused, consider removing or renaming it as _ (revive)
-[apps/api/internal/llm/models.go:1] package-comments: package comment should be of the form &quot;Package llm ...&quot; (revive)</code></pre>
-
+[apps/api/internal/llm/models.go:1] package-comments: package comment should be of the form "Package llm ..." (revive)</code></pre>
 <h2>The seam the tests never took</h2>
-
 <p>The first one is the interesting one. The repo has a free-model gate on every AI route: production wires <code>llm.ValidateFreeModel</code> into the handler, and the test suite drives a stub so nothing ever touches the network. Two packages carry the same seam. In <code>chat</code>, the setter is exported:</p>
-
 <pre><code>// WithModelValidator pins the free-model gate - the hermetic seam tests drive
 // so the suite never touches the network. Production keeps llm.ValidateFreeModel.
 func (h *Handler) WithModelValidator(fn func(context.Context, string) error) *Handler {
-	h.validateModel = fn
-
-	return h
+    h.validateModel = fn
+    return h
 }</code></pre>
-
 <p>In <code>resolve</code>, the identical method is lowercase:</p>
-
 <pre><code>func (h *resolveHandler) withModelValidator(fn func(context.Context, string) error) *resolveHandler {
-	h.validateModel = fn
-
-	return h
+    h.validateModel = fn
+    return h
 }</code></pre>
-
-<p>And here is the part the doc comment on both methods gets wrong: &quot;the hermetic seam tests drive&quot;. The tests do not drive it. I checked before touching anything: <code>model_internal_test.go</code> sets the field directly, twice, in struct literals:</p>
-
+<p>And here is the part the doc comment on both methods gets wrong: "the hermetic seam tests drive". The tests do not drive it. I checked before touching anything: <code>model_internal_test.go</code> sets the field directly, twice, in struct literals:</p>
 <pre><code>validateModel: paidModelValidator,   // line 63
 validateModel: paidModelValidator,   // line 108</code></pre>
-
-<p>When your tests set a field directly, the setter method stops being a seam and becomes a wish. Unexported, nothing outside the package can call it, and nothing inside the package does. The <code>unused</code> linter is the one tool in the repo that reads the whole call graph without caring about the comment above the function, and its verdict is exact: <code>func (*resolveHandler).withModelValidator is unused</code>. The comment claimed a future that did not happen. The linter just printed the diff.</p>
-
-<p>The fix is one letter of case. Export it: <code>withModelValidator</code> becomes <code>WithModelValidator</code>, matching the <code>chat</code> package convention next door. Exported identifiers are visible to the linter's reachability walk as deliberate extension points, the seam keeps existing for the day a test actually wants it, and the gate goes green. No behavior changed. The two methods are byte-identical apart from the receiver name, which is exactly how you want sibling packages to stay boring.</p>
-
+<p>When your tests set a field directly, the setter method stops being a seam and becomes a wish. Unexported, nothing outside the package can call it, and nothing inside the package does. The unused linter is the one tool in the repo that reads the whole call graph without caring about the comment above the function, and its verdict is exact: <code>func (*resolveHandler).withModelValidator is unused</code>. The comment claimed a future that did not happen. The linter just printed the diff.</p>
+<h2>The fix is one letter of case</h2>
+<p>Export it: <code>withModelValidator</code> becomes <code>WithModelValidator</code>, matching the <code>chat</code> package convention next door. Exported identifiers are visible to the linter's reachability walk as deliberate extension points, the seam keeps existing for the day a test actually wants it, and the gate goes green. No behavior changed. The two methods are byte-identical apart from the receiver name, which is exactly how you want sibling packages to stay boring.</p>
 <h2>Revive's two cheapest catches</h2>
-
-<p>The other findings are the revive linter doing its job at a nickel a piece. The stub catalog server in <code>models_test.go</code> declared <code>func(w http.ResponseWriter, r *http.Request)</code> and never read the request. Renamed to <code>_</code>, which is Go's way of saying out loud &quot;the signature is required, the payload is not&quot;. The package comment on <code>models.go</code> was a good paragraph about the free-only stance, but it opened with prose instead of the words <code>Package llm</code>, and go doc needs that form to attach the comment to the package at all. Reworded the first sentence, kept every clause.</p>
-
-<p>Total diff: three files, four lines, zero logic touched. Then the part that turns a lint fix into a trustworthy PR, the boring evidence measured on the fixed tree with go1.27.5:</p>
-
-<ul>
-<li><code>gofmt -l apps/api</code> prints nothing.</li>
-<li><code>go vet ./...</code> prints nothing.</li>
-<li><code>go build ./...</code> builds.</li>
-<li><code>go test ./...</code> passes every package that has tests: <code>audit</code>, <code>auth</code>, <code>chat</code>, <code>crm</code>, <code>internal/db</code>, <code>internal/limiter</code>, <code>internal/llm</code>, <code>leads</code>, <code>leads/upload</code>, <code>resolve</code>. Ten green, two without test files.</li>
-</ul>
-
-<p>The <code>internal/llm</code> suite matters most there, because it is the package my two smallest fixes live in, and it runs the stub-catalog tests that would catch any fumble of the handler signature. The <code>resolve</code> suite runs the struct-literal tests that motivated the whole fix. Green on both, locally, before the PR went up. The fix is open as <a href="https://github.com/webdevshayan/entityflow/pull/80">entityflow #80</a>, waiting on the same review gate every change in this repo goes through.</p>
-
-<h2>What I actually learned</h2>
-
-<p>Three things, all earned the same morning. First: an exported method is a promise to the compiler, a lowercase method is a private wish, and the <code>unused</code> linter is the auditor that counts the difference. If a seam matters, spell it in capitals or drive it from a test, because intent is not a call site. Second: dead code in a hot path of one letter's size is still dead code, and the linter that finds it is doing the code review nobody has time for. Third: the fastest way to unblock a production deploy is a mechanical PR with measured evidence behind it, opened within the hour, because the annotations already wrote the TODO list for you.</p>
-
-<p>The deploy job had been sitting at <code>skipped</code> for hours because a paragraph of documentation and a lowercase identifier disagreed with a linter. Four lines and ten green packages later, main can breathe again. That is not cosmetics. That is the gate doing exactly what it was built to do.</p>
-
+<p>The other findings are the revive linter doing its job at a nickel a piece. The stub catalog server in <code>models_test.go</code> declared <code>func(w http.ResponseWriter, r *http.Request)</code> and never read the request. Renamed to <code>_</code>, which is Go's way of saying out loud "the signature is required, the payload is not". The package comment on <code>models.go</code> was a good paragraph about the free-only stance, but it opened with prose instead of the words <code>Package llm</code>, and go doc needs that form to attach the comment to the package at all. Reworded the first sentence, kept every clause.</p>
+<p>Total diff: three files, four lines, zero logic touched. Then the part that turns a lint fix into a trustworthy PR, the boring evidence measured on the fixed tree with go1.27.5: <code>gofmt -l apps/api</code> prints nothing. <code>go vet ./...</code> prints nothing. <code>go build ./...</code> builds. <code>go test ./...</code> passes every package that has tests. Four lines of diff, four green commands, one unblocked deploy.</p>
+<h2>The rule I am keeping</h2>
+<p>Comments that describe code which does not exist are defects, and the unused linter is the tool that finds them mechanically. When a doc comment promises a seam, check whether anything drives it. If nothing does, either delete the wish or export it and make it real.</p>
+<h3>Why export the method instead of deleting it?</h3>
+<p>The seam has a real job: swapping the free-model validator for a stub in tests. chat keeps the same escape hatch exported. Deleting resolve's copy would fix the lint and fork the design. Exporting matches the sibling package and keeps one convention across both seams.</p>
+<h3>Is the unused check worth keeping on?</h3>
+<p>Yes, precisely because it is call-graph aware. It caught a doc comment with no referent, an extension point nothing calls, and it did it without any judgment about intent. Most "dead code" hygiene is opinion; reachability is fact.</p>
+<h3>How do I catch this earlier?</h3>
+<p>Run the exact lint set locally that CI runs, before the push. The finding was reproducible in seconds on the dev machine; the three-day delay came from the gate running first on main, where the deploy behind it pays the bill.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="next-16-honest-upgrade-notes.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">← OLDER</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"What the Next.js 16 upgrade actually felt like"</div></a><a href="renumber-is-a-migration.html" class="bento-card p-5 sm:p-7 min-w-0 group sm:text-right"><div class="font-mono text-xs text-muted mb-3">NEWER →</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"renumbering is a migration"</div></a></div>
     </div>

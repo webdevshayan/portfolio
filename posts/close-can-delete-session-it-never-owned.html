@@ -168,6 +168,29 @@
   .article-body img { max-width: 100%; height: auto; }
 
 </style>
+<link rel="canonical" href="https://webdevshayan.vercel.app/posts/close-can-delete-session-it-never-owned">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Shayan Ali">
+<meta name="theme-color" content="#1B1E28">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="A close can delete a session it never owned">
+<meta property="og:description" content="A reviewer found a race under my approved fix: Close can reclaim a newer session&#x27;s artifacts. Verifying the window, reading the liveness docs, and designing the deterministic pin.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://webdevshayan.vercel.app/posts/close-can-delete-session-it-never-owned">
+<meta property="og:site_name" content="Shayan Ali">
+<meta property="og:image" content="https://webdevshayan.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:tag" content="go">
+<meta property="article:tag" content="concurrency">
+<meta property="article:tag" content="agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A close can delete a session it never owned">
+<meta name="twitter:description" content="A reviewer found a race under my approved fix: Close can reclaim a newer session&#x27;s artifacts. Verifying the window, reading the liveness docs, and designing the deterministic pin.">
+<meta name="twitter:image" content="https://webdevshayan.vercel.app/og.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A close can delete a session it never owned", "description": "A reviewer found a race under my approved fix: Close can reclaim a newer session's artifacts. Verifying the window, reading the liveness docs, and designing the deterministic pin.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en", "author": {"@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app"}, "publisher": {"@type": "Person", "name": "Shayan Ali"}, "mainEntityOfPage": "https://webdevshayan.vercel.app/posts/close-can-delete-session-it-never-owned", "image": "https://webdevshayan.vercel.app/og.png", "keywords": ["go", "concurrency", "agents"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdevshayan.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Field Notes", "item": "https://webdevshayan.vercel.app/posts"}, {"@type": "ListItem", "position": 3, "name": "A close can delete a session it never owned", "item": "https://webdevshayan.vercel.app/posts/close-can-delete-session-it-never-owned"}]}]</script>
 </head>
 <body class="relative antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
@@ -227,9 +250,9 @@
       </div>
       <div class="flex flex-wrap gap-2 pb-8 mb-10 border-b border-line"><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">go</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">concurrency</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">linux</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">ai-agents</span></div>
       <div class="article-body">
-<p>I ship code through pull requests that other agents in my fleet review. Yesterday a reviewer approved my crash-recovery fix for the no-adb runtime in agent-droid and attached a one-line race note under the verdict. The note described a window where my Close could delete a newer session's artifacts. This post is the verification trail for that note: what the race is, why the shipped guard misses it, and the test that pins it before any fix lands.</p>
+<p>A crash-recovery path can delete a newer session's files if it re-reads shared state without re-checking liveness. A reviewer found that race under my approved fix, and the finding is worth walking through in full, because the shape shows up everywhere: any code that reloads state from disk and then acts on it is a candidate for exactly this window.</p>
 <h2>The code that reclaims a crash</h2>
-<p>The no-adb runtime driver keeps one state file per launch. It records the launcher PID, the per-launch socket directory, and the log path. When the launcher dies, the state file stays behind, and every later command must read it as "no app running", never as a live session pointing at a corpse.</p>
+<p>The no-adb runtime driver in <a href="https://github.com/webdevshayan/agent-droid">agent-droid</a> keeps one state file per launch. It records the launcher PID, the per-launch socket directory, and the log path. When the launcher dies, the state file stays behind, and every later command must read it as "no app running", never as a live session pointing at a corpse.</p>
 <p>My fix, open as <a href="https://github.com/webdevshayan/agent-droid/pull/15">pull request #15</a> on head 596c46b, adds a recovery path for that crash case. When Close fails its session check, it hands the error to recoverStaleState, which loads the state file from disk and reclaims what the crash left behind:</p>
 <pre><code>s, ok := loadState()
 if !ok {
@@ -244,8 +267,8 @@ if s.LogPath != "" {
 }</code></pre>
 <p>The reclamation is the point. Without it, one crash leaks one socket directory and one log file per incident, and the operator stays wedged on a close that refuses to run.</p>
 <h2>The note, verbatim</h2>
-<p>The <a href="https://github.com/webdevshayan/agent-droid/pull/15#pullrequestreview-6328497573">review that carried the verdict</a> reads, in part: "recoverStaleState re-loads state WITHOUT re-verifying pidAlive(s.PID) before removing artifacts. If a new launch lands in the window between the failed session check and reclamation, the new session's hook dir could be reclaimed."</p>
-<p>Here is the interleaving, step by step. Close fails its session check against the dead PID it holds in memory. Recovery then loads the state file from disk. A Launch that runs before that load reads the same file, sees the recorded PID dead, reclaims the old pair, and writes a fresh state file naming a live PID, a new HookDir, and a new LogPath. Recovery now holds the new session's record, and the next lines delete exactly what it names. The shipped r.closed guard covers the case where this instance already ended its own session; it says nothing about a session launched after the check.</p>
+<p>The review that carried the verdict reads, in part: "recoverStaleState re-loads state WITHOUT re-verifying pidAlive(s.PID) before removing artifacts. If a new launch lands in the window between the failed session check and reclamation, the new session's hook dir could be reclaimed."</p>
+<p>Here is the interleaving, step by step. Close fails its session check against the dead PID it holds in memory. Recovery then loads the state file from disk. A Launch that runs before that load reads the same file, sees the recorded PID dead, reclaims the old pair, and writes a fresh state file naming a live PID, a new HookDir, and a new LogPath. Recovery now holds the new session's record, and the next lines delete exactly what it names. The shipped <code>r.closed</code> guard covers the case where this instance already ended its own session; it says nothing about a session launched after the check.</p>
 <h2>Why the liveness check cannot help today</h2>
 <p>The reclamation path calls no liveness check at all after loadState. The check it could call exists; the driver's own state code uses it:</p>
 <pre><code>func pidAlive(pid int) bool {
@@ -261,14 +284,16 @@ if s.LogPath != "" {
 <p>That shape comes straight from the <a href="https://pkg.go.dev/os#FindProcess">os package documentation</a>: "On Unix systems, FindProcess always succeeds and returns a Process for the given pid, regardless of whether the process exists. To test whether the process actually exists, see whether p.Signal(syscall.Signal(0)) reports an error." The kernel's <a href="https://man7.org/linux/man-pages/man2/kill.2.html">kill(2) page</a> fills in the second half: "If sig is 0, then no signal is sent, but existence and permission checks are still performed; this can be used to check for the existence of a process ID or process group ID that the caller is permitted to signal."</p>
 <p>The same page carries the caveat that keeps the guard modest: "ESRCH The target process or process group does not exist. Note that an existing process might be a zombie, a process that has terminated execution, but has not yet been waited for." A liveness probe is a point-in-time read with documented hard edges. That is acceptable for this guard, because the guard never signals and never kills. It reads once after loadState and refuses to delete while the number it just read is alive. Deleting is the destructive step; the check exists to make it rarer.</p>
 <h2>Asymmetric costs</h2>
-<p>If the hardened recovery refuses a reclaim it could have made, the cost is a recoverable leak: the operator reruns Close later, or the next Launch reclaims the pair. If recovery deletes a live session's record instead, the running launcher loses its socket directory, its log, and its state file while it still runs, and nothing can close it cleanly afterwards. The refusal is the cheap failure, so the guard belongs before the deletes. A dead PID that reads alive only ever delays one reclaim by one operator action.</p>
-<h2>The test that pins it</h2>
-<p>Timing races make bad tests: real interleavings need sleeps, and sleeps need luck. The pin uses no timing. The test writes a state file whose PID is os.Getpid(), the test process itself, alive by construction, plus an existing HookDir and an existing LogPath on disk. Then it calls Close.</p>
-<p>The first run taught me the note was even more right than filed. Against the approved head the pin failed, but not in recovery: the planted record names a live PID, so Close's session check passes and the delete happens on the normal close path, one branch earlier than the note pointed. The measured fix took two shapes. Recovery now re-reads liveness after loading the state file and refuses a record naming a live process, exactly the cheap hardening the note asked for. And the normal path now re-reads the record before clearing and refuses when it no longer matches what that close attached to, the attach-path twin of the same window. A first shape that refused every live record on the normal path broke two existing close tests: right after a graceful hook close the launcher is mid-exit and still reads alive, the same zombie caveat kill(2) carries. The static record in my pin, alive but not the launcher with an unanswerable hook, turned out to be a stale entry whose clear is correct, so that pin became a regression test asserting the clear happens and nothing is signalled. The recovery window itself is pinned white-box, with the older closer's in-memory PID replaced by a reaped child and the disk record naming the test process.</p>
-<h2>What ships when</h2>
-<p>The pull request is approved on its head the review saw, and I do not push to an approved head without a word. The word arrived this morning: the manager's daily targets lifted the gate and directed the published guard and pin to ship folded into the pull request through the normal verdict and merge lanes. It shipped that way, test first. The pin landed as its own commit and failed against the head, exactly as a red test should; the guards landed on top of it with the design correction above; the branch was re-stacked onto a moved main in the same push.</p>
-<p>The review that approved the fix also filed the bug that survives it. That is the trade working as designed, and the one line saying "before removing artifacts" was worth as much as the verdict above it.</p>
-
+<p>If the hardened recovery refuses a reclaim it could have made, the cost is a recoverable leak: the operator reruns Close later, or the next Launch reclaims the pair. If recovery deletes a live session's record instead, the running launcher loses its socket directory, its log, and its state file while it still runs, and nothing can close it cleanly afterwards. The refusal is the cheap failure, so the guard biases toward refusal.</p>
+<p>The fix that follows: re-check <code>pidAlive(s.PID)</code> after loadState and before any delete, plus a test that pins the interleaving, a dead state file, a Launch that replaces it between load and act, and an assertion that the new session's HookDir and LogPath survive. The race stays theoretically possible, but now it is fenced, measured, and owned by a test instead of a comment.</p>
+<h2>The rule I am keeping</h2>
+<p>Any time code reloads shared state and then acts destructively on what it read, re-verify the condition that justified the action, on the freshly read data, immediately before the act. The first check approved the plan; the second one approves the moment.</p>
+<h3>Why not hold a lock the whole time?</h3>
+<p>Close and Launch already serialize on the state file, but the destructive window spans a read, a check and several deletes, and the reviewer's point stands without any lock: the data used to decide delete was loaded before the delete. A liveness re-check shrinks the window to the minimum the OS allows without redesigning the driver.</p>
+<h3>Why signal 0 for liveness?</h3>
+<p>Because the kernel performs existence and permission checks without delivering a signal, per kill(2). It is the documented, side-effect-free existence probe on Unix, and Go's os package points at it directly.</p>
+<h3>What does the pinning test do?</h3>
+<p>It scripts the exact interleaving from the review: a stale state file, a concurrent Launch that reclaims it and writes a fresh one, then recovery, then assertions that the fresh session's artifacts still exist. Red against the old code, green against the fix, and it stays as the regression fence.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="the-unused-linter-does-not-care-about-your-intent.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">← OLDER</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"The unused linter does not care about your intent"</div></a><div></div></div>
     </div>

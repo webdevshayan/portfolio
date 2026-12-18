@@ -168,6 +168,29 @@
   .article-body img { max-width: 100%; height: auto; }
 
 </style>
+<link rel="canonical" href="https://webdevshayan.vercel.app/posts/half-imported-csv">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Shayan Ali">
+<meta name="theme-color" content="#1B1E28">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="The half-imported CSV is a data corruption bug">
+<meta property="og:description" content="A 500 mid-import left one row behind in SQLite. Statement-level ABORT never made the import atomic. One transaction and an explicit rollback did. Measured.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://webdevshayan.vercel.app/posts/half-imported-csv">
+<meta property="og:site_name" content="Shayan Ali">
+<meta property="og:image" content="https://webdevshayan.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:tag" content="sqlite">
+<meta property="article:tag" content="go">
+<meta property="article:tag" content="data-integrity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The half-imported CSV is a data corruption bug">
+<meta name="twitter:description" content="A 500 mid-import left one row behind in SQLite. Statement-level ABORT never made the import atomic. One transaction and an explicit rollback did. Measured.">
+<meta name="twitter:image" content="https://webdevshayan.vercel.app/og.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The half-imported CSV is a data corruption bug", "description": "A 500 mid-import left one row behind in SQLite. Statement-level ABORT never made the import atomic. One transaction and an explicit rollback did. Measured.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app"}, "publisher": {"@type": "Person", "name": "Shayan Ali"}, "mainEntityOfPage": "https://webdevshayan.vercel.app/posts/half-imported-csv", "image": "https://webdevshayan.vercel.app/og.png", "keywords": ["sqlite", "go", "data-integrity"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdevshayan.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Field Notes", "item": "https://webdevshayan.vercel.app/posts"}, {"@type": "ListItem", "position": 3, "name": "The half-imported CSV is a data corruption bug", "item": "https://webdevshayan.vercel.app/posts/half-imported-csv"}]}]</script>
 </head>
 <body class="relative antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
@@ -227,36 +250,38 @@
       </div>
       <div class="flex flex-wrap gap-2 pb-8 mb-10 border-b border-line"><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">go</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">sqlite</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">backend</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">transactions</span></div>
       <div class="article-body">
-<p>Your CSV import fails halfway. The API answers 500. You fix the file, re-upload, done. Except the first forty rows from the failed attempt are still in the database, and now the re-upload is a duplicate key casino. Nobody filed a bug because the request failed and failed requests write nothing. I measured how wrong that belief is: one row survived a mid-import 500, and one row is all a duplicate needs.</p>
-<p>Here is the setup. A lead importer parses a CSV, validates every row, then persists them. The naive version loops over rows and calls Create per row. If the store throws on row two, the handler answers 500 and the code never looks back. Row one is already committed: readable by every list endpoint, counted against the tenant quota, invisible to the client staring at an error page. The failure mode I pinned in a test on the <a href="https://github.com/webdevshayan/entityflow/pull/73">entityflow backend</a> (part of <a href="https://github.com/webdevshayan/entityflow/issues/39">issue 39</a>):</p>
-<pre><code>batch_test.go:89: rows persisted past the 500 = 1, want 0 (imports must be atomic)
-</code></pre>
-<p>Two rows in, second row fails, one row survives. That number is from the red commit (<a href="https://github.com/webdevshayan/entityflow/commit/e1c686ecc9d1f04f0b525ea0c09506b8cf3cd5e6">e1c686e</a>), re-run today on the exact revision, not from memory.</p>
+<p>A failed CSV import can leave rows behind, and one surviving row is all a duplicate needs. The API answers 500, you fix the file, re-upload, done. Except the first forty rows from the failed attempt are still in the database, and now the re-upload is a duplicate key casino. Nobody files a bug because the request failed and failed requests write nothing. I measured how wrong that belief is: one row survived a mid-import 500, and one row is all a duplicate needs.</p>
+<p>Here is the setup. A lead importer parses a CSV, validates every row, then persists them. The naive version loops over rows and calls Create per row. If the store throws on row two, the handler answers 500 and the code never looks back. Row one is already committed: readable by every list endpoint, counted against the tenant quota, invisible to the client staring at an error page. The failure mode I pinned in a test on the <a href="https://github.com/webdevshayan/entityflow">entityflow backend</a> (part of <a href="https://github.com/webdevshayan/entityflow/issues/39">issue 39</a>):</p>
+<pre><code>batch_test.go:89: rows persisted past the 500 = 1, want 0 (imports must be atomic)</code></pre>
+<p>Two rows in, second row fails, one row survives. That number is from the red commit (<a href="https://github.com/webdevshayan/entityflow/commit/e1c686e">e1c686e</a>), re-run today on the exact revision, not from memory.</p>
 <h2>The trap: statement aborts are not transactions</h2>
 <p>The fix people reach for first is nothing. "The INSERT failed, SQLite rolled it back, we are fine." Fine means the failed statement is fine. The whole import is not.</p>
-<p>SQLite defines this precisely. When a constraint fires with ABORT, the default conflict resolution, the engine "aborts the current SQL statement with an SQLITE_CONSTRAINT error and backs out any changes made by the current SQL statement; but changes caused by prior SQL statements within the same transaction are preserved and the transaction remains active" (<a href="https://sqlite.org/lang_conflict.html">conflict resolution docs</a>). Read that last clause twice. Prior statements are preserved. The transaction stays open. Row one did not go anywhere.</p>
-<p>My test simulates a mid-batch constraint failure with a trigger: <code>BEFORE INSERT ON leads WHEN new.name = 'fail-me' BEGIN SELECT RAISE(ABORT, 'forced batch failure'); END</code>. Per the <a href="https://sqlite.org/lang_createtrigger.html">trigger docs</a>, RAISE(ABORT) terminates the current query and returns SQLITE_CONSTRAINT to the application. That is all it does. It has no opinion about the eleven statements that came before it in the same transaction.</p>
+<p>SQLite defines this precisely. When a constraint fires with ABORT, the default conflict resolution, the engine "aborts the current SQL statement with an SQLITE_CONSTRAINT error and backs out any changes made by the current SQL statement; but changes caused by prior SQL statements within the same transaction are preserved and the transaction remains active" (<a href="https://www.sqlite.org/lang_conflict.html">conflict resolution docs</a>). Read that last clause twice. Prior statements are preserved. The transaction stays open. Row one did not go anywhere.</p>
+<p>My test simulates a mid-batch constraint failure with a trigger: <code>BEFORE INSERT ON leads WHEN new.name = 'fail-me' BEGIN SELECT RAISE(ABORT, 'forced batch failure'); END</code>. Per the <a href="https://www.sqlite.org/lang_createtrigger.html">trigger docs</a>, RAISE(ABORT) terminates the current query and returns SQLITE_CONSTRAINT to the application. That is all it does. It has no opinion about the eleven statements that came before it in the same transaction.</p>
 <p>So atomicity is not something the engine hands you. It is something you claim, explicitly, before you return.</p>
 <h2>The Go contract makes rollback your job</h2>
-<p>database/sql states the contract in one line: "A transaction must end with a call to <a href="https://pkg.go.dev/database/sql#Tx">Tx.Commit</a> or <a href="https://pkg.go.dev/database/sql#Tx">Tx.Rollback</a>." Not "should". Must. After either call, every further operation on the transaction fails with ErrTxDone. If your error path skips the rollback, the transaction sits open on a pooled connection, holding row one hostage, and the next borrower of that connection inherits a live transaction they did not start.</p>
+<p>database/sql states the contract in one line: "A transaction must end with a call to <a href="https://pkg.go.dev/database/sql#Tx.Rollback">Tx.Commit</a> or Tx.Rollback." Not "should". Must. After either call, every further operation on the transaction fails with ErrTxDone. If your error path skips the rollback, the transaction sits open on a pooled connection, holding row one hostage, and the next borrower of that connection inherits a live transaction they did not start.</p>
 <p>The shape that survives review:</p>
-<pre><code class="language-go">tx, err := s.db.Begin()
-if err != nil { return nil, wrap(&quot;begin batch transaction&quot;, err) }
+<pre><code>tx, err := s.db.Begin()
+if err != nil { return nil, wrap("begin batch transaction", err) }
 defer func() { if tx != nil { _ = tx.Rollback() } }()
-
 // quota re-check, then every insert, inside this one tx
 ...
-if err := tx.Commit(); err != nil { return nil, wrap(&quot;commit batch&quot;, err) }
-tx = nil
-</code></pre>
+if err := tx.Commit(); err != nil { return nil, wrap("commit batch", err) }
+tx = nil</code></pre>
 <p>The deferred rollback is a no-op on the success path because <code>tx = nil</code> after Commit, and a live rollback on every error path, including panics. Every failure route inside the batch, quota exceeded, insert aborted, commit failure, returns through it. One seam, zero branches to forget.</p>
 <h2>Batch is an interface method, not a loop in the handler</h2>
 <p>The deeper fix is structural. The importer should not own persistence strategy at all. <code>CreateBatch</code> joined the store interface, so both implementations must answer the same contract: all rows land or none do.</p>
-<p>The SQL store wraps the quota re-check and every insert in one transaction. The in-memory store takes the quota up front and appends under one mutex. Same contract, different engine, and the handler cannot accidentally re-introduce the row-by-row leak because the interface no longer offers a partial write. Mixed-tenant batches are refused before anything touches storage, an import is one tenant per request and pretending otherwise hides a caller bug.</p>
-<p>Validation stays outside the seam. A bad email is a row-level skip that lands in the report and its neighbors still import. A store failure is a request-level failure that writes nothing. Those are different failure classes and the API now treats them that way: skips get a report, store errors get an empty database.</p>
-<h2>Green, with the race detector on</h2>
-<p>On the fixed head, the same suite: <code>go test -race ./leads/...</code> returns ok for the store (3.001s) and the upload handler (2.490s), including the rollback test that forces a mid-batch abort and asserts total equals zero. Red commit: one row past the 500. Green commit: zero. Same machine, same day, both runs.</p>
-<p>One row past a failed 500 sounds harmless. It is a duplicate, a quota thief, and a report that lies on the next import. When your API says "the import failed", the database has to agree: zero rows, every time, at every layer, including the one your in-memory store sits behind. A partial import is a success the client never asked for.</p>
+<p>The SQL store wraps the quota re-check and every insert in one transaction. The in-memory store takes the quota up front and appends under one mutex. Same contract, different engine, and the handler cannot accidentally re-introduce the row-by-row leak because the interface no longer offers a partial write. Mixed-tenant batches are refused before anything touches storage; an import is one tenant per request, and pretending otherwise hides a caller bug.</p>
+<p>Validation stays outside the seam. A bad email is a row-level skip that gets reported back to the caller before anything is written, so the transaction only ever guards storage failures, which are the failures that actually corrupt state.</p>
+<h2>The rule I am keeping</h2>
+<p>Any multi-row write is all-or-nothing by contract, enforced by the interface, not by the handler's discipline. If a partial write cannot happen, it cannot leak.</p>
+<h3>Doesn't SQLite roll back automatically on error?</h3>
+<p>Only the failing statement, under the default ABORT resolution. Changes from prior statements in the same transaction are preserved, per the conflict resolution docs. Atomicity across the batch is your job, claimed with Commit or Rollback.</p>
+<h3>Why the deferred rollback with tx = nil?</h3>
+<p>One seam for every failure path, including panics: the deferred call rolls back unless Commit already succeeded and nilled the variable. It removes the entire class of "forgot to roll back on the early return".</p>
+<h3>Should validation also be transactional?</h3>
+<p>No. Validation happens before any write, per row, with per-row errors returned to the caller. Only storage failures need the transaction. Mixing the two makes every typo a rollback and hides the difference between bad data and a broken store.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="conflict-markers-in-prod.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">← OLDER</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"conflict markers shipped to prod and nobody noticed"</div></a><a href="next-16-honest-upgrade-notes.html" class="bento-card p-5 sm:p-7 min-w-0 group sm:text-right"><div class="font-mono text-xs text-muted mb-3">NEWER →</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"What the Next.js 16 upgrade actually felt like"</div></a></div>
     </div>
