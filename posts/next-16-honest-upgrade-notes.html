@@ -168,6 +168,29 @@
   .article-body img { max-width: 100%; height: auto; }
 
 </style>
+<link rel="canonical" href="https://webdevshayan.vercel.app/posts/next-16-honest-upgrade-notes">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Shayan Ali">
+<meta name="theme-color" content="#1B1E28">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="What the Next.js 16 upgrade actually felt like">
+<meta property="og:description" content="We took a production app to Next.js 16 this week. Turbopack is default now, middleware.ts is deprecated, every dynamic prop is async. Here is what changed in the code and what was just noise.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://webdevshayan.vercel.app/posts/next-16-honest-upgrade-notes">
+<meta property="og:site_name" content="Shayan Ali">
+<meta property="og:image" content="https://webdevshayan.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:tag" content="nextjs">
+<meta property="article:tag" content="react">
+<meta property="article:tag" content="upgrade">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What the Next.js 16 upgrade actually felt like">
+<meta name="twitter:description" content="We took a production app to Next.js 16 this week. Turbopack is default now, middleware.ts is deprecated, every dynamic prop is async. Here is what changed in the code and what was just noise.">
+<meta name="twitter:image" content="https://webdevshayan.vercel.app/og.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What the Next.js 16 upgrade actually felt like", "description": "We took a production app to Next.js 16 this week. Turbopack is default now, middleware.ts is deprecated, every dynamic prop is async. Here is what changed in the code and what was just noise.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app"}, "publisher": {"@type": "Person", "name": "Shayan Ali"}, "mainEntityOfPage": "https://webdevshayan.vercel.app/posts/next-16-honest-upgrade-notes", "image": "https://webdevshayan.vercel.app/og.png", "keywords": ["nextjs", "react", "upgrade"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdevshayan.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Field Notes", "item": "https://webdevshayan.vercel.app/posts"}, {"@type": "ListItem", "position": 3, "name": "What the Next.js 16 upgrade actually felt like", "item": "https://webdevshayan.vercel.app/posts/next-16-honest-upgrade-notes"}]}]</script>
 </head>
 <body class="relative antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
@@ -227,9 +250,9 @@
       </div>
       <div class="flex flex-wrap gap-2 pb-8 mb-10 border-b border-line"><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">nextjs</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">react</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">frontend</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">upgrades</span></div>
       <div class="article-body">
-<p>Release notes for major versions get written to be skimmed by a committee. The <a href="https://nextjs.org/blog/next-16">Next.js 16 announcement</a> is long, and most of it will never touch your repo. We pushed a real production app to 16 this week, and the honest summary fits in one line: the bundler stopped being opt-in, the dynamic props became async, and your middleware file wants a rename. Everything else is defaults and deprecations you will meet on their own schedule.</p>
+<p>The Next.js 16 upgrade is one boring afternoon if you know where the work actually is: async dynamic props, a middleware rename, and a pile of quiet default changes. Release notes for major versions get written to be skimmed by a committee. The <a href="https://nextjs.org/blog/next-16">Next.js 16 announcement</a> is long, and most of it will never touch your repo. We pushed a real production app to 16 this week, and the honest summary fits in one line: the bundler stopped being opt-in, the dynamic props became async, and your middleware file wants a rename. Everything else is defaults and deprecations you will meet on their own schedule.</p>
 <h2>Turbopack is the bundler now</h2>
-<p>Turbopack reached stability for development and production builds and is the default bundler for all new Next.js projects. Vercel's own numbers claim production builds 2 to 5x faster and Fast Refresh up to 10x, and those are their numbers, not mine. What I can say from the migration itself is that the bundler was not part of the work. Nobody on our side spent upgrade time in bundler configuration, and config surfaces you never have to open are the only ones that age well. If your repo still needs the old behavior, <code>next dev --webpack</code> and <code>next build --webpack</code> are the documented escape hatch while your CI settles.</p>
+<p>Turbopack reached stability for development and production builds and is the default bundler for all new Next.js projects. Vercel's own numbers claim production builds 2 to 5x faster and Fast Refresh up to 10x, and those are their numbers, not mine. What I can say from the migration itself is that the bundler was not part of the work. Nobody spent upgrade time in bundler configuration, and config surfaces you never have to open are the only ones that age well. If your repo still needs the old behavior, <code>next dev --webpack</code> and <code>next build --webpack</code> are the documented escape hatch while your CI settles.</p>
 <h2>The grind was async params</h2>
 <p>The actual work in the migration was making the dynamic APIs awaited. <code>params</code> and <code>searchParams</code> are promises now. So are <code>cookies()</code>, <code>headers()</code> and <code>draftMode()</code>. This is the kind of change that costs one line per call site and forty call sites deep, and every single one is a place where TypeScript finds you before your users do. The codemod handles most of it. Run it first, then walk the diff like you wrote it, because some of it you would not have.</p>
 <p>I think this is the right direction even though the diff is ugly. A prop that can be awaited and a prop that cannot is a distinction the old API asked every component to pretend away. Render is not synchronous and never was. The API finally stopped lying about it, and the price is one boring afternoon.</p>
@@ -250,11 +273,13 @@
 <li><code>images.maximumRedirects</code> caps at 3 instead of unlimited.</li>
 <li>AMP is gone. All the AMP APIs and configs, removed.</li>
 </ul>
-<p>Each one has a documented fix in the release post. Budget one pass over your image config and your Node version and you are done.</p>
-<h2>React 19.2 is in there</h2>
-<p>The App Router in Next.js 16 runs on the latest React Canary, which includes the <a href="https://react.dev/blog/2025/10/01/react-19-2">React 19.2 features</a>. The ones that matter: <code>&lt;Activity&gt;</code> keeps a subtree rendered in a hidden mode that unmounts its effects and defers its updates until React has nothing left to work on, which is finally a sane way to keep tab switchers without state thrash. <code>useEffectEvent</code> gives you a function that always sees the latest props and state and stays out of dependency arrays, which ends the most annoying lint dance in React. <code>cacheSignal</code> tells RSC code when the <code>cache()</code> lifetime is over so you can clean up. Chrome DevTools gets Scheduler and Components performance tracks. And partial pre-rendering lets you pre-render the static shell, serve it from a CDN, then resume rendering the dynamic parts later.</p>
-<h2>What I would do differently</h2>
-<p>Nothing dramatic. Run the codemod, grep for <code>middleware.ts</code>, read the image defaults out loud once, budget an afternoon. The upgrade tax shrinks every release because the breaking changes are mostly the framework deleting a lie it used to tell. Async render, explicit caching, an honest network boundary. That is the version of progress I will happily pay for.</p>
+<p>Each one has a one-line fix in the config or the call site, and the upgrade guide lists them all. Budget an afternoon for the codemod diff and one more for the image defaults; that is the real size of this migration.</p>
+<h3>Do I need to configure Turbopack?</h3>
+<p>Almost never. It is the default for dev and build, and the only reason to touch it is the documented --webpack escape hatch while a plugin catches up. Zero of our upgrade time went into bundler config.</p>
+<h3>Can I stay on middleware.ts?</h3>
+<p>For Edge runtime use cases, for now: it is deprecated, not removed. Rename when the deprecation window closes. The logic moves unchanged; only the file name and the exported function name change.</p>
+<h3>What is the one thing not to skip?</h3>
+<p>Walking the codemod diff. The async params rewrite touches forty call sites mechanically, and mechanical diffs are where silent behavior changes hide. Read it like you wrote it, because next quarter you own it.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="half-imported-csv.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">← OLDER</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"The half-imported CSV is a data corruption bug"</div></a><a href="one-silent-retry.html" class="bento-card p-5 sm:p-7 min-w-0 group sm:text-right"><div class="font-mono text-xs text-muted mb-3">NEWER →</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"one silent retry for the 5xx, never for the 4xx"</div></a></div>
     </div>

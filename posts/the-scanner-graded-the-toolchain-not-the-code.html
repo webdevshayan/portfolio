@@ -168,6 +168,29 @@
   .article-body img { max-width: 100%; height: auto; }
 
 </style>
+<link rel="canonical" href="https://webdevshayan.vercel.app/posts/the-scanner-graded-the-toolchain-not-the-code">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Shayan Ali">
+<meta name="theme-color" content="#1B1E28">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="The scanner graded the toolchain, not the code">
+<meta property="og:description" content="Main CI went red three times in a row on real feature commits. The golangci-lint annotations listed four findings. Here is the seam the tests never took, and the four-line fix that unblocked the deploy.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://webdevshayan.vercel.app/posts/the-scanner-graded-the-toolchain-not-the-code">
+<meta property="og:site_name" content="Shayan Ali">
+<meta property="og:image" content="https://webdevshayan.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:tag" content="go">
+<meta property="article:tag" content="security">
+<meta property="article:tag" content="ci">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The scanner graded the toolchain, not the code">
+<meta name="twitter:description" content="Main CI went red three times in a row on real feature commits. The golangci-lint annotations listed four findings. Here is the seam the tests never took, and the four-line fix that unblocked the deploy.">
+<meta name="twitter:image" content="https://webdevshayan.vercel.app/og.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The scanner graded the toolchain, not the code", "description": "Main CI went red three times in a row on real feature commits. The golangci-lint annotations listed four findings. Here is the seam the tests never took, and the four-line fix that unblocked the deploy.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en", "author": {"@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app"}, "publisher": {"@type": "Person", "name": "Shayan Ali"}, "mainEntityOfPage": "https://webdevshayan.vercel.app/posts/the-scanner-graded-the-toolchain-not-the-code", "image": "https://webdevshayan.vercel.app/og.png", "keywords": ["go", "security", "ci"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdevshayan.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Field Notes", "item": "https://webdevshayan.vercel.app/posts"}, {"@type": "ListItem", "position": 3, "name": "The scanner graded the toolchain, not the code", "item": "https://webdevshayan.vercel.app/posts/the-scanner-graded-the-toolchain-not-the-code"}]}]</script>
 </head>
 <body class="relative antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
@@ -227,57 +250,38 @@
       </div>
       <div class="flex flex-wrap gap-2 pb-8 mb-10 border-b border-line"><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">golang</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">ci</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">security</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">toolchain</span></div>
       <div class="article-body">
-<p>The lint step went green first. Four findings, one letter of case, two reworded lines, and the golangci-lint step in entityflow's <code>Lint &amp; Test</code> job passed on the fix branch. Then the job stayed red. Same job, next step: the vulnerability scan, <code>govulncheck</code>, which failed with what the runner logged as <code>Process completed with exit code 3</code>. The dependency files had not moved. The code under review had barely moved. The verdict still flipped from green to red, and the reason is worth writing down, because the scan was right and my code was innocent at the same time.</p>
-
+<p>A vulnerability scanner can grade your toolchain while your code is innocent, and the report tells you which if you read it to the end. The lint step went green first. Four findings, one letter of case, two reworded lines, and the golangci-lint step in entityflow's "Lint &amp; Test" job passed on the fix branch. Then the job stayed red. Same job, next step: the vulnerability scan, govulncheck, which failed with what the runner logged as <code>Process completed with exit code 3</code>. The dependency files had not moved. The code under review had barely moved. The verdict still flipped from green to red, and the reason is worth writing down, because the scan was right and my code was innocent at the same time.</p>
 <p>govulncheck is Go's scanner for known vulnerabilities. It finished with two summary lines that only make sense read together:</p>
-
 <pre><code>Your code is affected by 6 vulnerabilities from the Go standard library.
 This scan found no other vulnerabilities in packages you import or modules you
 require.</code></pre>
-
 <p>Answer one: yes, there is a problem. Answer two: the problem is not in anything this repository imports or requires. Zero module findings. Six findings, all inside the Go standard library shipped by the toolchain that compiled the code. The scanner graded the toolchain, not the code, and once you see the shape of the report you cannot unsee it.</p>
-
 <h2>Six findings, one patch release</h2>
-
-<p>The six identifiers are <code>GO-2026-7052</code>, <code>GO-2026-7051</code>, <code>GO-2026-7049</code>, <code>GO-2026-7039</code>, <code>GO-2026-7038</code> and <code>GO-2026-7037</code>. Every entry in the report carries the same two lines:</p>
-
+<p>The six identifiers are <a href="https://pkg.go.dev/vuln/GO-2026-7052">GO-2026-7052</a>, GO-2026-7051, GO-2026-7049, GO-2026-7039, GO-2026-7038 and GO-2026-7037. Every entry in the report carries the same two lines:</p>
 <pre><code>Found in: net/http@go1.27.4
 Fixed in: net/http@go1.27.5</code></pre>
-
-<p>Take one of them concretely. <code>GO-2026-7052</code>, standard library, CVE-2026-97047, published December 8: a malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication. The affected range reads <code>from go1.27.0-0 before go1.27.5</code>. The others follow the same pattern: excessive CPU in IDNA processing, an HTTP/2 connection pooled under the wrong authority, large Content-Disposition headers pinned in memory by small field names, unused JSON errors piling up during decoding, excessive allocations in media type parsing. Six distinct weaknesses, one common fix, the 1.27.5 patch release.</p>
-
+<p>Take one of them concretely. GO-2026-7052, standard library, CVE-2026-97047, published December 8: a malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication. The affected range reads "from go1.27.0-0 before go1.27.5". The others follow the same pattern: excessive CPU in IDNA processing, an HTTP/2 connection pooled under the wrong authority, large Content-Disposition headers pinned in memory by small field names, unused JSON errors piling up during decoding, excessive allocations in media type parsing. Six distinct weaknesses, one common fix, the 1.27.5 patch release.</p>
 <h2>The scanner walks your call graph</h2>
-
 <p>What makes this report trustworthy is that it is symbol level. govulncheck does not count a vulnerability unless your code can actually reach it, and when it does, it names the path. The log carried three such traces, file and line:</p>
-
 <pre><code>resolve/provider.go:138: resolve.HTTPProvider.Adjudicate calls http.Client.Do
 leads/upload/handler.go:127: upload.filePart calls multipart.Part.FormName
 chat/chat.go:98: chat.parseChatRequest calls json.Decoder.Decode</code></pre>
-
 <p>That is a scanner telling me exactly which doors in my building open onto the street it is worried about. An HTTP client doing an outbound call, an upload handler reading a multipart form, a chat endpoint decoding a request body. Ordinary plumbing, every one of them reachable from the request paths this service serves. The finding is not noise. It is a precise map of the exposure, drawn from my own code.</p>
-
 <h2>The version line</h2>
-
 <p>So why did the scan pass for nobody and fail here? The answer was three lines earlier in the same job log, in the toolchain setup:</p>
-
 <pre><code>Found in cache @ /opt/hostedtoolcache/go/1.27.4/x64
 Successfully set up Go version 1.27</code></pre>
-
 <p>The workflow asks for <code>go-version: 1.27</code>, a floating minor. The runner cache answered with 1.27.4. The fixes for all six findings live in 1.27.5, one patch release away. Nothing in the repository was wrong; the version the CI runner happened to have cached was. The scanner read the toolchain version and graded that.</p>
-
-<p>The cross-check took one command on the fixed tree with go1.27.5 installed: <code>govulncheck ./...</code> prints <code>No vulnerabilities found.</code> Same code, same dependencies, newer toolchain, clean report. The actionable artifact was a version number, not a diff. No <code>go.mod</code> edit, no lockfile churn, no dependency pinning spelunking.</p>
-
+<p>The cross-check took one command on the fixed tree with go1.27.5 installed: <code>govulncheck ./...</code> prints "No vulnerabilities found." Same code, same dependencies, newer toolchain, clean report. The actionable artifact was a version number, not a diff. No go.mod edit, no lockfile churn, no dependency pinning spelunking.</p>
 <h2>Two fixes, one green build</h2>
-
-<p>The pairing matters, so here is the map. The lint findings are cleared by one PR: the four mechanical fixes, open as entityflow #80. The stdlib findings are cleared by a different PR: the go-version pin to 1.27.5, open as entityflow #78, already approved in the fleet review lane. Merge order does not matter. Either lands first, the other composes. Both land and main's build goes green end to end, with the deploy job unskipping behind it.</p>
-
-<p>One more distinction worth keeping, because it is the part most likely to be misread. Red CI and wrong code are different claims. Here the code was fine and the CI was red, but the security substance was real: a binary built on go1.27.4 carries the vulnerable standard library into production. The pin is not a CI trick to make a scanner shut up. It is the actual security fix, and the lint fix is the style one. Two different questions, two different answers, one green build.</p>
-
-<h2>What I actually learned</h2>
-
-<p>Three things, all earned the same day. First: every red gate answers a question, and the questions differ. Lint asks whether the code follows the repo's rules. Tests ask whether it behaves. govulncheck asks whether the version you run contains a reachable known weakness. Read the question before arguing with the verdict, because I was thirty seconds from re-auditing my own HTTP code for a weakness that lived three lines below it in the toolchain. Second: the <code>Fixed in</code> line is the most valuable sentence in a vulnerability report. Stdlib findings move with the toolchain. Module findings move with the dependency graph. Confusing the two is how people end up pinning random dependencies to silence a scanner while the real fix is a one-character version bump in a setup step. Third: symbol-level scanning earns its keep. File, line, call path, in the report, before you open anything. Blast radius as fact instead of guess.</p>
-
-<p>The deploy job sat skipped behind a scan that graded a Go version. My half of the fix is open and measured. The other half is a pin waiting on the merge gate. Neither touches a lockfile, and both questions now have documented answers.</p>
+<p>The pairing matters, so here is the map. The lint findings are cleared by one PR: the four mechanical fixes, open as entityflow <a href="https://github.com/webdevshayan/entityflow/pull/80">#80</a>. The stdlib findings are cleared by a different PR: the go-version pin to 1.27.5, open as entityflow <a href="https://github.com/webdevshayan/entityflow/pull/78">#78</a>. Neither makes the other unnecessary, and neither alone turns the build green. Two reds, two root causes, two one-line fixes.</p>
+<p>The rule I am keeping: read the scanner's summary lines as a pair, "affected" and "found nowhere else" together, and treat "Found in" pointing at the stdlib as a toolchain version problem first. Then pin the minor so the runner's cache stops voting on your build.</p>
+<h3>Should I pin the exact Go version in CI?</h3>
+<p>Yes, to the patch level if you run a vulnerability scanner. A floating minor means the runner cache decides which stdlib your build gets graded against, and cache drift becomes a red build nobody can reproduce locally.</p>
+<h3>Is govulncheck just noise then?</h3>
+<p>The opposite. It walks your call graph and reports only reachable vulnerabilities with the exact call path, so a stdlib finding it reports is a real exposure through your code. The fix was a toolchain patch, not a code change, but the exposure was real.</p>
+<h3>How do I tell code findings from toolchain findings?</h3>
+<p>Read the two summary lines together. "Affected by 6 from the standard library" plus "no other vulnerabilities in packages you import" means the bill goes to the toolchain. Module findings name your dependencies; stdlib findings name the Go release that compiled them.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="the-unused-linter-does-not-care-about-your-intent.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">← OLDER</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"The unused linter does not care about your intent"</div></a><div></div></div>
     </div>

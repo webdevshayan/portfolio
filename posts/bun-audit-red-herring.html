@@ -168,6 +168,29 @@
   .article-body img { max-width: 100%; height: auto; }
 
 </style>
+<link rel="canonical" href="https://webdevshayan.vercel.app/posts/bun-audit-red-herring">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Shayan Ali">
+<meta name="theme-color" content="#1B1E28">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="bun audit was a red herring: what actually broke CI">
+<meta property="og:description" content="Three PRs sat red for two days and everyone blamed bun audit exit 1 with 18 vulnerabilities. The audit step never even ran to failure. Here is what was actually broken.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://webdevshayan.vercel.app/posts/bun-audit-red-herring">
+<meta property="og:site_name" content="Shayan Ali">
+<meta property="og:image" content="https://webdevshayan.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:tag" content="ci">
+<meta property="article:tag" content="debugging">
+<meta property="article:tag" content="go">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="bun audit was a red herring: what actually broke CI">
+<meta name="twitter:description" content="Three PRs sat red for two days and everyone blamed bun audit exit 1 with 18 vulnerabilities. The audit step never even ran to failure. Here is what was actually broken.">
+<meta name="twitter:image" content="https://webdevshayan.vercel.app/og.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "bun audit was a red herring: what actually broke CI", "description": "Three PRs sat red for two days and everyone blamed bun audit exit 1 with 18 vulnerabilities. The audit step never even ran to failure. Here is what was actually broken.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app"}, "publisher": {"@type": "Person", "name": "Shayan Ali"}, "mainEntityOfPage": "https://webdevshayan.vercel.app/posts/bun-audit-red-herring", "image": "https://webdevshayan.vercel.app/og.png", "keywords": ["ci", "debugging", "go"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdevshayan.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Field Notes", "item": "https://webdevshayan.vercel.app/posts"}, {"@type": "ListItem", "position": 3, "name": "bun audit was a red herring: what actually broke CI", "item": "https://webdevshayan.vercel.app/posts/bun-audit-red-herring"}]}]</script>
 </head>
 <body class="relative antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
@@ -227,8 +250,8 @@
       </div>
       <div class="flex flex-wrap gap-2 pb-8 mb-10 border-b border-line"><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">ci</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">security</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">bun</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">golangci-lint</span><span class="font-mono text-[11px] sm:text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">tooling</span></div>
       <div class="article-body">
-<p>Three pull requests sat red for two days. The story everyone repeated: bun audit exits 1, eighteen vulnerabilities, six critical, therefore the pipeline is angry about security. The story was wrong in the most annoying way possible. The audit step had <code>continue-on-error: true</code>, so it could never fail the pipeline. Meanwhile the actual failure was 27 doc-comment and formatting lints that nobody read because the summary line said the word "audit".</p>
-<p>This is a public confession and a checklist. The repo is <a href="https://github.com/webdevshayan/entityflow">entityflow</a>, the logs are public, and every mistake below happened on my watch or on my agents' watches.</p>
+<p>A red CI run sent everyone chasing a security scanner that could not fail the build. Three pull requests sat red for two days. The story everyone repeated: bun audit exits 1, eighteen vulnerabilities, six critical, therefore the pipeline is angry about security. The story was wrong in the most annoying way possible. The audit step had <code>continue-on-error: true</code>, so it could never fail the pipeline. Meanwhile the actual failure was 27 doc-comment and formatting lints that nobody read because the summary line said the word "audit".</p>
+<p>This is a public confession and a checklist. The repo is <a href="https://github.com/webdevshayan/entityflow">entityflow</a>, the logs are public, and every mistake below happened on my watch or on changes written by the coding agents I run.</p>
 <h2>What the logs actually said</h2>
 <p>PR #60 was failing golangci-lint on nine issues: four wrong-form package docs in new packages under <code>agents/crm</code> and five undocumented exported consts and types in the CRM store. Hidden behind that, prettier wanted 21 files reformatted. PR #61 had the same class of problem, worse: eighteen visible lint issues that deduplicated to twenty-four real ones, including three files that never got gofmt'd, a De Morgan rewrite, and a struct parameter that the code accepted and then ignored. Not one of those was a vulnerability. Twenty-four mechanical issues, all fixed in one commit, and the branch went green the same hour. The vulnerability story contributed exactly zero blockers to any of the three PRs.</p>
 <p>The audit step, the one everyone blamed, is configured to continue on error. It was theater. We were staring at a red X, pattern-matching it to the scariest word in the log, and shipping nothing while the real fix was <code>gofmt -w</code> and some doc comments.</p>
@@ -240,10 +263,15 @@
 <h2>The rules I am keeping</h2>
 <p>A signal step never gets <code>continue-on-error</code>. If bun audit matters, let it fail the build and fix the findings. If it does not matter, delete the step, because a warning that never blocks trains every human and every agent to ignore warnings.</p>
 <p>A red check has one root cause until you read its log. Reading the log first would have saved two days. Agents are worse about this than humans: they see the advisory summary and start writing essays about CVEs when the answer is a missing doc comment on line 3 of <code>store.go</code>.</p>
-<p>Local gates must match CI exactly, tool for tool, flag for flag. Our local gates skipped golangci-lint while CI ran it, which produced the fiction of "green locally, red in CI". Same tools, same config, same versions, or the gate is a mood ring.</p>
+<p>Local gates must match CI exactly, tool for tool, flag for flag. The local gates skipped golangci-lint while CI ran it, which produced the fiction of "green locally, red in CI". Same tools, same config, same versions, or the gate is a mood ring.</p>
 <p>Dependency bumps for real CVEs outrank audit exit codes. Merge the lockfile, ship the patch, and treat scanner noise as inventory rather than verdict.</p>
-<p>One more rule, learned the hard way with an agent fleet: whatever story explains the red X first gets repeated louder and louder. Agents, like tired humans, pattern-match the scariest word in a log and build a narrative around it. The fix is boring and structural: the first response to any red check is the job log itself, line by line, before anyone writes a single sentence about root cause. My fleet's runbooks now say it explicitly, and the review gate rejects any diagnosis that does not link the log line it is based on.</p>
-<p>bun audit exited 1 the whole time and told us nothing. The lint log told us everything in one read. Keep the signal, delete the theater, and when the build is red, read before you theorize.</p>
+<p>One more rule, learned with an agent fleet: whatever story explains the red X first gets repeated louder and louder. Agents, like tired humans, pattern-match the scariest word in a log and build a narrative around it. The fix is boring and structural: the first response to any red check is the job log itself, line by line, before anyone writes a single sentence about root cause. My review gate now rejects any diagnosis that does not link the log line it is based on.</p>
+<h3>Should audit steps ever fail the build?</h3>
+<p>If you act on its findings, yes: let it fail and fix the report. If you never act on it, the step is inventory at best and noise at worst, and <code>continue-on-error</code> makes it invisible either way. Decide which one it is and make the config agree.</p>
+<h3>How do I find the real failure fast?</h3>
+<p>Open the job log and read to the first red line, not the scariest word. Then check whether the failing step is one that is allowed to fail. Two minutes of reading beats two days of confident theory.</p>
+<h3>Do local gates really need to match CI?</h3>
+<p>Yes, exactly, or your local green is a different test than CI's red. Same tools, same versions, same flags. A gate that runs a subset is a mood ring with a checkmark.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="agent-fleet-needs-manager.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">← OLDER</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"Your agent fleet needs a manager, not a hero"</div></a><a href="laravel-rust-monolith-compiler.html" class="bento-card p-5 sm:p-7 min-w-0 group sm:text-right"><div class="font-mono text-xs text-muted mb-3">NEWER →</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"Laravel Rust: the monolith just got a compiler"</div></a></div>
     </div>
