@@ -1,0 +1,1120 @@
+{
+  "at": "2026-12-19T06:28:55.142Z",
+  "status": "open",
+  "round": 3,
+  "quick": false,
+  "reused": false,
+  "page": "index.html",
+  "fingerprint": "1b2637012e960a1e",
+  "checkFingerprint": "1b2637012e960a1e",
+  "asks": [
+    {
+      "ask": "see the shipped work",
+      "id": "work",
+      "outcome": "show",
+      "legacy": false,
+      "state": "works",
+      "line": "see the shipped work -> show — works"
+    },
+    {
+      "ask": "read how the work ships",
+      "id": "approach",
+      "outcome": "show",
+      "legacy": false,
+      "state": "works",
+      "line": "read how the work ships -> show — works"
+    },
+    {
+      "ask": "read the field notes",
+      "id": "notes",
+      "outcome": "show",
+      "legacy": false,
+      "state": "works",
+      "line": "read the field notes -> show — works"
+    },
+    {
+      "ask": "contact by email",
+      "id": "contact",
+      "outcome": "show",
+      "legacy": false,
+      "state": "works",
+      "line": "contact by email -> show — works"
+    }
+  ],
+  "fails": [
+    {
+      "check": "off-viewport",
+      "where": "(the page)",
+      "msg": "the page is 1010px wide on a 896px screen and scrolls sideways",
+      "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+      "widths": [
+        896
+      ],
+      "from": "consistency",
+      "ids": [
+        "off-viewport"
+      ],
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "section-height",
+      "where": "#work section.section \"Shipped systems Six repositories\"",
+      "msg": "an empty strip of 919px between two pieces of its content, 43% of its 2157px",
+      "fix": "let the section be as tall as its content and its air (no height, min-height or padding of its own) and close a hole between its parts; merge a short block into the section above, or give it the picture it lacks",
+      "widths": [
+        390
+      ],
+      "from": "layout",
+      "ids": [
+        "section-height"
+      ],
+      "wheres": [
+        "#work section.section \"Shipped systems Six repositories\""
+      ]
+    }
+  ],
+  "warns": [
+    {
+      "check": "hero-screen",
+      "where": "body",
+      "msg": "not measured at 1440px: the page did not load (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "make the page load and lay out at this width (the probe error says what stopped it), then run the check again",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "body"
+      ]
+    },
+    {
+      "check": "section-height",
+      "where": "body",
+      "msg": "not measured at 1440px: the page did not load (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "make the page load and lay out at this width (the probe error says what stopped it), then run the check again",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "body"
+      ]
+    },
+    {
+      "check": "section-air",
+      "where": "body",
+      "msg": "not measured at 1440px: the page did not load (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "make the page load and lay out at this width (the probe error says what stopped it), then run the check again",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "body"
+      ]
+    },
+    {
+      "check": "one-section",
+      "where": "body",
+      "msg": "not measured at 1440px: the page did not load (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "make the page load and lay out at this width (the probe error says what stopped it), then run the check again",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "body"
+      ]
+    },
+    {
+      "check": "one-heading",
+      "where": "body",
+      "msg": "not measured at 1440px: the page did not load (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "make the page load and lay out at this width (the probe error says what stopped it), then run the check again",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "body"
+      ]
+    },
+    {
+      "check": "row-lines",
+      "where": "body",
+      "msg": "not measured at 1440px: the page did not load (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "make the page load and lay out at this width (the probe error says what stopped it), then run the check again",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "body"
+      ]
+    },
+    {
+      "check": "split-pair",
+      "where": "body",
+      "msg": "not measured at 1440px: the page did not load (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "make the page load and lay out at this width (the probe error says what stopped it), then run the check again",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "body"
+      ]
+    },
+    {
+      "check": "word-budget",
+      "where": "(the page)",
+      "msg": "the page says 752 words over 7.5 screens outside the nav, the footer and its product windows (78 more there, the product's own, not counted); a page of 8 sections has a budget of about 320 over 9 screens (warned past 400; the studied pages say about 290 over 7.5)",
+      "fix": "cut sentences before sections until the page sits near the plan's words line; a picture says what a paragraph would. A page that keeps it says why in the report",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "hidden-content",
+      "where": "(the page)",
+      "msg": "partly measured: content hidden until a script reveals it (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "heading-lines",
+      "where": "(the page)",
+      "msg": "partly measured: the rules settle block (Runtime.evaluate: the tab crashed (its renderer died)); the rules block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "too-much-text",
+      "where": "(the page)",
+      "msg": "partly measured: the rules settle block (Runtime.evaluate: the tab crashed (its renderer died)); the rules block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "cramped",
+      "where": "(the page)",
+      "msg": "partly measured: the rules settle block (Runtime.evaluate: the tab crashed (its renderer died)); the rules block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "picture-mix",
+      "where": "(the page)",
+      "msg": "partly measured: the rules settle block (Runtime.evaluate: the tab crashed (its renderer died)); the rules block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "motion-missing",
+      "where": "(the page)",
+      "msg": "partly measured: the motion walk block (Runtime.evaluate: the tab crashed (its renderer died)); the motion analyse block (Runtime.evaluate: the tab crashed (its renderer died)); the motion block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "motion-same",
+      "where": "(the page)",
+      "msg": "partly measured: the motion walk block (Runtime.evaluate: the tab crashed (its renderer died)); the motion analyse block (Runtime.evaluate: the tab crashed (its renderer died)); the motion block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "motion-big",
+      "where": "(the page)",
+      "msg": "partly measured: the motion walk block (Runtime.evaluate: the tab crashed (its renderer died)); the motion analyse block (Runtime.evaluate: the tab crashed (its renderer died)); the motion block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "motion-hold",
+      "where": "(the page)",
+      "msg": "partly measured: the motion walk block (Runtime.evaluate: the tab crashed (its renderer died)); the motion analyse block (Runtime.evaluate: the tab crashed (its renderer died)); the motion block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "hairline-heavy",
+      "where": "(the page)",
+      "msg": "partly measured: the finish settle block (Runtime.evaluate: the tab crashed (its renderer died)); the finish block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "icon-rainbow",
+      "where": "(the page)",
+      "msg": "partly measured: the finish settle block (Runtime.evaluate: the tab crashed (its renderer died)); the finish block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "mockup-glow",
+      "where": "(the page)",
+      "msg": "partly measured: the finish settle block (Runtime.evaluate: the tab crashed (its renderer died)); the finish block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "device-satellites",
+      "where": "(the page)",
+      "msg": "partly measured: the finish settle block (Runtime.evaluate: the tab crashed (its renderer died)); the finish block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "device-bezel",
+      "where": "(the page)",
+      "msg": "partly measured: the finish settle block (Runtime.evaluate: the tab crashed (its renderer died)); the finish block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "diagram-dense",
+      "where": "(the page)",
+      "msg": "partly measured: the finish settle block (Runtime.evaluate: the tab crashed (its renderer died)); the finish block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "mockup-words",
+      "where": "(the page)",
+      "msg": "partly measured: the finish settle block (Runtime.evaluate: the tab crashed (its renderer died)); the finish block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "hero-empty-column",
+      "where": "(the page)",
+      "msg": "partly measured: the finish settle block (Runtime.evaluate: the tab crashed (its renderer died)); the finish block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "words-beside-picture",
+      "where": "(the page)",
+      "msg": "partly measured: the finish settle block (Runtime.evaluate: the tab crashed (its renderer died)); the finish block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "swap-to-split",
+      "where": "(the page)",
+      "msg": "partly measured: the finish settle block (Runtime.evaluate: the tab crashed (its renderer died)); the finish block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "line-diagram",
+      "where": "(the page)",
+      "msg": "partly measured: the pictures2 settle block (Runtime.evaluate: the tab crashed (its renderer died)); the pictures2 block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "product-texture",
+      "where": "(the page)",
+      "msg": "partly measured: the pictures2 settle block (Runtime.evaluate: the tab crashed (its renderer died)); the pictures2 block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "bar-covers",
+      "where": "(the page)",
+      "msg": "partly measured: the phone2 settle block (Runtime.evaluate: the tab crashed (its renderer died)); the phone2 block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "phone-cut",
+      "where": "(the page)",
+      "msg": "partly measured: the phone2 settle block (Runtime.evaluate: the tab crashed (its renderer died)); the phone2 block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "option-stack",
+      "where": "(the page)",
+      "msg": "partly measured: the phone2 settle block (Runtime.evaluate: the tab crashed (its renderer died)); the phone2 block (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "scene-flat",
+      "where": "(the page)",
+      "msg": "partly measured: the scene-flat probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "grounds",
+      "where": "(the page)",
+      "msg": "partly measured: the grounds probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "type-scale",
+      "where": "(the page)",
+      "msg": "partly measured: the type-scale probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "stage-beats",
+      "where": "(the page)",
+      "msg": "partly measured: the stage-beats probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "wordless-screen",
+      "where": "(the page)",
+      "msg": "partly measured: the wordless-screen probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "picture-overlap",
+      "where": "(the page)",
+      "msg": "partly measured: the picture-overlap probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "photo-grade",
+      "where": "(the page)",
+      "msg": "partly measured: the photo-grade probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "photo-count",
+      "where": "(the page)",
+      "msg": "partly measured: the photo-count probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "caption-box",
+      "where": "(the page)",
+      "msg": "partly measured: the caption-box probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "picture-bleed",
+      "where": "(the page)",
+      "msg": "partly measured: the picture-bleed probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "form-slab",
+      "where": "(the page)",
+      "msg": "partly measured: the form-slab probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "fragment-screen",
+      "where": "(the page)",
+      "msg": "partly measured: the fragment-screen probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "toggle-pair",
+      "where": "(the page)",
+      "msg": "partly measured: the toggle-pair probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "nav-blank",
+      "where": "(the page)",
+      "msg": "partly measured: the nav-blank probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "label-reach",
+      "where": "(the page)",
+      "msg": "partly measured: the label-reach probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "heading-slide",
+      "where": "(the page)",
+      "msg": "partly measured: the heading-slide probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "twin-action",
+      "where": "(the page)",
+      "msg": "partly measured: the twin-action probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "nav-cut",
+      "where": "(the page)",
+      "msg": "partly measured: the nav-cut probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "edge-scrap",
+      "where": "(the page)",
+      "msg": "partly measured: the edge-scrap probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "hero-repeat",
+      "where": "(the page)",
+      "msg": "partly measured: the hero-repeat probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "photo-soft",
+      "where": "(the page)",
+      "msg": "partly measured: the photo-soft probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "hero-busy",
+      "where": "(the page)",
+      "msg": "partly measured: the hero-busy probe (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "own-count",
+      "where": "page",
+      "msg": "8 sections include 1 own sections",
+      "fix": "",
+      "widths": [
+        390,
+        1440
+      ],
+      "from": "consistency",
+      "wheres": [
+        "page"
+      ]
+    },
+    {
+      "check": "tap-size",
+      "where": "header.nav-site > div.nav-site__in > a.nav-site__brand \"Shayan Ali\"",
+      "msg": "a 110x28px tap target: under the 44px a phone needs",
+      "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+      "widths": [
+        390,
+        320
+      ],
+      "from": "consistency",
+      "wheres": [
+        "header.nav-site > div.nav-site__in > a.nav-site__brand \"Shayan Ali\"",
+        "div.wrap.hero__grid > div:nth-of-type(1) > div.hero__actions.m-enter > a.link \"Field notes\"",
+        "input#seamRange",
+        "article.case--lead > div:nth-of-type(1) > h3 > a \"t3code\"",
+        "div.wrap > article.case--wide > h3 > a \"skills\"",
+        "section#notes > div.wrap > div.section-head.section-head--row > a.link \"All field notes\"",
+        "dl.facts.close__facts > div:nth-of-type(1) > dd > a \"webdevshayan\"",
+        "footer.footer > div.footer__in > span:nth-of-type(2) > a:nth-of-type(1) \"GitHub\""
+      ]
+    },
+    {
+      "check": "no-visual",
+      "where": "section#work \"Shipped systems\"",
+      "msg": "Pictures, effects and mocks cover 18% of the section against a 25% minimum, so add a picture showing the feature.",
+      "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+      "widths": [
+        390
+      ],
+      "from": "consistency",
+      "wheres": [
+        "section#work \"Shipped systems\""
+      ]
+    },
+    {
+      "check": "nav-family",
+      "where": "header.nav-site",
+      "msg": "the nav's links and actions use 2 type families (Geist, Arial)",
+      "fix": "keep one nav on every screen: the same bar, fill, links and type",
+      "widths": [
+        390
+      ],
+      "from": "consistency",
+      "wheres": [
+        "header.nav-site"
+      ]
+    },
+    {
+      "check": "copy-contrast",
+      "msg": "contrast frames (\"X, not Y\", isn't, rather than, instead of, without the): 3, budget 2",
+      "fix": "state the positive fact on its own; count all the forms together (references/copy-tells.md)",
+      "widths": [],
+      "from": "copy",
+      "where": "copy x3: \"rather than\", \", not v\"",
+      "exact": false,
+      "wheres": [
+        "copy x3: \"rather than\", \", not v\""
+      ]
+    },
+    {
+      "check": "copy-cap-word",
+      "msg": "2 words that stand in for a claim (innovative, streamlined, curated, high-quality, hassle-free)",
+      "fix": "say what is new, how many steps it saves, who chose it and how, what it is made of (references/copy-tells.md)",
+      "widths": [],
+      "from": "copy",
+      "where": "copy x2: \"curated\"",
+      "exact": false,
+      "wheres": [
+        "copy x2: \"curated\""
+      ]
+    },
+    {
+      "check": "copy-em-dash",
+      "msg": "7 em dashes in the body (budget 2)",
+      "fix": "use a comma, a colon, parentheses or a full stop where each is natural (references/copy-tells.md)",
+      "widths": [],
+      "from": "copy",
+      "where": "(the copy)",
+      "exact": false,
+      "wheres": [
+        "(the copy)"
+      ]
+    },
+    {
+      "check": "copy-stat-strip",
+      "msg": "stat strip x1",
+      "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+      "widths": [],
+      "from": "copy",
+      "where": "copy x1: \"6 / 119 / 184 / 168 /...\"",
+      "exact": false,
+      "wheres": [
+        "copy x1: \"6 / 119 / 184 / 168 /...\""
+      ]
+    },
+    {
+      "check": "copy-heading-words",
+      "msg": "the h2 \"168 of 184 merges passed two review gates.\" has 8 words (2 to 7)",
+      "fix": "cut it to 7 words or fewer, one idea with a turn: the lead under it carries the rest; it must sit on two lines at 1440, 1024 and 768 (heading-lines) (references/copy-tells.md)",
+      "widths": [],
+      "from": "copy",
+      "where": "copy x1: \"168 of 184 merges pas...\"",
+      "exact": false,
+      "wheres": [
+        "copy x1: \"168 of 184 merges pas...\""
+      ]
+    },
+    {
+      "check": "motion-hover-snap",
+      "msg": "a hover changes colour, fill or position with no transition: it snaps",
+      "fix": "a transition on the part itself, for the property that changes: transition: background-color 150ms var(--m-ease) (references/motion.md)",
+      "widths": [],
+      "from": "motion",
+      "where": "motion x3: \"index.html:82 .case-m...\", \"index.html:92 .case-r...\", \"index.htm...",
+      "exact": false,
+      "wheres": [
+        "motion x3: \"index.html:82 .case-m...\", \"index.html:92 .case-r...\", \"index.htm..."
+      ]
+    }
+  ],
+  "crashed": [],
+  "seconds": {
+    "consistency": 102,
+    "layout": 28
+  },
+  "composed": {
+    "ids": [
+      "top",
+      "seamRange",
+      "approach",
+      "stack",
+      "proof",
+      "notes",
+      "answers",
+      "contact",
+      "copyEmail",
+      "copyNote"
+    ],
+    "names": [],
+    "scenes": [
+      {
+        "id": "top",
+        "tag": "section",
+        "scene": null,
+        "big": null,
+        "ar": false,
+        "signature": true
+      },
+      {
+        "id": "approach",
+        "tag": "section",
+        "scene": "quiet",
+        "big": null,
+        "ar": false,
+        "signature": false
+      },
+      {
+        "id": "stack",
+        "tag": "section",
+        "scene": "quiet",
+        "big": null,
+        "ar": false,
+        "signature": false
+      },
+      {
+        "id": "proof",
+        "tag": "section",
+        "scene": "display",
+        "big": null,
+        "ar": false,
+        "signature": false
+      },
+      {
+        "id": "notes",
+        "tag": "section",
+        "scene": "quiet",
+        "big": null,
+        "ar": false,
+        "signature": false
+      },
+      {
+        "id": "answers",
+        "tag": "section",
+        "scene": "quiet",
+        "big": null,
+        "ar": false,
+        "signature": false
+      },
+      {
+        "id": "contact",
+        "tag": "section",
+        "scene": "quiet",
+        "big": null,
+        "ar": false,
+        "signature": false
+      }
+    ],
+    "hero": true,
+    "unnamed": 0
+  },
+  "licensed": [
+    {
+      "check": "no-visual",
+      "where": "section#notes",
+      "widths": [
+        390
+      ],
+      "from": "consistency"
+    },
+    {
+      "check": "thin-section",
+      "where": "#proof",
+      "widths": [
+        390
+      ],
+      "from": "consistency"
+    },
+    {
+      "check": "no-visual",
+      "where": "section#approach",
+      "widths": [
+        390
+      ],
+      "from": "consistency"
+    },
+    {
+      "check": "text-only",
+      "where": "section#proof",
+      "widths": [
+        390
+      ],
+      "from": "consistency"
+    },
+    {
+      "check": "thin-section",
+      "where": "#proof",
+      "widths": [
+        1440
+      ],
+      "from": "layout"
+    },
+    {
+      "check": "edge-left",
+      "where": "#contact h2.h-section \"Have something ambitious?\"",
+      "widths": [
+        1440
+      ],
+      "from": "layout"
+    },
+    {
+      "check": "thin-section",
+      "where": "#proof",
+      "widths": [
+        390
+      ],
+      "from": "layout"
+    },
+    {
+      "check": "hero-fold",
+      "where": "#top section.hero \"Shayan Ali Full-stack developer.\"",
+      "widths": [
+        390
+      ],
+      "from": "layout"
+    }
+  ],
+  "report": [],
+  "quiet": [
+    {
+      "check": "container-edges",
+      "where": "body",
+      "msg": "not measured at 1440px: the page did not load (Runtime.evaluate: the tab crashed (its renderer died))",
+      "fix": "make the page load and lay out at this width (the probe error says what stopped it), then run the check again",
+      "widths": [
+        1440
+      ],
+      "from": "consistency"
+    },
+    {
+      "check": "cta",
+      "where": "section#approach \"How the work ships\"",
+      "msg": "a section over 1.5 screens long with no link or button in it",
+      "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+      "widths": [
+        390
+      ],
+      "from": "consistency"
+    }
+  ],
+  "open": [
+    {
+      "check": "off-viewport",
+      "where": "(the page)",
+      "msg": "the page is 1010px wide on a 896px screen and scrolls sideways",
+      "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+      "widths": [
+        896
+      ],
+      "from": "consistency",
+      "ids": [
+        "off-viewport"
+      ],
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "section-height",
+      "where": "#work section.section \"Shipped systems Six repositories\"",
+      "msg": "an empty strip of 919px between two pieces of its content, 43% of its 2157px",
+      "fix": "let the section be as tall as its content and its air (no height, min-height or padding of its own) and close a hole between its parts; merge a short block into the section above, or give it the picture it lacks",
+      "widths": [
+        390
+      ],
+      "from": "layout",
+      "ids": [
+        "section-height"
+      ],
+      "wheres": [
+        "#work section.section \"Shipped systems Six repositories\""
+      ]
+    }
+  ],
+  "waivers": [],
+  "waived": []
+}

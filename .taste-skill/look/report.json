@@ -1,0 +1,461 @@
+{
+ "format": "taste-look/1",
+ "kind": "portfolio",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 5399,
+   "firstBytes": 160344,
+   "samples": 80,
+   "shape": {
+    "type": [
+     84,
+     500,
+     104,
+     -22
+    ],
+    "fill": [
+     93,
+     228,
+     199
+    ],
+    "menu": [
+     [
+      7,
+      2,
+      8,
+      3
+     ],
+     [
+      38,
+      2,
+      2,
+      2
+     ],
+     [
+      43,
+      2,
+      4,
+      2
+     ],
+     [
+      50,
+      2,
+      5,
+      2
+     ],
+     [
+      57,
+      2,
+      4,
+      2
+     ],
+     [
+      84,
+      1,
+      9,
+      5
+     ]
+    ],
+    "heading": [
+     7,
+     29,
+     48,
+     10
+    ],
+    "media": [
+     59,
+     26,
+     34,
+     35
+    ],
+    "action": [
+     59,
+     69,
+     34,
+     3
+    ],
+    "rhythm": [
+     92,
+     137,
+     81,
+     71,
+     41,
+     90
+    ],
+    "tones": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     6,
+     6,
+     7,
+     5,
+     4,
+     3,
+     3,
+     6,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "accent": null
+   },
+   "controls": 31,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 468,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    675,
+    1350,
+    2025,
+    2700,
+    3374,
+    4049,
+    4724,
+    5399
+   ],
+   "elapsedMs": 1142
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 6413,
+   "firstBytes": 189255,
+   "samples": 76,
+   "shape": {
+    "type": [
+     46,
+     500,
+     104,
+     -22
+    ],
+    "fill": [
+     93,
+     228,
+     199
+    ],
+    "heading": [
+     6,
+     16,
+     89,
+     6
+    ],
+    "media": [
+     6,
+     67,
+     89,
+     27
+    ],
+    "action": [
+     6,
+     43,
+     49,
+     5
+    ],
+    "rhythm": [
+     113,
+     183,
+     118,
+     88,
+     27,
+     115
+    ]
+   },
+   "controls": 28,
+   "findings": [
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#notes > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    }
+   ],
+   "counts": {
+    "triplet": 1
+   },
+   "inspectMs": 183,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    1283,
+    2565,
+    3848,
+    5130,
+    6413
+   ],
+   "elapsedMs": 536
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 4796,
+   "firstBytes": 189255,
+   "samples": 80,
+   "shape": {
+    "type": [
+     68,
+     500,
+     104,
+     -22
+    ],
+    "fill": [
+     93,
+     228,
+     199
+    ],
+    "menu": [
+     [
+      5,
+      2,
+      11,
+      4
+     ],
+     [
+      35,
+      3,
+      3,
+      3
+     ],
+     [
+      41,
+      3,
+      6,
+      3
+     ],
+     [
+      49,
+      3,
+      7,
+      3
+     ],
+     [
+      59,
+      3,
+      5,
+      3
+     ],
+     [
+      82,
+      1,
+      12,
+      6
+     ]
+    ],
+    "heading": [
+     5,
+     29,
+     49,
+     9
+    ],
+    "media": [
+     59,
+     28,
+     35,
+     31
+    ],
+    "action": [
+     59,
+     68,
+     35,
+     3
+    ],
+    "rhythm": [
+     92,
+     152,
+     89,
+     70,
+     38,
+     93
+    ]
+   },
+   "controls": 31,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 213,
+   "image": "1024x768.jpg",
+   "elapsedMs": 240
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 5124,
+   "firstBytes": 189255,
+   "samples": 80,
+   "shape": {
+    "type": [
+     51,
+     500,
+     104,
+     -22
+    ],
+    "fill": [
+     93,
+     228,
+     199
+    ],
+    "menu": [
+     [
+      5,
+      2,
+      14,
+      3
+     ],
+     [
+      31,
+      2,
+      4,
+      2
+     ],
+     [
+      38,
+      2,
+      8,
+      2
+     ],
+     [
+      49,
+      2,
+      9,
+      2
+     ],
+     [
+      60,
+      2,
+      7,
+      2
+     ],
+     [
+      78,
+      1,
+      16,
+      4
+     ]
+    ],
+    "heading": [
+     5,
+     13,
+     89,
+     5
+    ],
+    "media": [
+     5,
+     48,
+     89,
+     43
+    ],
+    "action": [
+     5,
+     98,
+     89,
+     2
+    ],
+    "rhythm": [
+     107,
+     129,
+     77,
+     59,
+     23,
+     75
+    ]
+   },
+   "controls": 31,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 186,
+   "image": "768x1024.jpg",
+   "elapsedMs": 233
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 7208,
+   "firstBytes": 189255,
+   "samples": 76,
+   "shape": {
+    "type": [
+     46,
+     500,
+     104,
+     -22
+    ],
+    "fill": [
+     93,
+     228,
+     199
+    ],
+    "heading": [
+     6,
+     19,
+     88,
+     7
+    ],
+    "media": [
+     6,
+     92,
+     88,
+     25
+    ],
+    "action": [
+     6,
+     55,
+     60,
+     6
+    ],
+    "rhythm": [
+     139,
+     229,
+     154,
+     107,
+     37,
+     145
+    ]
+   },
+   "controls": 28,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 203,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 0
+    }
+   ],
+   "elapsedMs": 425
+  }
+ ],
+ "readyMs": 548,
+ "sampledMs": 3124,
+ "elapsedMs": 3537,
+ "overview": "overview.jpg"
+}
