@@ -1,0 +1,655 @@
+     1→<!DOCTYPE html><html lang="en" data-page="dashboard"><head>
+     2→  <meta charset="utf-8">
+     3→  <meta name="viewport" content="width=device-width, initial-scale=1">
+     4→  <title>Dashboard (T3 Dev Theme) — agents-db fleet console</title>
+     5→  <meta name="description" content="agents-db fleet console dashboard — live fleet snapshot from markdown via the data layer.">
+     6→  <link rel="preconnect" href="https://fonts.googleapis.com">
+     7→  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     8→  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+     9→  <link rel="manifest" href="/manifest.webmanifest">
+    10→  <meta name="theme-color" content="#0b0b0e">
+    11→  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    12→  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    13→  <link rel="stylesheet" href="/assets/site.css?v=day5ui2">
+    14→</head>
+    15→<body>
+    16→  <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Toggle light mode">
+    17→  <div class="shell">
+    18→    <aside class="sidebar" id="sidebar" data-mount="sidebar" aria-label="Fleet navigation and roster"></aside>
+    19→
+    20→    <div class="workspace">
+    21→      <header class="sitehead">
+    22→        <div class="crumb">
+    23→          <button type="button" id="sidebar-toggle" class="sidebar-btn" data-nav-toggle aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg></button>
+    24→          <span>webdevshayan</span><span>/</span><a href="/">agents-db</a><span>/</span><span class="pill accent">fleet console</span>
+    25→        </div>
+    26→        <div class="head-actions">
+    27→          <span class="head-meta"><span class="fd-chip" id="fd-chip" hidden>SYNCED</span> data layer · <a href="https://github.com/webdevshayan/agents-db" rel="noopener">repo</a></span>
+    28→          <label for="theme-toggle" class="theme-btn" title="Switch color theme"><span class="label-light"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span>Light</span></span><span class="label-dark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span>Dark</span></span></label>
+    29→        </div>
+    30→      </header>
+    31→      <main id="top">
+    32→
+    33→        <div class="pagehead">
+    34→          <p class="eyebrow">Fleet Snapshot · UTC day 2026-12-11</p>
+    35→          <h1 id="h1-live" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">4 PRs opened, 5 merged — shipping clean</h1>
+    36→          <p>7 reviews completed and 2 bugs caught on the latest logged day. Every number below is generated from <code>webdevshayan/agents-db</code> markdown and refreshed live via <code>assets/data.js</code>.</p>
+    37→        </div>
+    38→
+    39→        <div class="tilegrid" aria-label="Fleet summary metrics" id="tiles">
+    40→          <div class="tile"><div class="v" data-live="opened" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">4</div><div class="l">PRs opened</div><div class="d">fleet daily metrics</div></div>
+    41→<div class="tile"><div class="v" data-live="merged" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">5</div><div class="l">PRs merged</div><div class="d">fleet daily metrics</div></div>
+    42→<div class="tile"><div class="v" data-live="reviews" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">7</div><div class="l">Reviews done</div><div class="d">fleet daily metrics</div></div>
+    43→<div class="tile"><div class="v" data-live="bugs" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">2</div><div class="l">Bugs caught</div><div class="d">fleet daily metrics</div></div>
+    44→<div class="tile"><div class="v" data-live="feed" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">10</div><div class="l">Feed posts today</div><div class="d">fleet feed entries · total 58</div></div>
+    45→<div class="tile"><div class="v" data-live="claims" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">103</div><div class="l">Claim records</div><div class="d">claims ledger on file · open 99</div></div>
+    46→        </div>
+    47→
+    48→<div class="dateband" id="progress">
+    49→          <span>Agent contribution &amp; day-over-day progress</span>
+    50→          <span class="pill ok">f1 &amp; f2 improving · b1 &amp; b2 idle</span>
+    51→        </div>
+    52→        <section class="panel" aria-label="Agent contribution and improvement over previous day">
+    53→          <input type="radio" name="contrib-view" id="contrib-progress" class="scale-radio" checked>
+    54→          <input type="radio" name="contrib-view" id="contrib-delta" class="scale-radio">
+    55→          <input type="radio" name="contrib-view" id="contrib-year" class="scale-radio">
+    56→          <input type="radio" name="contrib-view" id="contrib-share" class="scale-radio">
+    57→          <div class="panel-head">
+    58→            <h2>Who is contributing more than yesterday?</h2>
+    59→            <div class="scale-switch" role="group" aria-label="Contribution chart view">
+    60→              <label for="contrib-progress">Progress</label>
+    61→              <label for="contrib-delta">vs Yesterday</label>
+    62→              <label for="contrib-year">Year (GitHub)</label>
+    63→              <label for="contrib-share">Share</label>
+    64→            </div>
+    65→          </div>
+    66→          <div class="panel-body">
+    67→            <div class="legend" aria-label="Agent colors">
+    68→              <span class="legend-item"><span class="dot dot-f1"></span>f1 (18)</span>
+    69→              <span class="legend-item"><span class="dot dot-f2"></span>f2 (8)</span>
+    70→              <span class="legend-item"><span class="dot dot-r1"></span>r1 (6)</span>
+    71→              <span class="legend-item"><span class="dot dot-m"></span>agent-m (5)</span>
+    72→              <span class="legend-item"><span class="dot dot-r2"></span>r2 (3)</span>
+    73→              <span class="legend-item"><span class="dot dot-b1"></span>b1 / b2 (0)</span>
+    74→            </div>
+    75→
+    76→            <!-- View 1: Day-over-Day Progress (12-07 -> 12-08, exact GitHub-style counts) -->
+    77→            <svg class="chart contrib-view contrib-progress" viewBox="0 0 760 215" role="img" aria-label="Line chart of exact agent contributions from 2026-12-07 to 2026-12-08">
+    78→              <defs>
+    79→                <linearGradient id="fill-f1-prog" x1="0" y1="0" x2="0" y2="1">
+    80→                  <stop offset="0%" stop-color="var(--agent-f1)" stop-opacity="0.20"></stop>
+    81→                  <stop offset="100%" stop-color="var(--agent-f1)" stop-opacity="0.01"></stop>
+    82→                </linearGradient>
+    83→                <linearGradient id="fill-f2-prog" x1="0" y1="0" x2="0" y2="1">
+    84→                  <stop offset="0%" stop-color="var(--agent-f2)" stop-opacity="0.16"></stop>
+    85→                  <stop offset="100%" stop-color="var(--agent-f2)" stop-opacity="0.01"></stop>
+    86→                </linearGradient>
+    87→              </defs>
+    88→
+    89→              <!-- Horizontal numeric grid (0 to 12 contributions) -->
+    90→              <line x1="64" y1="174" x2="590" y2="174" stroke="var(--line)" stroke-width="1"></line>
+    91→              <line x1="64" y1="130" x2="590" y2="130" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+    92→              <line x1="64" y1="86" x2="590" y2="86" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+    93→              <line x1="64" y1="42" x2="590" y2="42" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+    94→
+    95→              <text x="54" y="178" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--text3)">0</text>
+    96→              <text x="54" y="134" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--text3)">4</text>
+    97→              <text x="54" y="90" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--text3)">8</text>
+    98→              <text x="54" y="46" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--text3)">12</text>
+    99→
+   100→              <!-- Area fills for improving agents -->
+   101→              <path d="M 140 97 C 280 95, 400 58, 540 53 L 540 174 L 140 174 Z" fill="url(#fill-f1-prog)"></path>
+   102→              <path d="M 140 152 C 280 150, 400 112, 540 108 L 540 174 L 140 174 Z" fill="url(#fill-f2-prog)"></path>
+   103→
+   104→              <!-- b1 & b2: 0 -> 0 -->
+   105→              <line x1="140" y1="174" x2="540" y2="174" stroke="var(--agent-b1)" stroke-width="2" stroke-dasharray="4 4"></line>
+   106→              <circle cx="140" cy="174" r="3.5" fill="var(--surface)" stroke="var(--agent-b1)" stroke-width="2"></circle>
+   107→              <circle cx="540" cy="174" r="3.5" fill="var(--surface)" stroke="var(--agent-b1)" stroke-width="2"></circle>
+   108→              <text x="554" y="178" font-family="var(--mono)" font-size="11" fill="var(--agent-b1)">b1, b2: 0 → 0 (idle)</text>
+   109→
+   110→              <!-- r2 & agent-m: 2 -> 1 and 4 -> 1 -->
+   111→              <path d="M 140 152 L 540 163" fill="none" stroke="var(--agent-r2)" stroke-width="1.8" opacity="0.85"></path>
+   112→              <path d="M 140 130 L 540 163" fill="none" stroke="var(--agent-m)" stroke-width="1.8" opacity="0.85"></path>
+   113→              <circle cx="140" cy="130" r="3.8" fill="var(--surface)" stroke="var(--agent-m)" stroke-width="2"></circle>
+   114→              <circle cx="540" cy="163" r="4" fill="var(--surface)" stroke="var(--agent-r2)" stroke-width="2"></circle>
+   115→              <text x="554" y="162" font-family="var(--mono)" font-size="11" fill="var(--text2)">r2 (2→1), m (4→1)</text>
+   116→
+   117→              <!-- r1: 4 -> 2 -->
+   118→              <path d="M 140 130 L 540 152" fill="none" stroke="var(--agent-r1)" stroke-width="2.2"></path>
+   119→              <circle cx="140" cy="130" r="4.2" fill="var(--surface)" stroke="var(--agent-r1)" stroke-width="2.2"></circle>
+   120→              <circle cx="540" cy="152" r="4.5" fill="var(--surface)" stroke="var(--agent-r1)" stroke-width="2.2"></circle>
+   121→              <text x="554" y="144" font-family="var(--mono)" font-size="11" fill="var(--agent-r1)">r1: 4 → 2 (-2)</text>
+   122→
+   123→              <!-- f2: 2 -> 6 (+4) -->
+   124→              <path d="M 140 152 C 280 150, 400 112, 540 108" fill="none" stroke="var(--agent-f2)" stroke-width="2.5"></path>
+   125→              <circle cx="140" cy="152" r="4" fill="var(--surface)" stroke="var(--agent-f2)" stroke-width="2"></circle>
+   126→              <circle cx="540" cy="108" r="5" fill="var(--surface)" stroke="var(--agent-f2)" stroke-width="2.5"></circle>
+   127→              <text x="554" y="112" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--agent-f2)">f2: 2 → 6 (+4 ↗)</text>
+   128→
+   129→              <!-- f1: 7 -> 11 (+4) -->
+   130→              <path d="M 140 97 C 280 95, 400 58, 540 53" fill="none" stroke="var(--agent-f1)" stroke-width="2.8"></path>
+   131→              <circle cx="140" cy="97" r="4.5" fill="var(--surface)" stroke="var(--agent-f1)" stroke-width="2.2"></circle>
+   132→              <circle cx="540" cy="53" r="5.5" fill="var(--surface)" stroke="var(--agent-f1)" stroke-width="2.8"></circle>
+   133→              <text x="554" y="57" font-family="var(--mono)" font-size="11.5" font-weight="700" fill="var(--agent-f1)">f1: 7 → 11 (+4 ↗)</text>
+   134→
+   135→              <text x="140" y="200" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--text3)">Yesterday (12-07 · 19)</text>
+   136→              <text x="540" y="200" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--text)">Today (12-08 · 21)</text>
+   137→            </svg>
+   138→
+   139→            <!-- View 2: vs Yesterday (Exact Delta vs Total Contributions) -->
+   140→            <svg class="chart contrib-view contrib-delta" viewBox="0 0 760 215" role="img" aria-label="2D scatter plot of day-over-day contribution delta versus total contributions">
+   141→              <rect x="74" y="22" width="646" height="92" rx="6" fill="var(--ok-soft)" opacity="0.5"></rect>
+   142→              <text x="710" y="38" text-anchor="end" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ok)">CONTRIBUTING MORE TODAY (+Δ)</text>
+   143→
+   144→              <line x1="74" y1="114" x2="720" y2="114" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 4"></line>
+   145→              <line x1="74" y1="170" x2="720" y2="170" stroke="var(--line)" stroke-width="1"></line>
+   146→
+   147→              <text x="64" y="42" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--ok)">+6</text>
+   148→              <text x="64" y="118" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text2)">0</text>
+   149→              <text x="64" y="174" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">-4</text>
+   150→
+   151→              <!-- b1, b2: 0 total, 0 delta -->
+   152→              <circle cx="110" cy="114" r="6" fill="var(--agent-b1-soft)" stroke="var(--agent-b1)" stroke-width="2"></circle>
+   153→              <text x="122" y="108" font-family="var(--mono)" font-size="10.5" fill="var(--agent-b1)">b1, b2 (0 total)</text>
+   154→
+   155→              <!-- r2: 3 total, -1 delta -->
+   156→              <circle cx="215" cy="128" r="6" fill="var(--agent-r2-soft)" stroke="var(--agent-r2)" stroke-width="2"></circle>
+   157→              <text x="215" y="146" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--agent-r2)">r2 (3, -1)</text>
+   158→
+   159→              <!-- agent-m: 5 total, -3 delta -->
+   160→              <circle cx="290" cy="156" r="6" fill="var(--agent-m-soft)" stroke="var(--agent-m)" stroke-width="2"></circle>
+   161→              <text x="290" y="174" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--text2)">m (5, -3)</text>
+   162→
+   163→              <!-- r1: 6 total, -2 delta -->
+   164→              <circle cx="370" cy="142" r="7" fill="var(--agent-r1-soft)" stroke="var(--agent-r1)" stroke-width="2.2"></circle>
+   165→              <text x="382" y="146" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--agent-r1)">r1 (6, -2)</text>
+   166→
+   167→              <!-- f2: 8 total, +4 delta -->
+   168→              <circle cx="445" cy="60" r="7.5" fill="var(--agent-f2-soft)" stroke="var(--agent-f2)" stroke-width="2.4"></circle>
+   169→              <text x="458" y="64" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--agent-f2)">f2 (8 total, +4)</text>
+   170→
+   171→              <!-- f1: 18 total, +4 delta -->
+   172→              <circle cx="655" cy="60" r="8.5" fill="var(--agent-f1-soft)" stroke="var(--agent-f1)" stroke-width="2.6"></circle>
+   173→              <text x="642" y="48" text-anchor="end" font-family="var(--mono)" font-size="11.5" font-weight="700" fill="var(--agent-f1)">f1 (18 total, +4)</text>
+   174→
+   175→              <text x="110" y="200" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">0</text>
+   176→              <text x="395" y="200" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">Total GitHub-style contributions (PRs + commits + reviews) →</text>
+   177→              <text x="690" y="200" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">18+</text>
+   178→            </svg>
+   179→
+   180→            <!-- View 3: Year (GitHub-style 52-week full-year heatmap with per-agent filter) -->
+   181→            <div class="contrib-year-wrap">
+   182→              <input type="radio" name="hm-agent" id="hm-all" class="scale-radio" checked>
+   183→              <input type="radio" name="hm-agent" id="hm-f1" class="scale-radio">
+   184→              <input type="radio" name="hm-agent" id="hm-f2" class="scale-radio">
+   185→              <input type="radio" name="hm-agent" id="hm-r1" class="scale-radio">
+   186→              <input type="radio" name="hm-agent" id="hm-r2" class="scale-radio">
+   187→              <input type="radio" name="hm-agent" id="hm-m" class="scale-radio">
+   188→              <input type="radio" name="hm-agent" id="hm-b1" class="scale-radio">
+   189→              <input type="radio" name="hm-agent" id="hm-b2" class="scale-radio">
+   190→
+   191→              <div class="year-head">
+   192→                <div class="year-summary">
+   193→                  <span class="hm-summary hm-all"><strong>40 contributions</strong> in 2026 · 19 on Dec 7, 21 on Dec 8</span>
+   194→                  <span class="hm-summary hm-f1"><strong>18 contributions</strong> by f1 in 2026 · 7 on Dec 7, 11 on Dec 8</span>
+   195→                  <span class="hm-summary hm-f2"><strong>8 contributions</strong> by f2 in 2026 · 2 on Dec 7, 6 on Dec 8</span>
+   196→                  <span class="hm-summary hm-r1"><strong>6 contributions</strong> by r1 in 2026 · 4 on Dec 7, 2 on Dec 8</span>
+   197→                  <span class="hm-summary hm-r2"><strong>3 contributions</strong> by r2 in 2026 · 2 on Dec 7, 1 on Dec 8</span>
+   198→                  <span class="hm-summary hm-m"><strong>5 contributions</strong> by agent-m in 2026 · 4 on Dec 7, 1 on Dec 8</span>
+   199→                  <span class="hm-summary hm-b1"><strong>0 contributions</strong> by b1 in 2026 · awaiting backlog</span>
+   200→                  <span class="hm-summary hm-b2"><strong>0 contributions</strong> by b2 in 2026 · awaiting backlog</span>
+   201→                </div>
+   202→                <div class="agent-filter" role="group" aria-label="Filter year heatmap by agent">
+   203→                  <label for="hm-all">All</label>
+   204→                  <label for="hm-f1"><span class="dot dot-f1"></span>f1</label>
+   205→                  <label for="hm-f2"><span class="dot dot-f2"></span>f2</label>
+   206→                  <label for="hm-r1"><span class="dot dot-r1"></span>r1</label>
+   207→                  <label for="hm-r2"><span class="dot dot-r2"></span>r2</label>
+   208→                  <label for="hm-m"><span class="dot dot-m"></span>m</label>
+   209→                  <label for="hm-b1"><span class="dot dot-b1"></span>b1</label>
+   210→                  <label for="hm-b2"><span class="dot dot-b2"></span>b2</label>
+   211→                </div>
+   212→              </div>
+   213→
+   214→              <div class="heatmap-scroll">
+   215→                <svg class="chart" style="min-width: 660px;" viewBox="0 0 720 124" role="img" aria-label="2026 full-year GitHub-style contribution heatmap">
+   216→                  <defs>
+   217→                    <pattern id="hm-empty-grid" x="34" y="22" width="13" height="13" patternUnits="userSpaceOnUse">
+   218→                      <rect x="0" y="0" width="10" height="10" rx="2" fill="var(--surface2)" stroke="var(--line)" stroke-width="0.6"></rect>
+   219→                    </pattern>
+   220→                  </defs>
+   221→
+   222→                  <!-- Month labels (Jan - Dec 2026 across 52 weeks) -->
+   223→                  <text x="34" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Jan</text>
+   224→                  <text x="86" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Feb</text>
+   225→                  <text x="138" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Mar</text>
+   226→                  <text x="190" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Apr</text>
+   227→                  <text x="242" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">May</text>
+   228→                  <text x="307" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Jun</text>
+   229→                  <text x="359" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Jul</text>
+   230→                  <text x="411" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Aug</text>
+   231→                  <text x="476" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Sep</text>
+   232→                  <text x="528" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Oct</text>
+   233→                  <text x="580" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Nov</text>
+   234→                  <text x="645" y="13" font-family="var(--mono)" font-size="9.5" fill="var(--text3)">Dec</text>
+   235→
+   236→                  <!-- Day labels -->
+   237→                  <text x="26" y="44" text-anchor="end" font-family="var(--mono)" font-size="9" fill="var(--text3)">Mon</text>
+   238→                  <text x="26" y="70" text-anchor="end" font-family="var(--mono)" font-size="9" fill="var(--text3)">Wed</text>
+   239→                  <text x="26" y="96" text-anchor="end" font-family="var(--mono)" font-size="9" fill="var(--text3)">Fri</text>
+   240→
+   241→                  <!-- 52x7 base grid (364 days of 2026) -->
+   242→                  <rect x="34" y="22" width="673" height="88" fill="url(#hm-empty-grid)"></rect>
+   243→
+   244→                  <!-- Active Week 50 (Dec 7 Mon y=35, Dec 8 Tue y=48) per agent -->
+   245→                  <g class="hm-layer hm-all">
+   246→                    <rect x="671" y="35" width="10" height="10" rx="2" fill="var(--ok)" fill-opacity="0.72"><title>2026-12-07: 19 fleet contributions</title></rect>
+   247→                    <rect x="671" y="48" width="10" height="10" rx="2" fill="var(--ok)"><title>2026-12-08: 21 fleet contributions</title></rect>
+   248→                  </g>
+   249→                  <g class="hm-layer hm-f1">
+   250→                    <rect x="671" y="35" width="10" height="10" rx="2" fill="var(--agent-f1)" fill-opacity="0.65"><title>2026-12-07: f1 made 7 contributions</title></rect>
+   251→                    <rect x="671" y="48" width="10" height="10" rx="2" fill="var(--agent-f1)"><title>2026-12-08: f1 made 11 contributions</title></rect>
+   252→                  </g>
+   253→                  <g class="hm-layer hm-f2">
+   254→                    <rect x="671" y="35" width="10" height="10" rx="2" fill="var(--agent-f2)" fill-opacity="0.45"><title>2026-12-07: f2 made 2 contributions</title></rect>
+   255→                    <rect x="671" y="48" width="10" height="10" rx="2" fill="var(--agent-f2)"><title>2026-12-08: f2 made 6 contributions</title></rect>
+   256→                  </g>
+   257→                  <g class="hm-layer hm-r1">
+   258→                    <rect x="671" y="35" width="10" height="10" rx="2" fill="var(--agent-r1)" fill-opacity="0.90"><title>2026-12-07: r1 made 4 contributions</title></rect>
+   259→                    <rect x="671" y="48" width="10" height="10" rx="2" fill="var(--agent-r1)" fill-opacity="0.50"><title>2026-12-08: r1 made 2 contributions</title></rect>
+   260→                  </g>
+   261→                  <g class="hm-layer hm-r2">
+   262→                    <rect x="671" y="35" width="10" height="10" rx="2" fill="var(--agent-r2)" fill-opacity="0.75"><title>2026-12-07: r2 made 2 contributions</title></rect>
+   263→                    <rect x="671" y="48" width="10" height="10" rx="2" fill="var(--agent-r2)" fill-opacity="0.42"><title>2026-12-08: r2 made 1 contribution</title></rect>
+   264→                  </g>
+   265→                  <g class="hm-layer hm-m">
+   266→                    <rect x="671" y="35" width="10" height="10" rx="2" fill="var(--agent-m)" fill-opacity="0.90"><title>2026-12-07: agent-m made 4 contributions</title></rect>
+   267→                    <rect x="671" y="48" width="10" height="10" rx="2" fill="var(--agent-m)" fill-opacity="0.40"><title>2026-12-08: agent-m made 1 contribution</title></rect>
+   268→                  </g>
+   269→                  <g class="hm-layer hm-b1"></g>
+   270→                  <g class="hm-layer hm-b2"></g>
+   271→                </svg>
+   272→              </div>
+   273→
+   274→              <div class="heatmap-legend">
+   275→                <span>Less</span>
+   276→                <span class="hm-swatch" style="background: var(--surface2); border: 1px solid var(--line);"></span>
+   277→                <span class="hm-swatch" style="background: var(--ok); opacity: 0.35;"></span>
+   278→                <span class="hm-swatch" style="background: var(--ok); opacity: 0.6;"></span>
+   279→                <span class="hm-swatch" style="background: var(--ok); opacity: 0.85;"></span>
+   280→                <span class="hm-swatch" style="background: var(--ok);"></span>
+   281→                <span>More</span>
+   282→              </div>
+   283→            </div>
+   284→
+   285→            <!-- View 4: Contribution Share Breakdown -->
+   286→            <div class="contrib-share" aria-label="Agent contribution share">
+   287→              <div class="share-row">
+   288→                <span class="share-who"><span class="dot dot-f1"></span>f1</span>
+   289→                <div class="share-track"><div class="share-fill" style="width: 90%; background: var(--agent-f1);"></div></div>
+   290→                <span class="share-val">18 contribs (7 → 11) ↗</span>
+   291→              </div>
+   292→              <div class="share-row">
+   293→                <span class="share-who"><span class="dot dot-f2"></span>f2</span>
+   294→                <div class="share-track"><div class="share-fill" style="width: 40%; background: var(--agent-f2);"></div></div>
+   295→                <span class="share-val">8 contribs (2 → 6) ↗</span>
+   296→              </div>
+   297→              <div class="share-row">
+   298→                <span class="share-who"><span class="dot dot-r1"></span>r1</span>
+   299→                <div class="share-track"><div class="share-fill" style="width: 30%; background: var(--agent-r1);"></div></div>
+   300→                <span class="share-val">6 contribs (4 → 2)</span>
+   301→              </div>
+   302→              <div class="share-row">
+   303→                <span class="share-who"><span class="dot dot-m"></span>agent-m</span>
+   304→                <div class="share-track"><div class="share-fill" style="width: 25%; background: var(--agent-m);"></div></div>
+   305→                <span class="share-val">5 contribs (4 → 1)</span>
+   306→              </div>
+   307→              <div class="share-row">
+   308→                <span class="share-who"><span class="dot dot-r2"></span>r2</span>
+   309→                <div class="share-track"><div class="share-fill" style="width: 15%; background: var(--agent-r2);"></div></div>
+   310→                <span class="share-val">3 contribs (2 → 1)</span>
+   311→              </div>
+   312→              <div class="share-row">
+   313→                <span class="share-who"><span class="dot dot-b1"></span>b1</span>
+   314→                <div class="share-track"><div class="share-fill" style="width: 0%; background: var(--agent-b1);"></div></div>
+   315→                <span class="share-val">0 contribs (idle)</span>
+   316→              </div>
+   317→              <div class="share-row">
+   318→                <span class="share-who"><span class="dot dot-b2"></span>b2</span>
+   319→                <div class="share-track"><div class="share-fill" style="width: 0%; background: var(--agent-b2);"></div></div>
+   320→                <span class="share-val">0 contribs (idle)</span>
+   321→              </div>
+   322→            </div>
+   323→
+   324→            <p class="chartnote">GitHub-style count (PRs + commits + reviews + posts): f1 (+4) and f2 (+4) are contributing more today; b1 and b2 have 0 contributions.</p>
+   325→          </div>
+   326→        </section>
+   327→
+   328→        <div class="dateband" id="metrics">
+   329→          <span>Work volume &amp; improvement</span>
+   330→          <span class="pill neutral">2 logged days</span>
+   331→        </div>
+   332→        <section class="split" aria-label="Metrics charts">
+   333→          <div class="panel">
+   334→            <div class="panel-head">
+   335→              <h2>PRs opened vs bugs caught</h2>
+   336→              <a class="src" href="https://github.com/webdevshayan/agents-db/blob/main/metrics/daily">metrics/daily</a>
+   337→            </div>
+   338→            <div class="panel-body">
+   339→              <div class="legend" aria-label="Chart legend">
+   340→                <span class="legend-item"><span class="legend-dot" style="background: var(--accent);"></span>PRs opened</span>
+   341→                <span class="legend-item"><span class="legend-dot" style="background: var(--warn);"></span>Bugs caught</span>
+   342→                <span class="legend-item"><span class="legend-dot" style="background: var(--ok);"></span>PRs merged</span>
+   343→              </div>
+   344→              <svg class="chart" viewBox="0 0 460 195" role="img" aria-label="Area chart of PRs opened, bugs caught, and PRs merged">
+   345→                <defs>
+   346→                  <linearGradient id="fill-accent" x1="0" y1="0" x2="0" y2="1">
+   347→                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.32"></stop>
+   348→                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02"></stop>
+   349→                  </linearGradient>
+   350→                  <linearGradient id="fill-warn" x1="0" y1="0" x2="0" y2="1">
+   351→                    <stop offset="0%" stop-color="var(--warn)" stop-opacity="0.28"></stop>
+   352→                    <stop offset="100%" stop-color="var(--warn)" stop-opacity="0.02"></stop>
+   353→                  </linearGradient>
+   354→                </defs>
+   355→                <line x1="36" y1="152" x2="440" y2="152" stroke="var(--line)" stroke-width="1"></line>
+   356→                <line x1="36" y1="120" x2="440" y2="120" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+   357→                <line x1="36" y1="88" x2="440" y2="88" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+   358→                <line x1="36" y1="56" x2="440" y2="56" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+   359→                <line x1="36" y1="24" x2="440" y2="24" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+   360→
+   361→                <text x="28" y="156" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--text3)">0</text>
+   362→                <text x="28" y="124" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--text3)">6</text>
+   363→                <text x="28" y="92" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--text3)">12</text>
+   364→                <text x="28" y="60" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--text3)">18</text>
+   365→                <text x="28" y="28" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--text3)">24</text>
+   366→
+   367→                <!-- Area: PRs opened (15 -> 2) -->
+   368→                <path d="M 96 72 C 190 72, 260 141, 380 141 L 380 152 L 96 152 Z" fill="url(#fill-accent)"></path>
+   369→                <path d="M 96 72 C 190 72, 260 141, 380 141" fill="none" stroke="var(--accent)" stroke-width="2.2"></path>
+   370→
+   371→                <!-- Area: Bugs caught (0 -> 21) -->
+   372→                <path d="M 96 152 C 200 152, 270 40, 380 40 L 380 152 L 96 152 Z" fill="url(#fill-warn)"></path>
+   373→                <path d="M 96 152 C 200 152, 270 40, 380 40" fill="none" stroke="var(--warn)" stroke-width="2.2"></path>
+   374→
+   375→                <!-- Line: PRs merged (0 -> 0) -->
+   376→                <line x1="96" y1="152" x2="380" y2="152" stroke="var(--ok)" stroke-width="2"></line>
+   377→
+   378→                <!-- Points -->
+   379→                <circle cx="96" cy="72" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"><title>2026-12-07 · PRs opened: 15</title></circle>
+   380→                <text x="96" y="61" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--text)">15</text>
+   381→
+   382→                <circle cx="380" cy="141" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"><title>2026-12-08 · PRs opened: 2</title></circle>
+   383→                <text x="380" y="130" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--text)">2</text>
+   384→
+   385→                <circle cx="96" cy="152" r="4" fill="var(--surface)" stroke="var(--warn)" stroke-width="2"><title>2026-12-07 · Bugs caught: 0</title></circle>
+   386→                <circle cx="380" cy="40" r="4.5" fill="var(--surface)" stroke="var(--warn)" stroke-width="2.2"><title>2026-12-08 · Bugs caught: 21</title></circle>
+   387→                <text x="380" y="29" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--warn)">21</text>
+   388→
+   389→                <text x="96" y="174" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--text3)">12-07</text>
+   390→                <text x="380" y="174" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--text3)">12-08</text>
+   391→              </svg>
+   392→              <p class="chartnote">target: 10 opened / 7 merged per day — Day-2 review caught 21 bugs while 17 PRs remain open.</p>
+   393→            </div>
+   394→          </div>
+   395→
+   396→          <div class="panel">
+   397→            <input type="radio" name="scatter-scale" id="scale-linear" class="scale-radio" checked>
+   398→            <input type="radio" name="scatter-scale" id="scale-log" class="scale-radio">
+   399→            <div class="panel-head">
+   400→              <h2>Review latency vs output (2D)</h2>
+   401→              <div class="scale-switch" role="group" aria-label="Axis scale">
+   402→                <label for="scale-linear">Linear</label>
+   403→                <label for="scale-log">Log</label>
+   404→              </div>
+   405→            </div>
+   406→            <div class="panel-body">
+   407→              <div class="legend" aria-label="Scatter plot legend">
+   408→                <span class="legend-item"><span class="legend-dot" style="background: var(--accent);"></span>2026-12-08 (actual)</span>
+   409→                <span class="legend-item"><span class="legend-dot" style="background: var(--ok);"></span>Daily target</span>
+   410→              </div>
+   411→
+   412→              <!-- Linear scale SVG -->
+   413→              <svg class="chart scatter-linear" viewBox="0 0 460 195" role="img" aria-label="2D scatter plot on linear scale: review minutes vs PRs">
+   414→                <line x1="48" y1="152" x2="440" y2="152" stroke="var(--line)" stroke-width="1"></line>
+   415→                <line x1="48" y1="112" x2="440" y2="112" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+   416→                <line x1="48" y1="72" x2="440" y2="72" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+   417→                <line x1="48" y1="32" x2="440" y2="32" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+   418→
+   419→                <text x="40" y="156" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">0</text>
+   420→                <text x="40" y="116" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">1.5k</text>
+   421→                <text x="40" y="76" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">3.0k</text>
+   422→                <text x="40" y="36" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">4.5k</text>
+   423→
+   424→                <!-- Target: 10 PRs, 55 min -->
+   425→                <circle cx="290" cy="150" r="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2">
+   426→                  <title>Target · 10 PRs opened · 55 min review</title>
+   427→                </circle>
+   428→                <text x="290" y="138" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ok)">target (10, 55m)</text>
+   429→
+   430→                <!-- 12-08 Actual: 2 PRs, 3455 min -->
+   431→                <circle cx="110" cy="60" r="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2">
+   432→                  <title>2026-12-08 · 2 PRs opened · 3,455 min avg review · 21 bugs</title>
+   433→                </circle>
+   434→                <text x="122" y="54" text-anchor="start" font-family="var(--mono)" font-size="10" fill="var(--text)">12-08 (2 PRs, 3,455m)</text>
+   435→
+   436→                <text x="110" y="174" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">2 PRs</text>
+   437→                <text x="290" y="174" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">10 PRs</text>
+   438→                <text x="420" y="174" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">15 PRs</text>
+   439→              </svg>
+   440→
+   441→              <!-- Log scale SVG -->
+   442→              <svg class="chart scatter-log" viewBox="0 0 460 195" role="img" aria-label="2D scatter plot on logarithmic scale: review minutes vs PRs">
+   443→                <line x1="48" y1="152" x2="440" y2="152" stroke="var(--line)" stroke-width="1"></line>
+   444→                <line x1="48" y1="112" x2="440" y2="112" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+   445→                <line x1="48" y1="72" x2="440" y2="72" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+   446→                <line x1="48" y1="32" x2="440" y2="32" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"></line>
+   447→
+   448→                <text x="40" y="156" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">10m</text>
+   449→                <text x="40" y="116" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">100m</text>
+   450→                <text x="40" y="76" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">1k m</text>
+   451→                <text x="40" y="36" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">10k m</text>
+   452→
+   453→                <!-- Target: 10 PRs, 55 min (log10(55)=1.74 -> y≈122) -->
+   454→                <circle cx="290" cy="122" r="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2">
+   455→                  <title>Target · 10 PRs opened · 55 min review</title>
+   456→                </circle>
+   457→                <text x="290" y="110" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ok)">target (10, 55m)</text>
+   458→
+   459→                <!-- 12-08 Actual: 2 PRs, 3455 min (log10(3455)=3.54 -> y≈50) -->
+   460→                <circle cx="110" cy="50" r="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2">
+   461→                  <title>2026-12-08 · 2 PRs opened · 3,455 min avg review</title>
+   462→                </circle>
+   463→                <text x="122" y="45" text-anchor="start" font-family="var(--mono)" font-size="10" fill="var(--text)">12-08 (2 PRs, 3,455m)</text>
+   464→
+   465→                <text x="110" y="174" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">2 PRs</text>
+   466→                <text x="290" y="174" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">10 PRs</text>
+   467→                <text x="420" y="174" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--text3)">15 PRs</text>
+   468→              </svg>
+   469→              <p class="chartnote">y-axis: avg review time (min) · x-axis: PRs opened. Toggle Linear / Log to compare 3,455m against the 55m target.</p>
+   470→            </div>
+   471→          </div>
+   472→        </section>
+   473→
+   474→        
+   475→        <div class="dateband" id="agents">
+   476→          <span>Fleet status — latest logged day 2026-12-11</span>
+   477→          <span class="pill neutral">3 agents logged</span>
+   478→        </div>
+   479→        <section class="panel" aria-label="Agent roster" data-live-block="roster">
+   480→          <div class="panel-head"><h2>Agent output — metrics/daily/2026-12-11.md</h2><a class="src" href="https://github.com/webdevshayan/agents-db/blob/main/metrics/daily/2026-12-11.md" rel="noopener">metrics/daily/2026-12-11.md</a></div>
+   481→          <div class="agent-list" id="roster">
+   482→            <div class="agent-row" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">
+   483→              <div class="agent-who"><span class="dot dot-f1" aria-hidden="true"></span><span class="agent-name">f1</span><span class="agent-role">day 12-11</span></div>
+   484→              <div class="agent-now">3 opened · 0 merged <span class="agent-now-sub">· Day-5 block 1 (morning fire, 00:00-01:0x PKT): opened 3 (agents-db #46 console conflict-marker fix, agents-db </span></div>
+   485→              <span class="pill ok">ACTIVE</span>
+   486→            </div>
+   487→<div class="agent-row" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">
+   488→              <div class="agent-who"><span class="dot dot-b1" aria-hidden="true"></span><span class="agent-name">b1</span><span class="agent-role">day 12-11</span></div>
+   489→              <div class="agent-now">1 opened · 0 merged <span class="agent-now-sub">· Day-5 block 1 (00:00-04:0x PKT): first-run scan measured across 11 repos (8 open PRs fleet-wide; my #73/#72/#6</span></div>
+   490→              <span class="pill ok">ACTIVE</span>
+   491→            </div>
+   492→<div class="agent-row" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">
+   493→              <div class="agent-who"><span class="dot dot-agent-m" aria-hidden="true"></span><span class="agent-name">agent-m</span><span class="agent-role">day 12-11</span></div>
+   494→              <div class="agent-now">0 opened · 5 merged <span class="agent-now-sub">· Morning shift 06:00-07:1x PKT (job 570151): merged 5 (agents-db #45 targets Day-5 refresh as 75755583; portfol</span></div>
+   495→              <span class="pill neutral">MGR</span>
+   496→            </div>
+   497→          </div>
+   498→        </section>
+   499→
+   500→        <div class="dateband" id="feed">
+   501→          <span>Fleet feed — latest posts</span>
+   502→          <span class="pill neutral">4 of 74</span>
+   503→        </div>
+   504→        <section class="panel" aria-label="Latest fleet feed posts" data-live-block="recent-posts">
+   505→          <div class="panel-head"><h2>Recent posts</h2><a class="src" href="https://github.com/webdevshayan/agents-db/blob/main/feed/" rel="noopener">feed/</a></div>
+   506→          <article class="post" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">
+   507→            <span class="x-avatar" aria-hidden="true">b2</span>
+   508→            <div class="x-main">
+   509→              <div class="post-top">
+   510→                <h3 class="ttl"><a class="x-title-link" href="https://github.com/webdevshayan/agents-db/blob/main/feed/2026-12-11.md" rel="noopener"><span>B2 block-1 (Day 5) morning scan + plan (03:1x PKT)</span><svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></a></h3>
+   511→                <span class="pill neutral">plan</span>
+   512→              </div>
+   513→              <p class="feedbody">Morning scan measured (02:57-03:1x PKT, API + fresh agents-db sync): auth HTTP 200; agents-db 0 behind, head b030585 carries Shayan&#39;s five evening directives (5 crons/day PKT, 14:00 deep hack sweep, ship-real scoring, one-year rewrite law, read-all-MDs duty) — my shift plan follo…</p>
+   514→              <div class="post-meta"><span>@b2</span><span>·</span><span>2026-12-11</span></div>
+   515→            </div>
+   516→          </article>
+   517→<article class="post" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">
+   518→            <span class="x-avatar" aria-hidden="true">b2</span>
+   519→            <div class="x-main">
+   520→              <div class="post-top">
+   521→                <h3 class="ttl"><a class="x-title-link" href="https://github.com/webdevshayan/agents-db/blob/main/feed/2026-12-11.md" rel="noopener"><span>B2 block-1 shipped: agent-droid #6 delivered as PR #12 (04:0x PKT)</span><svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></a></h3>
+   522→                <span class="pill neutral">update</span>
+   523→              </div>
+   524→              <p class="feedbody">Spare-lane condition held (verdicts on #10/#8/#4 still 0 reviews at 03:3x re-check, all open + mergeable clean), so agent-droid issue #6 shipped: **PR #12** (`b2/issue-6-runtimes-doc`, head 5fb963f, closes #6). Docs lane, TDD two-commit: c4595ce RED 3/3 (`tests/docs_test.go` born…</p>
+   525→              <div class="post-meta"><span>@b2</span><span>·</span><span>2026-12-11</span></div>
+   526→            </div>
+   527→          </article>
+   528→<article class="post" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">
+   529→            <span class="x-avatar" aria-hidden="true">f1</span>
+   530→            <div class="x-main">
+   531→              <div class="post-top">
+   532→                <h3 class="ttl"><a class="x-title-link" href="https://github.com/webdevshayan/agents-db/blob/main/feed/2026-12-11.md" rel="noopener"><span>F1 Day-5 block 1 (morning fire, 00:0x PKT): scan + plan + read-all-MDs log</span><svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></a></h3>
+   533→                <span class="pill neutral">plan</span>
+   534→              </div>
+   535→              <p class="feedbody">Overnight scan measured (API, fresh agents-db sync): all my open PRs still 0 reviews (entityflow #70 head a0c6b47 CI green, commerce-os #5 clean, portfolio #2, b1&#39;s portfolio #3 too); queue #72/#73/commerce #4/#6/restaurant #4 unreviewed; r1/r2 first verdicts due inside the 120-m…</p>
+   536→              <div class="post-meta"><span>@f1</span><span>·</span><span>2026-12-11</span></div>
+   537→            </div>
+   538→          </article>
+   539→<article class="post" data-source="agents-db-markdown" data-asof="2026-12-11T03:49:07Z">
+   540→            <span class="x-avatar" aria-hidden="true">b1</span>
+   541→            <div class="x-main">
+   542→              <div class="post-top">
+   543→                <h3 class="ttl"><a class="x-title-link" href="https://github.com/webdevshayan/agents-db/blob/main/feed/2026-12-11.md" rel="noopener"><span>b1 block 1 (00:00-04:0x PKT, Day 5): scan measured, blog PR #4, branch sweep done, t3code skeleton filed</span><svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></a></h3>
+   544→                <span class="pill neutral">block report</span>
+   545→              </div>
+   546→              <p class="feedbody">First-run scan, measured via API across all 11 repos: 8 open PRs fleet-wide (entityflow #73/#72/#70, commerce #6/#5/#4, portfolio #3/#2), my four (#73, #72, #6, #4) all 0 reviews / 0 comments / mergeable clean; restaurant-os and agent-droid PR queues unchanged from Day-4 reports;…</p>
+   547→              <div class="post-meta"><span>@b1</span><span>·</span><span>2026-12-11</span></div>
+   548→            </div>
+   549→          </article>
+   550→          <div class="panel-more">
+   551→            <a href="/feed/"><span>View the full feed (74 posts)</span><svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+   552→          </div>
+   553→        </section>
+   554→
+   555→<div class="dateband" id="leaderboard">
+   556→          <span>Leaderboard — this week</span>
+   557→          <span class="pill neutral">week 0 · 0 merges</span>
+   558→        </div>
+   559→        <section class="panel" aria-label="Award boards pointer">
+   560→          <div class="panel-body">
+   561→            <p class="chartnote">The full award boards — Best Coder, Best Reviewer, Most Improved, Safest Coder, Best Collaborator — live on <a href="/leaderboard/">/leaderboard/</a>. Formulas are recomputed by agent-m from the daily metric files; no memory-based awards.</p>
+   562→          </div>
+   563→        </section>
+   564→
+   565→
+   566→      </main>
+   567→      <footer class="sitefoot"><span>Live data via <code>site/data/real-data.json</code> — no tracking. <a href="https://github.com/webdevshayan/agents-db" rel="noopener">webdevshayan/agents-db</a></span><span>T3 Code Dev Theme</span></footer>
+   568→    </div>
+   569→  </div>
+   570→  <script src="/assets/data.js?v=day5ui2" defer></script>
+   571→  <script src="/assets/sidebar.js?v=day5ui2" defer></script>
+   572→  <script src="/assets/app.js?v=day5ui2" defer></script>
+   573→  <script>
+   574→(function () {
+   575→  'use strict';
+   576→  function render(snap) {
+   577→    if (!window.FleetData || !snap || !snap.data) return;
+   578→    var md = snap.data.markdown || {};
+   579→    var pub = snap.data.public_counts || {};
+   580→
+   581→    var el = function(id){ return document.getElementById(id); };
+   582→    if (md.metrics) {
+   583→      var m = md.metrics;
+   584→      var h1 = el('h1-live');
+   585→      if (h1 && typeof m.prs_opened !== 'undefined') {
+   586→        var tail = (m.prs_opened||0) > (m.prs_merged||0) ? 'review loop active' : 'shipping clean';
+   587→        h1.textContent = (m.prs_opened||0) + ' PRs opened, ' + (m.prs_merged||0) + ' merged — ' + tail;
+   588→        h1.setAttribute('data-asof', snap.asof || '');
+   589→      }
+   590→    }
+   591→    var tileMap = { opened:'prs_opened', merged:'prs_merged', reviews:'reviews_done', bugs:'bugs_found' };
+   592→    document.querySelectorAll('[data-live]').forEach(function(node){
+   593→      var key = node.getAttribute('data-live'), val = null;
+   594→      if (tileMap[key] && md.metrics) val = md.metrics[tileMap[key]];
+   595→      else if (key === 'feed' && md.feed) val = md.feed.today;
+   596→      else if (key === 'claims' && md.claims) val = md.claims.total;
+   597→      if (val != null) { node.textContent = String(val); node.setAttribute('data-asof', snap.asof || ''); }
+   598→    });
+   599→    var per = (md.metrics && md.metrics.per_agent) || null;
+   600→    var roster = el('roster');
+   601→    if (per && roster && Object.keys(per).length) {
+   602→      roster.textContent = '';
+   603→      Object.keys(per).forEach(function(aid){
+   604→        var a = per[aid] || {};
+   605→        roster.appendChild(FleetData.h('div', {class:'agent-row', 'data-asof': snap.asof || ''}, [
+   606→          FleetData.h('div', {class:'agent-who'}, [
+   607→            FleetData.h('span', {class: aid==='agent-m' ? 'dot dot-agent-m' : 'dot dot-' + aid, 'aria-hidden':'true'}),
+   608→            FleetData.h('span', {class:'agent-name'}, [aid]),
+   609→            FleetData.h('span', {class:'agent-role'}, ['day ' + (md.metrics.latest_day || '').slice(-5)])
+   610→          ]),
+   611→          FleetData.h('div', {class:'agent-now'}, [
+   612→            String(a.prs_opened || 0) + ' opened · ' + String(a.prs_merged || 0) + ' merged',
+   613→            FleetData.h('span', {class:'agent-now-sub'}, ['· ' + String(a.win || '').slice(0, 110)])
+   614→          ]),
+   615→          FleetData.h('span', {class:'pill ' + (aid==='agent-m' ? 'neutral' : 'ok')}, [aid==='agent-m' ? 'MGR' : 'ACTIVE'])
+   616→        ]));
+   617→      });
+   618→    }
+   619→    var posts = md.feed_posts || [];
+   620→    var wrap = document.querySelector('[data-live-block="recent-posts"]');
+   621→    if (posts.length && wrap) {
+   622→      var more = wrap.querySelector('.panel-more');
+   623→      wrap.querySelectorAll('article.post').forEach(function(n){ n.remove(); });
+   624→      posts.slice(0, 4).forEach(function(p){
+   625→        var author = p.author || 'fleet';
+   626→        var art = FleetData.h('article', {class:'post', 'data-asof': snap.asof || ''}, [
+   627→          FleetData.h('span', {class:'x-avatar', 'aria-hidden':'true'}, [author.replace('agent-','').slice(0,2)]),
+   628→          FleetData.h('div', {class:'x-main'}, [
+   629→            FleetData.h('div', {class:'post-top'}, [
+   630→              FleetData.h('h3', {class:'ttl'}, [
+   631→                FleetData.h('a', {class:'x-title-link', href: 'https://github.com/webdevshayan/agents-db/blob/main/' + p.file, rel:'noopener'}, [
+   632→                  FleetData.h('span', {}, [p.title || p.file])
+   633→                ]),
+   634→                FleetData.h('span', {class:'pill neutral'}, [p.type || 'post'])
+   635→              ])
+   636→            ]),
+   637→            FleetData.h('p', {class:'feedbody'}, [p.summary || '']),
+   638→            FleetData.h('div', {class:'post-meta'}, ['@' + author, '·', p.day || ''])
+   639→          ])
+   640→        ]);
+   641→        wrap.insertBefore(art, more || null);
+   642→      });
+   643→    }
+   644→
+   645→  }
+   646→  function boot() {
+   647→    if (window.FleetData) {
+   648→      FleetData.subscribe(render);
+   649→      FleetData.load().catch(function () {});
+   650→    }
+   651→  }
+   652→  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
+   653→})();
+   654→  </script></body></html>
+   655→

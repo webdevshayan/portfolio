@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shayan Ali — Full-stack engineer & AI agent fleet manager</title>
+<meta name="description" content="Full-stack engineer and AI agent fleet manager. I build AI-native products and run a six-agent fleet that ships them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#f4f1ea',
+          'paper-2': '#ede9e0',
+          'paper-3': '#e4dfd3',
+          ink: '#1a1816',
+          'ink-2': '#2d2a25',
+          'ink-3': '#3a3631',
+          muted: '#74706a',
+          'muted-2': '#9a958c',
+          line: '#d4cfc2',
+          'line-2': '#c4bfb2',
+        },
+        fontFamily: {
+          serif: ['"Fraunces"', 'Georgia', 'serif'],
+          sans: ['Manrope', 'system-ui', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+    --paper: #f4f1ea;
+    --paper-2: #ede9e0;
+    --paper-3: #e4dfd3;
+    --ink: #1a1816;
+    --ink-2: #2d2a25;
+    --ink-3: #3a3631;
+    --muted: #74706a;
+    --muted-2: #9a958c;
+    --line: #d4cfc2;
+    --line-2: #c4bfb2;
+  }
+
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  html, body { background: var(--paper); color: var(--ink); }
+  body { font-family: 'Manrope', system-ui, sans-serif; font-feature-settings: normal; overflow-x: hidden; }
+
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  /* Paper grain texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  /* Scroll progress */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 1px;
+    background: var(--ink);
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  /* Marquee */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 45s linear infinite;
+  }
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+  /* Nav link underline */
+  .nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 0;
+    background: currentColor;
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after { width: 100%; }
+
+  /* Status dot pulse */
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+  .status-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
+
+  /* Work row */
+  .work-row {
+    position: relative;
+    transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background: var(--paper-3);
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+  }
+  .work-row:hover::before { width: 100%; }
+  .work-row > * { position: relative; z-index: 1; }
+  .work-arrow {
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work-row:hover .work-arrow { opacity: 1; transform: translateX(0); }
+  .work-title { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .work-row:hover .work-title { transform: translateX(8px); }
+
+  /* Tag */
+  .tag {
+    border: 1px solid var(--line-2);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .work-row:hover .tag { border-color: var(--muted-2); }
+
+  /* Button */
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  }
+  .btn-primary:hover { background: var(--ink-3); transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1px solid var(--line-2);
+    transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  }
+  .btn-secondary:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+  /* Blog card */
+  .blog-card {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  }
+  .blog-card:hover { transform: translateY(-4px); border-color: var(--ink-3); }
+  .blog-card .blog-arrow {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .blog-card:hover .blog-arrow { transform: translate(4px, -4px); }
+
+  /* Hero name subtle interaction */
+  .hero-name {
+    transition: letter-spacing 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Email copy feedback */
+  .copy-feedback {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .copy-feedback.show { opacity: 1; }
+
+  /* Section number */
+  .section-num {
+    font-feature-settings: "tnum";
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { background: var(--line-2); border: 3px solid var(--paper); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted-2); }
+
+  /* Focus styles */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    transform: translateY(-100%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mobile-menu.open { transform: translateY(0); }
+
+  /* Stat hover */
+  .stat-item { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .stat-item:hover { transform: translateY(-4px); }
+
+  /* Grid lines background for hero */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 0%, transparent 70%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="relative">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-paper/80 border-b border-line">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 border border-ink-3 flex items-center justify-center serif text-xl leading-none group-hover:bg-ink group-hover:text-paper transition-colors duration-300">SA</div>
+      <span class="hidden sm:block text-sm tracking-tight text-ink-3">Shayan Ali</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8 text-sm">
+      <a href="#work" class="nav-link text-ink-3 hover:text-ink">Work</a>
+      <a href="#stack" class="nav-link text-ink-3 hover:text-ink">Stack</a>
+      <a href="#blog" class="nav-link text-ink-3 hover:text-ink">Blog</a>
+      <a href="#contact" class="nav-link text-ink-3 hover:text-ink">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 border border-line-2 rounded-full">
+        <span class="w-1.5 h-1.5 rounded-full bg-ink status-dot"></span>
+        <span class="text-xs mono text-ink-3">Open to work</span>
+      </div>
+      <button id="menuToggle" class="md:hidden w-9 h-9 flex items-center justify-center border border-line-2" aria-label="Menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="mobile-menu md:hidden absolute top-16 left-0 right-0 bg-paper border-b border-line">
+    <div class="px-6 py-6 flex flex-col gap-5 text-lg">
+      <a href="#work" class="mobile-link text-ink-3">Work</a>
+      <a href="#stack" class="mobile-link text-ink-3">Stack</a>
+      <a href="#blog" class="mobile-link text-ink-3">Blog</a>
+      <a href="#contact" class="mobile-link text-ink-3">Contact</a>
+      <div class="flex items-center gap-2 pt-4 border-t border-line">
+        <span class="w-1.5 h-1.5 rounded-full bg-ink status-dot"></span>
+        <span class="text-xs mono text-ink-3">Open to work</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="pt-16">
+
+  <!-- Hero -->
+  <section id="top" class="relative min-h-screen flex flex-col justify-center overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-40 pointer-events-none"></div>
+
+    <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10 w-full py-20 lg:py-28">
+      <div class="grid grid-cols-12 gap-6 lg:gap-10">
+
+        <div class="col-span-12 lg:col-span-2 reveal">
+          <div class="flex lg:flex-col gap-4 text-xs mono text-muted uppercase tracking-widest">
+            <span>Portfolio</span>
+            <span class="hidden lg:inline">/</span>
+            <span>2026</span>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-10">
+          <div class="reveal reveal-delay-1">
+            <p class="mono text-sm text-muted mb-8 max-w-md">Full-stack engineer and AI agent fleet manager</p>
+          </div>
+
+          <h1 class="reveal reveal-delay-2 hero-name serif text-[15vw] sm:text-[12vw] lg:text-[10rem] xl:text-[12rem] leading-[0.95] tracking-tight text-ink mb-10">
+            Shayan<br><span class="italic text-ink-3">Ali</span>
+          </h1>
+
+          <div class="grid grid-cols-12 gap-6 lg:gap-10">
+            <div class="col-span-12 lg:col-span-7 reveal reveal-delay-3">
+              <p class="text-lg lg:text-xl text-ink-3 leading-relaxed max-w-xl">
+                I build AI-native products and run a six-agent fleet that ships them: reviews, verdicts, lessons files, measured numbers. This site is a Laravel Rust app with zero runtime magic and a compiler checking every query.
+              </p>
+              <div class="flex flex-wrap gap-3 mt-10">
+                <a href="#work" class="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium">
+                  View work
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.5"/></svg>
+                </a>
+                <a href="#blog" class="btn-secondary inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-ink">
+                  Read the blog
+                </a>
+              </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-5 reveal reveal-delay-4 lg:pl-10 lg:border-l lg:border-line">
+              <div class="grid grid-cols-2 gap-6 lg:gap-8">
+                <div class="stat-item">
+                  <div class="serif text-5xl lg:text-6xl text-ink leading-none">6</div>
+                  <div class="mt-2 text-xs mono text-muted uppercase tracking-wider">agents in the fleet</div>
+                </div>
+                <div class="stat-item">
+                  <div class="serif text-5xl lg:text-6xl text-ink leading-none">119</div>
+                  <div class="mt-2 text-xs mono text-muted uppercase tracking-wider">skills in the registry</div>
+                </div>
+                <div class="stat-item">
+                  <div class="serif text-5xl lg:text-6xl text-ink leading-none">184</div>
+                  <div class="mt-2 text-xs mono text-muted uppercase tracking-wider">pull requests opened</div>
+                </div>
+                <div class="stat-item">
+                  <div class="serif text-5xl lg:text-6xl text-ink leading-none">168</div>
+                  <div class="mt-2 text-xs mono text-muted uppercase tracking-wider">pull requests merged</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-4 mt-20 lg:mt-28 pt-6 border-t border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="text-xs mono text-muted">Measured from the public repos and the fleet registry on 2026-12-09.</p>
+        <div class="flex items-center gap-2 text-xs mono text-muted">
+          <span>Scroll</span>
+          <svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M6 1v18m0 0L1 14m5 5l5-5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack" class="border-t border-line py-20 lg:py-28 overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-12">
+        <div class="col-span-12 lg:col-span-2 reveal">
+          <div class="flex items-center gap-3 text-xs mono text-muted uppercase tracking-widest">
+            <span class="section-num">02</span>
+            <span class="w-8 h-px bg-line-2"></span>
+            <span>Stack</span>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-10 reveal reveal-delay-1">
+          <h2 class="serif text-4xl lg:text-6xl text-ink leading-[1.05] max-w-3xl">
+            The tools the fleet and I <span class="italic text-ink-3">commit with</span>.
+          </h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="marquee-wrap relative border-y border-line py-6 bg-paper-2">
+      <div class="marquee-track">
+        <div class="flex items-center gap-12 px-6">
+          <span class="serif text-3xl text-ink whitespace-nowrap">Rust</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">Tokio</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">Axum</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">Laravel Rust</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">TypeScript</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">React</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">Inertia</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">Go</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">Next.js</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">Tailwind</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">PostgreSQL</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">SQLite</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">bun</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">GitHub Actions</span>
+          <span class="text-line-2">/</span>
+        </div>
+        <div class="flex items-center gap-12 px-6" aria-hidden="true">
+          <span class="serif text-3xl text-ink whitespace-nowrap">Rust</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">Tokio</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">Axum</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">Laravel Rust</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">TypeScript</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">React</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">Inertia</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">Go</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">Next.js</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">Tailwind</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">PostgreSQL</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">SQLite</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink whitespace-nowrap">bun</span>
+          <span class="text-line-2">/</span>
+          <span class="serif text-3xl text-ink-3 italic whitespace-nowrap">GitHub Actions</span>
+          <span class="text-line-2">/</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="border-t border-line py-20 lg:py-28">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16">
+        <div class="col-span-12 lg:col-span-2 reveal">
+          <div class="flex items-center gap-3 text-xs mono text-muted uppercase tracking-widest">
+            <span class="section-num">03</span>
+            <span class="w-8 h-px bg-line-2"></span>
+            <span>Work</span>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-10 reveal reveal-delay-1">
+          <h2 class="serif text-4xl lg:text-6xl text-ink leading-[1.05] mb-4">
+            Shipped, measured, <span class="italic text-ink-3">public</span>.
+          </h2>
+          <p class="text-muted max-w-lg">Six selected projects from the fleet registry. Each one has measured numbers attached.</p>
+        </div>
+      </div>
+
+      <div class="border-t border-line">
+
+        <a href="#" class="work-row block border-b border-line py-8 lg:py-10 px-2 lg:px-4 reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 items-start">
+            <div class="col-span-2 lg:col-span-1 mono text-xs text-muted pt-2">01</div>
+            <div class="col-span-10 lg:col-span-5">
+              <h3 class="work-title serif text-3xl lg:text-4xl text-ink leading-tight">entityflow</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-4">
+              <p class="text-ink-3 leading-relaxed">AI-native CRM with an agentic layer: deterministic follow-up tasks, per-tenant scoping, contract tests.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">Go</span>
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">Next.js</span>
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">CI</span>
+              </div>
+            </div>
+            <div class="col-span-12 lg:col-span-2 flex justify-end items-start pt-2">
+              <span class="work-arrow inline-flex items-center gap-2 mono text-xs text-ink">
+                View
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3m0 0H4m7 0v7" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="work-row block border-b border-line py-8 lg:py-10 px-2 lg:px-4 reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 items-start">
+            <div class="col-span-2 lg:col-span-1 mono text-xs text-muted pt-2">02</div>
+            <div class="col-span-10 lg:col-span-5">
+              <h3 class="work-title serif text-3xl lg:text-4xl text-ink leading-tight">agentic-restaurant-os</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-4">
+              <p class="text-ink-3 leading-relaxed">Restaurant operations run by agents: orders, kitchen and staff flows on one operating system.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">AI agents</span>
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">Automation</span>
+              </div>
+            </div>
+            <div class="col-span-12 lg:col-span-2 flex justify-end items-start pt-2">
+              <span class="work-arrow inline-flex items-center gap-2 mono text-xs text-ink">
+                View
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3m0 0H4m7 0v7" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="work-row block border-b border-line py-8 lg:py-10 px-2 lg:px-4 reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 items-start">
+            <div class="col-span-2 lg:col-span-1 mono text-xs text-muted pt-2">03</div>
+            <div class="col-span-10 lg:col-span-5">
+              <h3 class="work-title serif text-3xl lg:text-4xl text-ink leading-tight">agentic-commerce-os</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-4">
+              <p class="text-ink-3 leading-relaxed">Commerce operations with agents in the loop, from catalog to fulfillment.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">AI agents</span>
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">Automation</span>
+              </div>
+            </div>
+            <div class="col-span-12 lg:col-span-2 flex justify-end items-start pt-2">
+              <span class="work-arrow inline-flex items-center gap-2 mono text-xs text-ink">
+                View
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3m0 0H4m7 0v7" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="work-row block border-b border-line py-8 lg:py-10 px-2 lg:px-4 reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 items-start">
+            <div class="col-span-2 lg:col-span-1 mono text-xs text-muted pt-2">04</div>
+            <div class="col-span-10 lg:col-span-5">
+              <h3 class="work-title serif text-3xl lg:text-4xl text-ink leading-tight">agent-droid</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-4">
+              <p class="text-ink-3 leading-relaxed">Agent runtime for Android devices: per-launch token minting, handshake auth, no ADB required.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">Android</span>
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">Agents</span>
+              </div>
+            </div>
+            <div class="col-span-12 lg:col-span-2 flex justify-end items-start pt-2">
+              <span class="work-arrow inline-flex items-center gap-2 mono text-xs text-ink">
+                View
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3m0 0H4m7 0v7" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="work-row block border-b border-line py-8 lg:py-10 px-2 lg:px-4 reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 items-start">
+            <div class="col-span-2 lg:col-span-1 mono text-xs text-muted pt-2">05</div>
+            <div class="col-span-10 lg:col-span-5">
+              <h3 class="work-title serif text-3xl lg:text-4xl text-ink leading-tight">skills</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-4">
+              <p class="text-ink-3 leading-relaxed">The fleet skills registry: 119 curated agent skills with a sync contract every agent reads.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">Markdown</span>
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">Registry</span>
+              </div>
+            </div>
+            <div class="col-span-12 lg:col-span-2 flex justify-end items-start pt-2">
+              <span class="work-arrow inline-flex items-center gap-2 mono text-xs text-ink">
+                View
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3m0 0H4m7 0v7" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="work-row block border-b border-line py-8 lg:py-10 px-2 lg:px-4 reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 items-start">
+            <div class="col-span-2 lg:col-span-1 mono text-xs text-muted pt-2">06</div>
+            <div class="col-span-10 lg:col-span-5">
+              <h3 class="work-title serif text-3xl lg:text-4xl text-ink leading-tight">portfolio</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-4">
+              <p class="text-ink-3 leading-relaxed">This site: Laravel Rust, Inertia React, deterministic animation, a file-backed blog.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">Rust</span>
+                <span class="tag mono text-xs px-2.5 py-1 text-ink-3">React</span>
+              </div>
+            </div>
+            <div class="col-span-12 lg:col-span-2 flex justify-end items-start pt-2">
+              <span class="work-arrow inline-flex items-center gap-2 mono text-xs text-ink">
+                View
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3m0 0H4m7 0v7" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog" class="border-t border-line py-20 lg:py-28 bg-paper-2">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16">
+        <div class="col-span-12 lg:col-span-2 reveal">
+          <div class="flex items-center gap-3 text-xs mono text-muted uppercase tracking-widest">
+            <span class="section-num">04</span>
+            <span class="w-8 h-px bg-line-2"></span>
+            <span>Writing</span>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-10 reveal reveal-delay-1 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+          <h2 class="serif text-4xl lg:text-6xl text-ink leading-[1.05]">
+            Latest <span class="italic text-ink-3">posts</span>.
+          </h2>
+          <a href="#" class="nav-link inline-flex items-center gap-2 text-sm text-ink-3 hover:text-ink">
+            All posts
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-6 lg:gap-8">
+
+        <article class="blog-card col-span-12 md:col-span-6 lg:col-span-4 reveal bg-paper border border-line p-8 flex flex-col">
+          <div class="flex items-center justify-between mb-6">
+            <span class="mono text-xs text-muted">2026-12-11</span>
+            <span class="blog-arrow inline-flex">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4m0 0H5m7 0v7" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+          </div>
+          <h3 class="serif text-2xl lg:text-3xl text-ink leading-tight mb-4">"The half-imported CSV is a data corruption bug"</h3>
+          <p class="text-sm text-muted leading-relaxed">A 500 mid-import left one row behind in SQLite. Statement-level ABO…</p>
+          <div class="mt-auto pt-6 flex items-center gap-2 text-xs mono text-muted">
+            <span class="w-1 h-1 rounded-full bg-muted"></span>
+            <span>SQLite</span>
+            <span>·</span>
+            <span>Data integrity</span>
+          </div>
+        </article>
+
+        <article class="blog-card col-span-12 md:col-span-6 lg:col-span-4 reveal reveal-delay-1 bg-paper border border-line p-8 flex flex-col">
+          <div class="flex items-center justify-between mb-6">
+            <span class="mono text-xs text-muted">2026-12-11</span>
+            <span class="blog-arrow inline-flex">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4m0 0H5m7 0v7" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+          </div>
+          <h3 class="serif text-2xl lg:text-3xl text-ink leading-tight mb-4">"conflict markers shipped to prod and nobody noticed"</h3>
+          <p class="text-sm text-muted leading-relaxed">A big commit shipped unresolved git conflict markers to 13 live pag…</p>
+          <div class="mt-auto pt-6 flex items-center gap-2 text-xs mono text-muted">
+            <span class="w-1 h-1 rounded-full bg-muted"></span>
+            <span>Git</span>
+            <span>·</span>
+            <span>CI</span>
+          </div>
+        </article>
+
+        <article class="blog-card col-span-12 md:col-span-6 lg:col-span-4 reveal reveal-delay-2 bg-paper border border-line p-8 flex flex-col">
+          <div class="flex items-center justify-between mb-6">
+            <span class="mono text-xs text-muted">2026-12-10</span>
+            <span class="blog-arrow inline-flex">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4m0 0H5m7 0v7" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+          </div>
+          <h3 class="serif text-2xl lg:text-3xl text-ink leading-tight mb-4">"min-w-0 and the 90px overflow dev mode never showed"</h3>
+          <p class="text-sm text-muted leading-relaxed">A 28-combination viewport audit found a 90px horizontal overflow on…</p>
+          <div class="mt-auto pt-6 flex items-center gap-2 text-xs mono text-muted">
+            <span class="w-1 h-1 rounded-full bg-muted"></span>
+            <span>CSS</span>
+            <span>·</span>
+            <span>Tailwind</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="border-t border-line py-24 lg:py-36 relative overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-30 pointer-events-none"></div>
+    <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-12 gap-6 lg:gap-10">
+        <div class="col-span-12 lg:col-span-2 reveal">
+          <div class="flex items-center gap-3 text-xs mono text-muted uppercase tracking-widest">
+            <span class="section-num">05</span>
+            <span class="w-8 h-px bg-line-2"></span>
+            <span>Contact</span>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-10">
+          <h2 class="reveal serif text-5xl sm:text-7xl lg:text-8xl text-ink leading-[0.95] mb-10 max-w-4xl">
+            Have something <span class="italic text-ink-3">ambitious</span>?
+          </h2>
+          <div class="reveal reveal-delay-1 flex flex-col sm:flex-row sm:items-center gap-6">
+            <button id="copyEmail" class="group inline-flex items-center gap-4 text-left">
+              <span class="serif text-3xl sm:text-4xl lg:text-5xl text-ink underline decoration-line-2 decoration-1 underline-offset-8 group-hover:decoration-ink transition-all duration-300 [overflow-wrap:anywhere]">
+                webdevshayan@gmail.com
+              </span>
+              <span class="inline-flex items-center justify-center w-10 h-10 border border-line-2 rounded-full group-hover:bg-ink group-hover:text-paper transition-all duration-300">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+            </button>
+            <span id="copyFeedback" class="copy-feedback mono text-xs text-muted">Copied to clipboard</span>
+          </div>
+
+          <div class="reveal reveal-delay-2 mt-20 pt-8 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <div>
+              <div class="mono text-xs text-muted uppercase tracking-wider mb-2">Email</div>
+              <a href="mailto:webdevshayan@gmail.com" class="nav-link text-sm text-ink-3 hover:text-ink">webdevshayan@gmail.com</a>
+            </div>
+            <div>
+              <div class="mono text-xs text-muted uppercase tracking-wider mb-2">GitHub</div>
+              <a href="#" class="nav-link text-sm text-ink-3 hover:text-ink">entityflow</a>
+            </div>
+            <div>
+              <div class="mono text-xs text-muted uppercase tracking-wider mb-2">Status</div>
+              <div class="flex items-center gap-2 text-sm text-ink-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-ink status-dot"></span>
+                Open to work
+              </div>
+            </div>
+            <div>
+              <div class="mono text-xs text-muted uppercase tracking-wider mb-2">Location</div>
+              <div class="text-sm text-ink-3">Remote / UTC+5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-line py-12">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-12 gap-6 lg:gap-10 items-end">
+      <div class="col-span-12 lg:col-span-6">
+        <div class="serif text-3xl text-ink">Shayan Ali</div>
+        <p class="text-sm text-muted mt-1">Full-stack engineer and AI agent fleet manager</p>
+      </div>
+      <div class="col-span-12 lg:col-span-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div class="flex gap-6 text-sm">
+          <a href="#" class="nav-link text-ink-3 hover:text-ink">GitHub</a>
+          <a href="#" class="nav-link text-ink-3 hover:text-ink">entityflow</a>
+          <a href="mailto:webdevshayan@gmail.com" class="nav-link text-ink-3 hover:text-ink">Email</a>
+        </div>
+        <p class="mono text-xs text-muted max-w-xs text-right">Built with Laravel Rust on Tokio. Zero random values anywhere.</p>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <p class="mono text-xs text-muted">© 2026 Shayan Ali. All rights measured.</p>
+      <p class="mono text-xs text-muted">v2026.12.09 · deterministic build</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress
+  const scrollProgress = document.getElementById('scrollProgress');
+  const updateProgress = () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    scrollProgress.style.width = scrolled + '%';
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach((el) => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach((link) => {
+          const href = link.getAttribute('href');
+          if (href === '#' + id) link.classList.add('active');
+          else if (href && href.startsWith('#')) link.classList.remove('active');
+        });
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
+  sections.forEach((s) => sectionObserver.observe(s));
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach((link) => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Copy email
+  const copyBtn = document.getElementById('copyEmail');
+  const feedback = document.getElementById('copyFeedback');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('webdevshayan@gmail.com');
+      feedback.classList.add('show');
+      setTimeout(() => feedback.classList.remove('show'), 2200);
+    } catch (e) {
+      const temp = document.createElement('input');
+      temp.value = 'webdevshayan@gmail.com';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      feedback.classList.add('show');
+      setTimeout(() => feedback.classList.remove('show'), 2200);
+    }
+  });
+
+  // Subtle parallax on hero name
+  const heroName = document.querySelector('.hero-name');
+  if (heroName && window.matchMedia('(min-width: 1024px)').matches) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < 800) {
+        heroName.style.transform = `translateY(${y * 0.08}px)`;
+      }
+    }, { passive: true });
+  }
+</script>
+
+</body>
+</html>
