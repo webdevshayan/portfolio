@@ -1,149 +1,147 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-type="tech">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Shayan Ali — Full-Stack Developer &amp; Claude Code Specialist</title>
 
 <meta name="description" content="Full-stack developer and Claude Code specialist. I build AI-native web applications across frontend, backend, databases and APIs, and run a multi-agent fleet that ships review-gated, measured code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          bg: '#1B1E28',
-          surface: '#232735',
-          'surface-2': '#2D3244',
-          ink: '#E4F0FB',
-          'ink-2': '#D0D6EC',
-          'ink-3': '#A6ACCD',
-          muted: '#8E95B8',
-          line: '#30364A',
-          'line-2': '#434B66',
-          accent: '#5DE4C7',
-          'accent-btn': '#5DE4C7',
-          'on-accent': '#0B1917',
-        },
-        fontFamily: {
-          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-          sans: ['Ubuntu', 'system-ui', 'sans-serif'],
-          mono: ['"Space Mono"', 'monospace'],
-        }
-      }
-    }
-  }
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-  :root {
-    --bg: #1B1E28;
-    --surface: #232735;
-    --surface-2: #2D3244;
-    --ink: #E4F0FB;
-    --muted: #8E95B8;
-    --line: #30364A;
-    --line-2: #434B66;
-    --accent: #5DE4C7;
-    --accent-btn: #5DE4C7;
-    --accent-hover: #4AD3B6;
-    --on-accent: #0B1917;
-  }
-  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  html, body { background: var(--bg); color: var(--ink); }
-  body { font-family: 'Ubuntu', system-ui, sans-serif; overflow-x: hidden; }
-  .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.025em; }
-  .font-mono { font-family: 'Space Mono', monospace; font-feature-settings: "tnum"; }
-  ::selection { background: var(--accent-btn); color: var(--on-accent); }
+  /* index layout — hero seam, case rows, section rhythm (tokens in site.css) */
 
-  /* Subtle tactical scanlines */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.04;
-    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #ffffff 2px, #ffffff 3px);
-    mix-blend-mode: overlay;
+  /* Hero: the name aligned with the seam between source and result */
+  .hero {
+    min-height: 0;
+    display: grid; align-content: center;
+    padding-top: 148px; padding-bottom: clamp(48px, 7vw, 88px);
   }
+  .hero__grid {
+    display: grid; gap: clamp(36px, 4.5vw, 64px);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+  .hero__title { margin: 14px 0 0; }
+  .hero__lead { margin-top: 18px; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; align-items: center; }
+  .hero__facts { margin-top: clamp(24px, 4vw, 48px); }
 
-  /* Dot matrix hero backdrop */
-  .dot-grid {
-    background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+  /* The seam: before | after, one slider */
+  .seam { position: relative; }
+  .seam__window {
+    position: relative; border: 1px solid var(--hairline-soft); border-radius: 12px;
+    background: #14161E; overflow: hidden; aspect-ratio: 4 / 2.6;
   }
-
-  /* HUD Panel & Corner Brackets */
-  .hud-panel {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--line);
+  .seam__pane {
+    position: absolute; inset: 0; padding: clamp(14px, 1.8vw, 22px);
+    font-family: var(--font-mono); font-size: clamp(11px, 0.95vw, 13.5px);
+    line-height: 1.75; color: var(--body); overflow: hidden;
   }
-  .hud-panel::before, .hud-panel::after {
-    content: '';
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border-color: var(--accent);
-    border-style: solid;
-    pointer-events: none;
+  .seam__pane .cm { color: #9BA5C6; }
+  .seam__pane .mark { color: #E8A897; }
+  .seam__pane .ok { color: var(--accent); }
+  .seam__pane .dim { color: #8790AC; }
+  .seam__pane--after { background: #14161E; }
+  .seam__pane--before { border-right: 1px solid var(--hairline-soft); }
+  .seam__after { position: absolute; inset: 0; clip-path: inset(0 0 0 55%); }
+  .seam__bar {
+    position: absolute; top: 0; bottom: 0; left: 55%; width: 1px;
+    background: var(--accent); pointer-events: none;
   }
-  .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-  .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
-
-  /* Chamfered gaming buttons */
-  .btn-hud-primary {
-    background: var(--accent-btn);
-    color: var(--on-accent);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
-    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-    box-shadow: 0 0 20px -6px var(--accent-btn);
+  .seam__ctrl { margin-top: 12px; }
+  .seam__ctrl label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 8px;
   }
-  .btn-hud-primary:hover {
-    background: var(--accent-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 0 28px -4px var(--accent);
+  .seam__ctrl output { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .seam__ctrl input[type="range"] {
+    width: 100%; accent-color: var(--accent); height: 24px; margin: 0;
   }
-  .btn-hud-secondary {
-    border: 1px solid var(--line-2);
-    background: var(--surface);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
-    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  .seam__names {
+    display: flex; justify-content: space-between; margin-top: 10px;
+    font-size: 13px; font-weight: 500; color: var(--muted);
   }
-  .btn-hud-secondary:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-2px);
+  @media (max-width: 880px) {
+    .hero { padding-top: 88px; padding-bottom: 40px; min-height: 0; }
+    .hero__grid { grid-template-columns: 1fr; }
   }
 
-  /* Bento project card */
-  .bento-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  /* Case rows: six repos, three distances, no card grid */
+  .case--lead { display: grid; gap: 20px 48px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 880px) { .case--lead { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+  .case--lead h3 { font-size: clamp(24px, 2.2vw, 30px); font-weight: 500; letter-spacing: -0.012em; line-height: 1.2; margin: 0; }
+  .case--lead p { margin: 10px 0 0; color: var(--body); font-size: 17px; max-width: 52ch; }
+  .case--wide { margin-top: clamp(44px, 5vw, 64px); }
+  .case--wide h3 { font-size: clamp(26px, 2.6vw, 38px); font-weight: 500; letter-spacing: -0.014em; line-height: 1.15; margin: 0; }
+  .case--wide p { margin: 12px 0 0; color: var(--body); font-size: 17px; max-width: 60ch; }
+  .case-meta { display: flex; flex-direction: column; gap: 6px; }
+  .case-meta a { font-size: 14px; color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
+  .case-meta a:hover { color: var(--accent); }
+  .case-list { margin-top: clamp(44px, 5vw, 64px); display: grid; gap: 40px; }
+  .case-row { display: grid; gap: 8px 40px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 880px) {
+    .case-row { grid-template-columns: 220px minmax(0, 1fr) auto; align-items: baseline; }
+    .case-list { gap: 44px; }
   }
-  .bento-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    background: var(--surface-2);
-  }
+  .case-row h3 { font-size: 20px; font-weight: 500; margin: 0; }
+  .case-row p { margin: 0; color: var(--body); font-size: 16px; max-width: 58ch; }
+  .case-row a { font-size: 14px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .case-row a:hover { color: var(--accent); }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--accent); }
 
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.85); }
+  /* Approach rows (two text columns, no boxes) */
+  .approach-grid { display: grid; gap: clamp(32px, 4vw, 48px) 24px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 880px) { .approach-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } .approach-grid > div { grid-column: span 6; } }
+  .approach-grid h3 { margin: 0 0 8px; }
+  .approach-grid p { margin: 0; color: var(--body); font-size: 17px; max-width: 52ch; }
+
+  /* Stack: plain groups */
+  .stack-grid { display: grid; gap: 28px 24px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 880px) { .stack-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } .stack-grid > div { grid-column: span 6; } }
+  .stack-grid div dt { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
+  .stack-grid div dd { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink); }
+
+  /* Answers */
+  .answers { max-width: 720px; }
+  .answer { display: grid; gap: 8px 40px; }
+  .answer dt { font-size: 20px; font-weight: 500; }
+  .answer dd { margin: 0; color: var(--body); font-size: 17px; max-width: 64ch; }
+  .answers { display: grid; gap: clamp(32px, 4vw, 48px); margin: 0; }
+
+  /* Close */
+  .close__head { display: flex; align-items: center; gap: 20px; }
+  .close__avatar { width: 72px; height: 72px; border-radius: 50%; }
+  @media (max-width: 640px) {
+    .close__head { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .close__avatar { width: 56px; height: 56px; }
   }
-  .status-dot {
-    animation: pulse-dot 2.2s ease-in-out infinite;
-    box-shadow: 0 0 8px var(--accent);
+  .close__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
+  .close__note { font-size: 14px; color: var(--accent); min-height: 1.2em; }
+  .close__facts { margin-top: clamp(36px, 4vw, 48px); }
+  /* UI fragment panel (real artifacts: registry list, CLAUDE.md excerpt) */
+  .ui-panel { border: 1px solid var(--hairline-soft); border-radius: 12px; background: #14161E; overflow: hidden; }
+  .ui-panel__head { padding: 10px 18px; border-bottom: 1px solid var(--hairline-soft); font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+  .ui-panel__body { padding: 16px 18px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.9; color: var(--body); overflow-x: auto; }
+  .ui-panel .ok { color: var(--accent); }
+  .ui-panel .dim2 { color: #8790AC; }
+  .ui-rows div { display: flex; flex-wrap: wrap; gap: 2px 24px; }
+  .ui-rows .ui-name { min-width: 190px; color: var(--ink); }
+  .ui-rows .ui-fact { color: var(--body); }
+
+  /* grid alignment: case rows on the column starts */
+  .case--lead { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 880px) {
+    .case--lead { grid-template-columns: minmax(0, 713px) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .case-list .case-row { grid-template-columns: 292px minmax(0, 1fr) auto; gap: 24px; }
   }
-  .copy-feedback { opacity: 0; transition: opacity 0.25s ease; }
-  .copy-feedback.show { opacity: 1; }
+  .seam__names { flex-wrap: wrap; gap: 2px 16px; }
+  @media (max-width: 880px) {
+    .case-row a, .case-meta a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
 </style>
 <link rel="canonical" href="https://webdevshayan.vercel.app/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -166,466 +164,332 @@
 <meta name="twitter:image" content="https://webdevshayan.vercel.app/og.png">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "publisher": {"@type": "Person", "name": "Shayan Ali"}}]</script>
 </head>
-<body class="relative antialiased">
-<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Command Bar -->
-<header class="sticky top-0 z-50 backdrop-blur-md bg-bg/90 border-b border-line">
-  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
-    <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-      <img src="/logo.png" alt="Shayan Ali" class="w-9 h-9 shrink-0 rounded-full border border-line group-hover:border-ac-btn transition-colors">
-      <div class="flex flex-col min-w-0">
-        <span class="font-display font-bold text-sm text-ink leading-none truncate">SHAYAN ALI</span>
-        <span class="font-mono text-[11px] sm:text-xs text-muted mt-0.5 truncate">FLEET_CMD // 2026</span>
-      </div>
+<header class="nav-site">
+  <div class="wrap nav-site__in nav-in">
+    <a class="nav-site__brand" href="#top">
+      <img src="/logo.png" alt="Shayan Ali">
+      <span data-brand-name>Shayan Ali</span>
     </a>
-    <nav class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-wider">
-      <a href="#work" class="text-ink-3 hover:text-accent transition-colors">01.Work</a>
-      <a href="#stack" class="text-ink-3 hover:text-accent transition-colors">02.Stack</a>
-      <a href="#claude" class="text-ink-3 hover:text-accent transition-colors">03.Claude</a>
-      <a href="#writing" class="text-ink-3 hover:text-accent transition-colors">04.Notes</a>
-      <a href="#contact" class="text-ink-3 hover:text-accent transition-colors">05.Contact</a>
+    <nav class="nav-site__links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#notes">Field notes</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="flex items-center gap-2 shrink-0">
-      <div class="flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 border border-line-2 bg-surface">
-        <span class="w-2 h-2 rounded-full bg-accent status-dot shrink-0"></span>
-        <span class="font-mono text-[11px] sm:text-xs text-ink-2 whitespace-nowrap"><span class="hidden sm:inline">CLAUDE CODE · </span>OPEN TO WORK</span>
-      </div>
-      <button id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" class="md:hidden w-9 h-9 border border-line-2 bg-surface flex items-center justify-center text-ink-2 hover:border-accent hover:text-accent transition-colors">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <a class="btn btn--solid" href="mailto:webdevshayan@gmail.com" data-twin="on">Email Shayan</a>
+      <button class="nav-site__toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
-  <nav id="mobileNav" class="hidden md:hidden border-t border-line bg-bg/95 px-4 py-3 font-mono text-xs uppercase tracking-wider">
-    <div class="grid grid-cols-2 gap-2">
-      <a href="#work" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">01.Work</a>
-      <a href="#stack" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">02.Stack</a>
-      <a href="#claude" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">03.Claude</a>
-      <a href="#writing" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors">04.Notes</a>
-      <a href="#contact" class="mobile-nav-link px-3 py-2 border border-line bg-surface text-ink-2 hover:border-accent hover:text-accent transition-colors col-span-2">05.Contact</a>
+  <nav class="nav-site__menu" id="mobileMenu" hidden aria-label="Primary">
+    <div class="wrap">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#notes">Field notes</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 </header>
 
 <main id="main">
-  <!-- Asymmetric Command Hero -->
-  <section id="top" class="relative overflow-hidden border-b border-line">
-    <div class="absolute inset-0 dot-grid opacity-50 pointer-events-none"></div>
-    <div class="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-24">
-      <div class="grid grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Left: Identity & Pitch -->
-        <div class="col-span-12 lg:col-span-7 min-w-0">
-          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 border border-line-2 bg-surface font-mono text-[11px] sm:text-xs text-accent uppercase tracking-widest mb-5 sm:mb-6">
-            <span>SYS_PROFILE</span>
-            <span class="text-line-2">/</span>
-            <span class="text-ink-3">CLAUDE CODE · AGENTIC SYSTEMS</span>
-          </div>
-          <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl leading-none text-ink mb-5 sm:mb-6 break-words">
-            Shayan <span class="text-accent italic">Ali</span>
-          </h1>
-          <p class="font-mono text-xs sm:text-sm uppercase tracking-wider text-muted mb-4 sm:mb-5">
-            Full-stack developer · Claude &amp; Claude Code specialist
-          </p>
-          <p class="text-base lg:text-lg text-ink-2 leading-relaxed max-w-xl mb-7 sm:mb-8">
-            I design web applications and AI-powered solutions end to end: frontend, backend, databases, APIs. I build with Claude and Claude Code, and I run a multi-agent fleet where every change is reviewed before it merges.
-          </p>
-          <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
-            <a href="#work" class="btn-hud-primary inline-flex items-center justify-center gap-2.5 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider w-full sm:w-auto">
-              Inspect Shipped Systems
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.5"/></svg>
-            </a>
-            <a href="#claude" class="btn-hud-secondary inline-flex items-center justify-center gap-2 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink w-full sm:w-auto">
-              See the Claude Workflow
-            </a>
-          </div>
-        </div>
 
-        <!-- Right: Live Fleet Telemetry Console -->
-        <div class="col-span-12 lg:col-span-5 min-w-0">
-          <div class="hud-panel p-5 sm:p-6 lg:p-7">
-            <div class="flex items-center justify-between gap-2 pb-4 mb-4 sm:mb-5 border-b border-line">
-              <span class="font-mono text-xs uppercase tracking-widest text-accent">FLEET TELEMETRY</span>
-              <span class="font-mono text-xs text-muted">2026-12-15</span>
-            </div>
-            <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-5 sm:mb-6">
-              <div class="p-3.5 sm:p-4 bg-bg border border-line min-w-0">
-                <div class="font-display font-bold text-3xl sm:text-4xl text-accent leading-none">6</div>
-                <div class="font-mono text-[11px] sm:text-xs text-muted uppercase mt-2">Agents Active</div>
-              </div>
-              <div class="p-3.5 sm:p-4 bg-bg border border-line min-w-0">
-                <div class="font-display font-bold text-3xl sm:text-4xl text-ink leading-none">119</div>
-                <div class="font-mono text-[11px] sm:text-xs text-muted uppercase mt-2">Registry Skills</div>
-              </div>
-              <div class="p-3.5 sm:p-4 bg-bg border border-line min-w-0">
-                <div class="font-display font-bold text-3xl sm:text-4xl text-ink leading-none">184</div>
-                <div class="font-mono text-[11px] sm:text-xs text-muted uppercase mt-2">PRs Opened</div>
-              </div>
-              <div class="p-3.5 sm:p-4 bg-bg border border-line min-w-0">
-                <div class="font-display font-bold text-3xl sm:text-4xl text-accent leading-none">168</div>
-                <div class="font-mono text-[11px] sm:text-xs text-muted uppercase mt-2">PRs Merged</div>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-line">
-              <div class="flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-muted mb-3">
-                <span>MERGE_RATE</span>
-                <span class="text-ink font-semibold">91.3% DETERMINISTIC</span>
-              </div>
-              <div class="w-full h-1.5 bg-bg border border-line overflow-hidden">
-                <div class="h-full bg-accent" style="width: 91.3%"></div>
-              </div>
+  <!-- Opening: source | result, the seam the visitor can slide -->
+  <section class="hero" id="top" data-own data-signature>
+    <div class="wrap hero__grid">
+      <div>
+        <h1 class="h-hero hero__title m-enter" style="--d:60ms">Shayan Ali</h1>
+        <p class="lead hero__lead m-enter" style="--d:120ms">Full-stack developer. I ship AI-native web apps end to end, reviewed before merge.</p>
+        <div class="hero__actions m-enter" style="--d:180ms">
+          <a class="btn btn--solid" href="#work">See shipped systems</a>
+          <a class="link" href="#notes">Field notes</a>
+        </div>
+        <dl class="facts hero__facts m-enter" style="--d:240ms">
+          <div><dt>Agents</dt><dd>6</dd></div>
+          <div><dt>Registry skills</dt><dd>119</dd></div>
+          <div><dt>PRs opened</dt><dd>184</dd></div>
+          <div><dt>PRs merged</dt><dd>168</dd></div>
+          <div><dt>Merge rate</dt><dd>91.3%</dd></div>
+          <div><dt>Measured</dt><dd>2026-12-15</dd></div>
+        </dl>
+      </div>
+
+      <div class="seam m-enter" style="--d:0ms" data-seam data-scroll="parallax" data-move>
+        <div class="seam__window" role="img" aria-label="A shipped page holding unresolved git merge markers, and the grep gate that now fails such a build">
+          <div class="seam__pane seam__pane--before">
+            <div><span class="dim">$</span> git push origin main</div>
+            <div><span class="cm"># deployed 2026-12-09</span></div>
+            <div>&nbsp;</div>
+            <div><span class="mark">&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span> HEAD</div>
+            <div>&nbsp;&nbsp;&lt;a href="/careers"&gt;Careers&lt;/a&gt;</div>
+            <div><span class="mark">=======</span></div>
+            <div>&nbsp;&nbsp;&lt;a href="/jobs"&gt;Jobs&lt;/a&gt;</div>
+            <div><span class="mark">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span> feature/nav</div>
+            <div>&nbsp;</div>
+            <div><span class="cm">shipped to 13 live pages —</span></div>
+            <div><span class="cm">every gate green</span></div>
+          </div>
+          <div class="seam__after" data-seam-after>
+            <div class="seam__pane seam__pane--after">
+              <div><span class="dim">$</span> grep -rEn '^(&lt;&lt;&lt;&lt;&lt;&lt;&lt;|=======|&gt;&gt;&gt;&gt;&gt;&gt;&gt;)' .</div>
+              <div><span class="mark">./public/contact.html:12:</span>&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</div>
+              <div>&nbsp;</div>
+              <div><span class="ok">exit 1 — build blocked</span></div>
+              <div>&nbsp;</div>
+              <div><span class="cm">the gate runs on every push</span></div>
+              <div><span class="cm">and every redeploy</span></div>
             </div>
           </div>
+          <div class="seam__bar" aria-hidden="true"></div>
+        </div>
+        <div class="seam__names" aria-hidden="true">
+          <span>Before — markers ship</span>
+          <span>After — the gate blocks</span>
+        </div>
+        <div class="seam__ctrl">
+          <label for="seamRange">Slide to run the gate <output name="seamOutput" for="seamRange">55%</output></label>
+          <input type="range" id="seamRange" min="0" max="100" value="55">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 01 // Bento Project Grid -->
-  <section id="work" class="py-12 sm:py-16 lg:py-24 border-b border-line">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-12">
+  <!-- Work -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section">Shipped systems</h2>
+        <p class="lead">Six repositories from the fleet registry, each one measured in production rather than promised.</p>
+      </div>
+
+      <div class="case-list" data-reveal data-list>
+      <article class="case--lead">
         <div>
-          <div class="font-mono text-xs uppercase tracking-widest text-accent mb-2">01 // SHIPPED SYSTEMS</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight">
-            Measured in <span class="text-accent italic">production</span>.
-          </h2>
+          <h3><a href="https://github.com/webdevshayan/t3code" target="_blank" rel="noopener">t3code</a></h3>
+          <p>A terminal coding agent in Rust: a seven-crate workspace, an Agent Client Protocol layer, a worktree-per-thread git engine and a WASM UI. Version 0.1.0 shipped for Linux and Windows.</p>
         </div>
-        <p class="font-mono text-xs text-muted max-w-xs">Six selected repositories from the fleet registry with verified telemetry.</p>
+        <div class="case-meta">
+          <span class="label">Rust · agent protocol · CI</span>
+          <a href="https://github.com/webdevshayan/t3code" target="_blank" rel="noopener">github.com/webdevshayan/t3code</a>
+        </div>
+      </article>
+
+      <article class="case--wide">
+        <h3><a href="https://github.com/webdevshayan/skills" target="_blank" rel="noopener">skills</a></h3>
+        <p>The fleet's SKILL.md registry — curated agent skills in Claude Code format, behind a strict sync contract that every agent reads before it writes.</p>
+        <div class="case-meta" style="margin-top:14px;">
+          <a href="https://github.com/webdevshayan/skills" target="_blank" rel="noopener">github.com/webdevshayan/skills</a>
+        </div>
+      </article>
+
+
+        <article class="case-row">
+          <h3><a href="https://github.com/webdevshayan/entityflow" target="_blank" rel="noopener">entityflow</a></h3>
+          <p>AI-native CRM: a Go API and Next.js frontend, an agentic follow-up layer, per-tenant scoping, a 99-test suite behind CI.</p>
+          <a href="https://github.com/webdevshayan/entityflow" target="_blank" rel="noopener">webdevshayan/entityflow</a>
+        </article>
+        <article class="case-row">
+          <h3><a href="https://github.com/webdevshayan/agentic-commerce-os" target="_blank" rel="noopener">agentic-commerce-os</a></h3>
+          <p>Commerce operations with agents in the loop, from catalog to fulfillment, with deterministic follow-ups.</p>
+          <a href="https://github.com/webdevshayan/agentic-commerce-os" target="_blank" rel="noopener">webdevshayan/agentic-commerce-os</a>
+        </article>
+        <article class="case-row">
+          <h3><a href="https://github.com/webdevshayan/agent-droid" target="_blank" rel="noopener">agent-droid</a></h3>
+          <p>Agent runtime for Android devices: per-launch token minting and handshake auth, no ADB required.</p>
+          <a href="https://github.com/webdevshayan/agent-droid" target="_blank" rel="noopener">webdevshayan/agent-droid</a>
+        </article>
+        <article class="case-row">
+          <h3><a href="https://github.com/webdevshayan/portfolio" target="_blank" rel="noopener">portfolio</a></h3>
+          <p>This site: Laravel and Rust on Tokio, Inertia and React, a file-backed blog — shipped through the fleet's own two-reviewer gates.</p>
+          <a href="https://github.com/webdevshayan/portfolio" target="_blank" rel="noopener">webdevshayan/portfolio</a>
+        </article>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-        <a href="https://github.com/webdevshayan/t3code" target="_blank" rel="noopener" class="bento-card p-5 sm:p-7 flex flex-col justify-between group min-w-0">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="font-mono text-xs text-accent">SYS_01</span>
-              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
-            </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors break-words">t3code</h3>
-            <p class="text-sm text-ink-3 leading-relaxed mb-6">Terminal coding agent in Rust: 7-crate workspace, Agent Client Protocol layer, worktree-per-thread git engine, WASM UI. v0.1.0 shipped for Linux and Windows.</p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Rust</span>
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Agent protocol</span>
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">CI</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/webdevshayan/skills" target="_blank" rel="noopener" class="bento-card p-5 sm:p-7 flex flex-col justify-between group min-w-0">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="font-mono text-xs text-accent">SYS_02</span>
-              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
-            </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors break-words">skills</h3>
-            <p class="text-sm text-ink-3 leading-relaxed mb-6">The fleet's SKILL.md registry: curated agent skills in Claude Code format with a strict sync contract every agent reads before it writes.</p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Claude Code</span>
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">SKILL.md</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/webdevshayan/entityflow" target="_blank" rel="noopener" class="bento-card p-5 sm:p-7 flex flex-col justify-between group min-w-0">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs text-accent">SYS_03</span>
-              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
-            </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors break-words">entityflow</h3>
-            <p class="text-sm text-ink-3 leading-relaxed mb-6">AI-native CRM: Go API plus Next.js frontend, agentic follow-up layer, per-tenant scoping, contract tests, 99-test suite behind CI.</p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Go</span>
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Next.js</span>
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">CI</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/webdevshayan/agentic-commerce-os" target="_blank" rel="noopener" class="bento-card p-5 sm:p-7 flex flex-col justify-between group min-w-0">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs text-accent">SYS_04</span>
-              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
-            </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors break-words">agentic-commerce-os</h3>
-            <p class="text-sm text-ink-3 leading-relaxed mb-6">Commerce operations with agents in the loop, orchestrating everything from catalog to fulfillment with deterministic follow-ups.</p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">AI agents</span>
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Automation</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/webdevshayan/agent-droid" target="_blank" rel="noopener" class="bento-card p-5 sm:p-7 flex flex-col justify-between group min-w-0">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs text-accent">SYS_05</span>
-              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
-            </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors break-words">agent-droid</h3>
-            <p class="text-sm text-ink-3 leading-relaxed mb-6">Agent runtime for Android devices: per-launch token minting, handshake auth, and zero ADB required.</p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Android</span>
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Agents</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/webdevshayan/portfolio" target="_blank" rel="noopener" class="bento-card p-5 sm:p-7 flex flex-col justify-between group min-w-0">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs text-accent">SYS_06</span>
-              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">VIEW REPO ↗</span>
-            </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-ink mb-3 group-hover:text-accent transition-colors break-words">portfolio</h3>
-            <p class="text-sm text-ink-3 leading-relaxed mb-6">The full portfolio app: Laravel Rust on Tokio, Inertia + React, file-backed blog, shipped through the fleet's own two-reviewer gates.</p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">Rust</span>
-            <span class="font-mono text-xs px-2.5 py-1 bg-bg border border-line text-ink-2">React</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 // Tech Stack Matrix -->
-  <section id="stack" class="py-12 sm:py-16 lg:py-24 bg-surface border-b border-line">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="mb-10 sm:mb-12">
-        <div class="font-mono text-xs uppercase tracking-widest text-accent mb-2">02 // LOADOUT</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight">
-          Tools the fleet <span class="text-accent italic">commits with</span>.
-        </h2>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div class="hud-panel p-5 sm:p-6 bg-bg min-w-0">
-          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-4">Claude &amp; Agents</div>
-          <ul class="space-y-2.5 font-display font-semibold text-base sm:text-lg text-ink">
-            <li>Claude Code</li>
-            <li>CLAUDE.md systems</li>
-            <li>SKILL.md registry</li>
-            <li>Prompt &amp; agent design</li>
-          </ul>
-        </div>
-        <div class="hud-panel p-5 sm:p-6 bg-bg min-w-0">
-          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-4">Frontend &amp; UI</div>
-          <ul class="space-y-2.5 font-display font-semibold text-base sm:text-lg text-ink">
-            <li>TypeScript</li>
-            <li>React</li>
-            <li>Next.js</li>
-            <li>Tailwind CSS</li>
-            <li>Inertia</li>
-          </ul>
-        </div>
-        <div class="hud-panel p-5 sm:p-6 bg-bg min-w-0">
-          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-4">Backend &amp; APIs</div>
-          <ul class="space-y-2.5 font-display font-semibold text-base sm:text-lg text-ink">
-            <li>Go</li>
-            <li>Rust · Tokio · Axum</li>
-            <li>Laravel Rust</li>
-            <li>Bun · Node</li>
-          </ul>
-        </div>
-        <div class="hud-panel p-5 sm:p-6 bg-bg min-w-0">
-          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-4">Data &amp; Delivery</div>
-          <ul class="space-y-2.5 font-display font-semibold text-base sm:text-lg text-ink">
-            <li>PostgreSQL</li>
-            <li>SQLite</li>
-            <li>GitHub Actions</li>
-            <li>Vercel</li>
-          </ul>
+      <div class="ui-panel" data-ui data-list style="margin-top: clamp(40px, 5vw, 56px);">
+        <div class="ui-panel__head"><span class="dim2">$</span> fleet registry list --open</div>
+        <div class="ui-panel__body ui-rows">
+          <div><span class="ui-name">t3code</span><span class="ui-fact">rust · agent protocol · v0.1.0 shipped</span></div>
+          <div><span class="ui-name">skills</span><span class="ui-fact">claude code · SKILL.md registry · sync contract</span></div>
+          <div><span class="ui-name">entityflow</span><span class="ui-fact">go · next.js · 99 tests green</span></div>
+          <div><span class="ui-name">agentic-commerce-os</span><span class="ui-fact">agents in the loop · catalog to fulfillment</span></div>
+          <div><span class="ui-name">agent-droid</span><span class="ui-fact">android · adb-free auth</span></div>
+          <div><span class="ui-name">portfolio</span><span class="ui-fact">laravel + rust · inertia · this site</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 // Claude Workflow -->
-  <section id="claude" class="py-12 sm:py-16 lg:py-24 border-b border-line">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-12">
+  <!-- Approach -->
+  <section class="section section--band" id="approach" data-scene="quiet">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section">How the work ships</h2>
+        <p class="lead">The same building blocks Claude Code expects, run as law rather than habit.</p>
+      </div>
+      <div class="approach-grid" data-reveal data-list>
         <div>
-          <div class="font-mono text-xs uppercase tracking-widest text-accent mb-2">03 // CLAUDE WORKFLOW</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight">
-            Built the <span class="text-accent italic">Claude Code</span> way.
-          </h2>
+          <h3 class="h-item">Laws before code</h3>
+          <p>Every repo opens with a CLAUDE.md: standing rules, ask-first gates for destructive actions, measured-only reporting. Agents read it before their first write, and it binds every run.</p>
         </div>
-        <p class="font-mono text-xs text-muted max-w-xs">The same building blocks Claude Code expects: CLAUDE.md files, a skill registry, review subagents, and CI gates on every merge.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-        <div class="hud-panel p-5 sm:p-7 bg-surface min-w-0">
-          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-3">CLAUDE.md HOUSE RULES</div>
-          <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink mb-3">Laws before code.</h3>
-          <p class="text-sm text-ink-3 leading-relaxed">Every repo opens with a CLAUDE.md: standing laws, ask-first gates for destructive actions, measured-only reporting. Agents read it before their first write, and the laws bind every run.</p>
-        </div>
-        <div class="hud-panel p-5 sm:p-7 bg-surface min-w-0">
-          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-3">SKILL REGISTRY</div>
-          <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink mb-3">One contract, every agent.</h3>
-          <p class="text-sm text-ink-3 leading-relaxed">A versioned SKILL.md registry with a strict sync contract: the same curated skills reach every agent, every run. New skills land through review, not vibes.</p>
-        </div>
-        <div class="hud-panel p-5 sm:p-7 bg-surface min-w-0">
-          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-3">REVIEW SUBAGENTS</div>
-          <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink mb-3">Two approvals, minimum.</h3>
-          <p class="text-sm text-ink-3 leading-relaxed">Reviewer agents crack every PR like hostile experts: security, injection, races, data integrity, money math. Product code merges only after two independent approvals.</p>
-        </div>
-        <div class="hud-panel p-5 sm:p-7 bg-surface min-w-0">
-          <div class="font-mono text-xs text-accent uppercase tracking-wider mb-3">MEASURED MERGES</div>
-          <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink mb-3">Numbers or it did not happen.</h3>
-          <p class="text-sm text-ink-3 leading-relaxed">Daily targets, metrics rows, claims ledger, CI gates. Every merge is measured, logged, and auditable; the fleet console renders it live.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 // Field Notes -->
-  <section id="writing" class="py-12 sm:py-16 lg:py-24 border-b border-line">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-12">
         <div>
-          <div class="font-mono text-xs uppercase tracking-widest text-accent mb-2">04 // FIELD NOTES</div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight">
-            Latest <span class="text-accent italic">dispatches</span>.
-          </h2>
+          <h3 class="h-item">One contract, every agent</h3>
+          <p>A versioned SKILL.md registry keeps the same curated skills on every agent, every run. New skills land through review, not vibes.</p>
         </div>
-        <a href="posts.html" class="font-mono text-xs uppercase tracking-wider text-accent hover:underline">All Posts →</a>
+        <div>
+          <h3 class="h-item">Two approvals, minimum</h3>
+          <p>Reviewer agents read every pull request like hostile experts — security, races, data integrity, money math. Product code merges only after two independent approvals.</p>
+        </div>
+        <div>
+          <h3 class="h-item">Numbers or it did not happen</h3>
+          <p>Daily targets, metrics rows, a claims ledger and CI gates. Every merge is measured, logged and auditable — the fleet console renders it live.</p>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-        <a href="posts/half-imported-csv.html" class="bento-card p-5 sm:p-7 flex flex-col justify-between min-w-0 group">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
-              <span class="text-accent">2026-12-11</span>
-              <span class="group-hover:text-accent transition-colors">READ ↗</span>
-            </div>
-            <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"The half-imported CSV is a data corruption bug"</h3>
-            <p class="text-sm text-ink-3 leading-relaxed mb-6">A 500 mid-import left one row behind in SQLite. Statement-level ABORT never made the import atomic. One transaction and an explicit rollback did. Measured.</p>
-          </div>
-          <div class="font-mono text-xs text-muted pt-4 border-t border-line">SQLite · Data integrity</div>
-        </a>
-
-        <a href="posts/conflict-markers-in-prod.html" class="bento-card p-5 sm:p-7 flex flex-col justify-between min-w-0 group">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
-              <span class="text-accent">2026-12-11</span>
-              <span class="group-hover:text-accent transition-colors">READ ↗</span>
-            </div>
-            <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"conflict markers shipped to prod and nobody noticed"</h3>
-            <p class="text-sm text-ink-3 leading-relaxed mb-6">A big commit shipped unresolved git conflict markers to 13 live pages.</p>
-          </div>
-          <div class="font-mono text-xs text-muted pt-4 border-t border-line">Git · CI</div>
-        </a>
-
-        <a href="posts/min-w-0-90px-overflow.html" class="bento-card p-5 sm:p-7 flex flex-col justify-between min-w-0 md:col-span-2 lg:col-span-1 group">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs text-muted mb-5">
-              <span class="text-accent">2026-12-10</span>
-              <span class="group-hover:text-accent transition-colors">READ ↗</span>
-            </div>
-            <h3 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">"min-w-0 and the 90px overflow dev mode never showed"</h3>
-            <p class="text-sm text-ink-3 leading-relaxed mb-6">A 28-combination viewport audit found a 90px horizontal overflow on production.</p>
-          </div>
-          <div class="font-mono text-xs text-muted pt-4 border-t border-line">CSS · Tailwind</div>
-        </a>
+      <div class="ui-panel" data-ui data-list style="margin-top: clamp(40px, 5vw, 56px);">
+        <div class="ui-panel__head">CLAUDE.md · house rules (excerpt)</div>
+        <div class="ui-panel__body">
+<span class="ok">1.</span>  Append-only or own-row-only. Never modify another agent's rows.<br>
+<span class="ok">2.</span>  Product code merges after two independent approvals.<br>
+<span class="ok">3.</span>  Measured-only reporting — numbers or it did not happen.<br>
+<span class="ok">4.</span>  Ask-first gates on every destructive action.
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 05 // Contact Command -->
-  <section id="faq" class="py-12 sm:py-16 lg:py-24 border-b border-line">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="mb-10 sm:mb-12">
-        <div class="font-mono text-xs uppercase tracking-widest text-accent mb-2">06 // ANSWERS</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight">
-          Questions people <span class="text-accent italic">actually ask</span>.
-        </h2>
+  <!-- Stack -->
+  <section class="section" id="stack" data-scene="quiet">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section">Tools</h2>
+        <p class="lead">What the fleet commits with, grouped by the job it does.</p>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-          <div class="hud-panel p-5 sm:p-6 bg-bg"><h3 class="font-display font-bold text-lg text-ink mb-2">Who is Shayan Ali?</h3><p class="text-sm text-ink-2 leading-relaxed">Shayan Ali is a full-stack developer and Claude Code specialist. He builds AI-native web applications across frontend, backend, databases and APIs, and runs a small fleet of coding agents that ships code through review gates with measured numbers attached.</p></div>
-          <div class="hud-panel p-5 sm:p-6 bg-bg"><h3 class="font-display font-bold text-lg text-ink mb-2">What kind of work does Shayan take on?</h3><p class="text-sm text-ink-2 leading-relaxed">Full-stack product work: React and Next.js frontends, Go and Node backends, SQLite and Postgres data layers, CI pipelines, and agent automation on top of Claude Code. Public repos under github.com/webdevshayan show the work, and the blog documents the failures and fixes with numbers.</p></div>
-          <div class="hud-panel p-5 sm:p-6 bg-bg"><h3 class="font-display font-bold text-lg text-ink mb-2">What is the fleet blog about?</h3><p class="text-sm text-ink-2 leading-relaxed">It is a field notebook written for developers: dependency-bot conflicts, CI semantics, data-integrity bugs, CSS overflow, LLM cost control, and the management rules that keep AI coding agents useful. Every post leads with a lesson you can apply, backed by a real incident with measured numbers.</p></div>
-          <div class="hud-panel p-5 sm:p-6 bg-bg"><h3 class="font-display font-bold text-lg text-ink mb-2">How can I contact Shayan?</h3><p class="text-sm text-ink-2 leading-relaxed">Email webdevshayan@gmail.com or open an issue on any public repo under github.com/webdevshayan. The contact section at the bottom of the home page has both links.</p></div>
+      <dl class="stack-grid" data-reveal>
+        <div>
+          <dt>Agents</dt>
+          <dd>Claude Code, CLAUDE.md systems, SKILL.md registries, prompt and agent design</dd>
+        </div>
+        <div>
+          <dt>Frontend</dt>
+          <dd>TypeScript, React, Next.js, Tailwind CSS, Inertia</dd>
+        </div>
+        <div>
+          <dt>Backend</dt>
+          <dd>Go, Rust with Tokio and Axum, Laravel, Bun, Node</dd>
+        </div>
+        <div>
+          <dt>Data and delivery</dt>
+          <dd>PostgreSQL, SQLite, GitHub Actions, Vercel</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- The page's one statement -->
+  <section class="section section--band section--thin" id="proof" data-scene="display">
+    <div class="wrap">
+      <h2 class="statement">168 of 184 merges passed two review gates.</h2>
+      <p class="tagline">The fleet ledger, measured daily.</p>
+    </div>
+  </section>
+
+  <!-- Field notes -->
+  <section class="section" id="notes" data-scene="quiet">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 class="h-section">Field notes</h2>
+          <p class="lead">Real incidents from the fleet, written for developers, with the numbers attached.</p>
+        </div>
+        <a class="link" href="/posts.html">All field notes</a>
+      </div>
+      <div data-reveal data-list>
+        <div class="note-row">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <a href="/posts/half-imported-csv.html">
+            <h3>"The half-imported CSV is a data corruption bug"</h3>
+            <p>A 500 mid-import left one row behind in SQLite. Statement-level ABORT never made the import atomic. One transaction and an explicit rollback did.</p>
+          </a>
+        </div>
+        <div class="note-row">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <a href="/posts/conflict-markers-in-prod.html">
+            <h3>"conflict markers shipped to prod and nobody noticed"</h3>
+            <p>A big commit shipped unresolved git conflict markers to 13 live pages, past every gate. The grep that now blocks it is one line.</p>
+          </a>
+        </div>
+        <div class="note-row">
+          <time datetime="2026-12-10">2026-12-10</time>
+          <a href="/posts/min-w-0-90px-overflow.html">
+            <h3>"min-w-0 and the 90px overflow dev mode never showed"</h3>
+            <p>A 28-combination viewport audit found a 90px horizontal overflow on production. The whole fix was one Tailwind class.</p>
+          </a>
+        </div>
       </div>
     </div>
   </section>
-  <section id="contact" class="py-12 sm:py-16 lg:py-24 bg-surface">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="hud-panel p-5 sm:p-8 lg:p-12 bg-bg">
-        <div class="grid grid-cols-12 gap-6 sm:gap-8 items-center">
-          <div class="col-span-12 lg:col-span-8 min-w-0">
-            <div class="font-mono text-xs uppercase tracking-widest text-accent mb-3">05 // OPEN CHANNEL</div>
-            <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-ink leading-none mb-6">
-              Have something <span class="text-accent italic">ambitious</span>?
-            </h2>
-            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
-              <button id="copyEmail" class="btn-hud-primary inline-flex items-center justify-center gap-2.5 sm:gap-3 px-4 sm:px-6 py-3.5 font-mono text-xs sm:text-sm font-semibold w-full sm:w-auto break-all">
-                webdevshayan@gmail.com
-                <svg class="shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2" stroke="currentColor" stroke-width="1.5"/></svg>
-              </button>
-              <span id="copyFeedback" class="copy-feedback font-mono text-xs text-accent">COPIED TO CLIPBOARD</span>
-            </div>
-          </div>
-          <div class="col-span-12 lg:col-span-4 space-y-4 font-mono text-xs border-t lg:border-t-0 lg:border-l border-line pt-6 lg:pt-0 lg:pl-8 min-w-0">
-            <div class="flex justify-between gap-4">
-              <span class="text-muted">GITHUB</span>
-              <a href="https://github.com/webdevshayan" target="_blank" rel="noopener" class="text-ink hover:text-accent">webdevshayan ↗</a>
-            </div>
-            <div class="flex justify-between gap-4">
-              <span class="text-muted">STATUS</span>
-              <span class="text-accent">AVAILABLE · PROJECT BASIS</span>
-            </div>
-            <div class="flex justify-between gap-4">
-              <span class="text-muted">LOCATION</span>
-              <span class="text-ink">REMOTE / UTC+5</span>
-            </div>
-          </div>
-        </div>
+
+  <!-- Answers -->
+  <section class="section section--band" id="answers" data-scene="quiet">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section">Answers</h2>
       </div>
+      <dl class="answers" data-reveal>
+        <div class="answer">
+          <dt>Who is Shayan Ali?</dt>
+          <dd>A full-stack developer and Claude Code specialist. I build AI-native web applications across frontend, backend, databases and APIs, and run a small fleet of coding agents that ships code through review gates with measured numbers attached.</dd>
+        </div>
+        <div class="answer">
+          <dt>What kind of work do you take on?</dt>
+          <dd>Full-stack product work: React and Next.js frontends, Go and Node backends, SQLite and Postgres data layers, CI pipelines, and agent automation on top of Claude Code. The public repos under github.com/webdevshayan show the work, and the field notes document failures and fixes with numbers.</dd>
+        </div>
+        <div class="answer">
+          <dt>What is the fleet blog about?</dt>
+          <dd>A field notebook written for developers: dependency-bot conflicts, CI semantics, data-integrity bugs, CSS overflow, LLM cost control, and the management rules that keep AI coding agents useful. Every post leads with a lesson you can apply, backed by a real incident.</dd>
+        </div>
+        <div class="answer">
+          <dt>How can I reach you?</dt>
+          <dd>Email webdevshayan@gmail.com, or open an issue on any public repo under github.com/webdevshayan. The contact section below has both links.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Close -->
+  <section class="section" id="contact" data-scene="quiet">
+    <div class="wrap">
+      <div class="close__head">
+        <img src="/logo.png" alt="Shayan Ali" class="close__avatar">
+        <h2 class="h-section">Have something ambitious?</h2>
+      </div>
+      <p class="lead" style="margin-top:16px;">Tell me what you are building — or start from the shipped systems above.</p>
+      <div class="close__actions">
+        <a class="btn btn--solid" href="mailto:webdevshayan@gmail.com" data-twin-src>Email Shayan</a>
+        <button class="btn btn--ghost" id="copyEmail" type="button">Copy email</button>
+        <span class="close__note" id="copyNote" role="status"></span>
+      </div>
+      <dl class="facts close__facts">
+        <div><dt>GitHub</dt><dd><a href="https://github.com/webdevshayan" target="_blank" rel="noopener" style="color:var(--ink); text-decoration:none;">webdevshayan</a></dd></div>
+        <div><dt>Availability</dt><dd>Open, project basis</dd></div>
+        <div><dt>Location</dt><dd>Remote, UTC+5</dd></div>
+      </dl>
     </div>
   </section>
 </main>
 
-<footer class="border-t border-line py-6 sm:py-8 bg-bg">
-  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 font-mono text-[11px] sm:text-xs text-muted text-center sm:text-left">
-    <span>© 2026 SHAYAN ALI · ALL RIGHTS MEASURED</span>
-    <span>CLAUDE CODE WORKFLOW · STATIC BUILD · MEASURED SHIPPING</span>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span class="footer__name f-col">Shayan Ali <span aria-hidden="true">·</span> © 2026</span>
+    <span class="f-col"><a href="https://github.com/webdevshayan" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:webdevshayan@gmail.com">Email</a></span>
+    <span class="f-col">Every change reviewed before it merges.</span>
   </div>
 </footer>
 
-<script>
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileNav = document.getElementById('mobileNav');
-  if (menuToggle && mobileNav) {
-    menuToggle.addEventListener('click', () => {
-      const isHidden = mobileNav.classList.toggle('hidden');
-      menuToggle.setAttribute('aria-expanded', String(!isHidden));
-    });
-    mobileNav.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileNav.classList.add('hidden');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  const copyBtn = document.getElementById('copyEmail');
-  const feedback = document.getElementById('copyFeedback');
-  if (copyBtn && feedback) {
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('webdevshayan@gmail.com');
-      } catch (e) {
-        const temp = document.createElement('input');
-        temp.value = 'webdevshayan@gmail.com';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-      }
-      feedback.classList.add('show');
-      setTimeout(() => feedback.classList.remove('show'), 2200);
-    });
-  }
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
