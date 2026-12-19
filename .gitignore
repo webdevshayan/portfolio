@@ -17,3 +17,6 @@ agent-droid.json
 *.log
 .DS_Store
 tool-results/
+download/
+staging/
+.opt/
