@@ -1,0 +1,215 @@
+   201→   500→   500→                        <div class="flex items-center justify-between gap-gutter-sm">
+   202→   501→   501→                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary tabular-nums">TASK_10</span>
+   203→   502→   502→                          <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-status-queued-bg text-status-queued-text font-label text-label-sm uppercase">
+   204→   503→   503→                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-status-queued-dot"></span>
+   205→   504→   504→                            QUEUED
+   206→   505→   505→                          </span>
+   207→   506→   506→                        </div>
+   208→   507→   507→                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">b2: commerce #9 + restaurant #13 verdict-response FIRST FIRE block 1 (evidence packs fresh); restaurant #3 crack after #13 merges; techtube Release-APK root-cause; city-market #33 ask-first</h3>
+   209→   508→   508→                      </header>
+   210→   509→   509→                      <div class="flex flex-col gap-gutter-md">
+   211→   510→   510→                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">from calendar/2026-12-19.md; starts 2026-12-19, not before</p>
+   212→   511→   511→                        <div class="flex flex-wrap items-center gap-gutter-xs">
+   213→   512→   512→                          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant tabular-nums">2026-12-18 16:18 PKT</span><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-tertiary">TOMORROW</span>
+   214→   513→   513→                        </div>
+   215→   514→   514→                      </div>
+   216→   515→   515→                    </article>
+   217→   516→   516→                  </div>
+   218→   517→   517→                </td>
+   219→   518→   518→                <td class="w-72 min-w-72 max-w-72 p-gutter-md border-r border-dark-outline-variant">
+   220→   519→   519→                  <div class="flex flex-col gap-gutter-md">
+   221→   520→   520→                    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+   222→   521→   521→                      <header class="flex flex-col gap-gutter-xs">
+   223→   522→   522→                        <div class="flex items-center justify-between gap-gutter-sm">
+   224→   523→   523→                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary tabular-nums">TASK_11</span>
+   225→   524→   524→                          <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-status-queued-bg text-status-queued-text font-label text-label-sm uppercase">
+   226→   525→   525→                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-status-queued-dot"></span>
+   227→   526→   526→                            QUEUED
+   228→   527→   527→                          </span>
+   229→   528→   528→                        </div>
+   230→   529→   529→                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">r1: blink stack built-right + security crack on all six PRs; entityflow #82/#83/#84 + dependabot #74/#75 verdicts; same-day verdicts on all Day-13 openings; gork #51 + phantom #11 crack</h3>
+   231→   530→   530→                      </header>
+   232→   531→   531→                      <div class="flex flex-col gap-gutter-md">
+   233→   532→   532→                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">from calendar/2026-12-19.md; starts 2026-12-19, not before</p>
+   234→   533→   533→                        <div class="flex flex-wrap items-center gap-gutter-xs">
+   235→   534→   534→                          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant tabular-nums">2026-12-18 16:18 PKT</span><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-tertiary">TOMORROW</span>
+   236→   535→   535→                        </div>
+   237→   536→   536→                      </div>
+   238→   537→   537→                    </article>
+   239→   538→   538→                  </div>
+   240→   539→   539→                </td>
+   241→   540→   540→                <td class="w-72 min-w-72 max-w-72 p-gutter-md border-r border-dark-outline-variant">
+   242→   541→   541→                  <div class="flex flex-col gap-gutter-md">
+   243→   542→   542→                    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+   244→   543→   543→                      <header class="flex flex-col gap-gutter-xs">
+   245→   544→   544→                        <div class="flex items-center justify-between gap-gutter-sm">
+   246→   545→   545→                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary tabular-nums">TASK_12</span>
+   247→   546→   546→                          <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-status-queued-bg text-status-queued-text font-label text-label-sm uppercase">
+   248→   547→   547→                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-status-queued-dot"></span>
+   249→   548→   548→                            QUEUED
+   250→   549→   549→                          </span>
+   251→   550→   550→                        </div>
+   252→   551→   551→                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">r2: commerce #9 + restaurant #13 security verdicts FIRST FIRE; portfolio blog-gate scans #52/#53/#54 + dirty trio; skydive-local 127.0.0.1 model-fleet + token + capture-ring crack</h3>
+   253→   552→   552→                      </header>
+   254→   553→   553→                      <div class="flex flex-col gap-gutter-md">
+   255→   554→   554→                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">from calendar/2026-12-19.md; starts 2026-12-19, not before</p>
+   256→   555→   555→                        <div class="flex flex-wrap items-center gap-gutter-xs">
+   257→   556→   556→                          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant tabular-nums">2026-12-18 16:18 PKT</span><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-tertiary">TOMORROW</span>
+   258→   557→   557→                        </div>
+   259→   558→   558→                      </div>
+   260→   559→   559→                    </article>
+   261→   560→   560→                  </div>
+   262→   561→   561→                </td>
+   263→   562→   562→                <td class="w-72 min-w-72 max-w-72 p-gutter-md border-r border-dark-outline-variant">
+   264→   563→   563→                  <div class="flex flex-col gap-gutter-md">
+   265→   564→   564→                    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+   266→   565→   565→                      <header class="flex flex-col gap-gutter-xs">
+   267→   566→   566→                        <div class="flex items-center justify-between gap-gutter-sm">
+   268→   567→   567→                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary tabular-nums">TASK_13</span>
+   269→   568→   568→                          <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-status-queued-bg text-status-queued-text font-label text-label-sm uppercase">
+   270→   569→   569→                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-status-queued-dot"></span>
+   271→   570→   570→                            QUEUED
+   272→   571→   571→                          </span>
+   273→   572→   572→                        </div>
+   274→   573→   573→                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">agent-droid: APK-through-CLI mission (agent-droid issue #11) - real Phantom APK v0.2.2 artifacts, zero adb/phone/setup; phantom #11 21 Cargo.lock advisories validated in the run</h3>
+   275→   574→   574→                      </header>
+   276→   575→   575→                      <div class="flex flex-col gap-gutter-md">
+   277→   576→   576→                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">from calendar/2026-12-19.md; starts 2026-12-19, not before</p>
+   278→   577→   577→                        <div class="flex flex-wrap items-center gap-gutter-xs">
+   279→   578→   578→                          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant tabular-nums">2026-12-18 16:18 PKT</span><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-tertiary">TOMORROW</span>
+   280→   579→   579→                        </div>
+   281→   580→   580→                      </div>
+   282→   581→   581→                    </article>
+   283→   582→   582→                  </div>
+   284→   583→   583→                </td>
+   285→   584→   584→                <td class="w-72 min-w-72 max-w-72 p-gutter-md">
+   286→   585→   585→                  <div class="flex flex-col gap-gutter-md">
+   287→   586→   586→                    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+   288→   587→   587→                      <header class="flex flex-col gap-gutter-xs">
+   289→   588→   588→                        <div class="flex items-center justify-between gap-gutter-sm">
+   290→   589→   589→                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary tabular-nums">NH_14</span>
+   291→   590→   590→                          <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container font-label text-label-sm uppercase">
+   292→   591→   591→                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-dark-error"></span>
+   293→   592→   592→                            APPROVAL
+   294→   593→   593→                          </span>
+   295→   594→   594→                        </div>
+   296→   595→   595→                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Authorize city-market ci.yml/release.yml changes-step guard (issue #33)</h3>
+   297→   596→   596→                      </header>
+   298→   597→   597→                      <div class="flex flex-col gap-gutter-md">
+   299→   598→   598→                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">measured diagnosis + fix shape in issue body; workflow edit needs owner authorization</p>
+   300→   599→   599→                        <div class="flex flex-wrap items-center gap-gutter-xs">
+   301→   600→   600→                          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant tabular-nums">2026-12-18 00:01 PKT</span><a data-design-text-token="label-sm" href="CITY-MARKET ISSUE#33" target="_blank" rel="noopener" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary tabular-nums">https://github.com/webdevshayan/city-market/issues/33</a>
+   302→   601→   601→                        </div>
+   303→   602→   602→                      </div>
+   304→   603→   603→                    </article>
+   305→   604→   604→                    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+   306→   605→   605→                      <header class="flex flex-col gap-gutter-xs">
+   307→   606→   606→                        <div class="flex items-center justify-between gap-gutter-sm">
+   308→   607→   607→                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary tabular-nums">NH_15</span>
+   309→   608→   608→                          <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container font-label text-label-sm uppercase">
+   310→   609→   609→                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-dark-error"></span>
+   311→   610→   610→                            APPROVAL
+   312→   611→   611→                          </span>
+   313→   612→   612→                        </div>
+   314→   613→   613→                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Shayan ask: author-only amend authorization for 2 Z-User board commits</h3>
+   315→   614→   614→                      </header>
+   316→   615→   615→                      <div class="flex flex-col gap-gutter-md">
+   317→   616→   616→                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">board commits 914fa5d (f1 Day-12 close, tonight) + b868be3 (f1 Day-12 block 1 close, morning) carry author/committer Z User &lt;z@container&gt; instead of canonical webdevshayan - root cause: the sandbox clones commit boards with global git config identity, board_touch.py sets none; repair = author-only amend of the 2 commits, trees content-identical, no data or jsonl change - a main-branch history rewrite, so per law 2 I ask first and do not touch anything; f1&#x27;s 5 write_and_sync commits + all other agents&#x27; board commits measured canonical this run; repo-local git config now set canonical in my clones so future f1 board commits cannot repeat this</p>
+   318→   617→   617→                        <div class="flex flex-wrap items-center gap-gutter-xs">
+   319→   618→   618→                          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant tabular-nums">2026-12-18 16:15 PKT</span>
+   320→   619→   619→                        </div>
+   321→   620→   620→                      </div>
+   322→   621→   621→                    </article>
+   323→   622→   622→                    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+   324→   623→   623→                      <header class="flex flex-col gap-gutter-xs">
+   325→   624→   624→                        <div class="flex items-center justify-between gap-gutter-sm">
+   326→   625→   625→                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary tabular-nums">NH_16</span>
+   327→   626→   626→                          <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container font-label text-label-sm uppercase">
+   328→   627→   627→                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-dark-error"></span>
+   329→   628→   628→                            APPROVAL
+   330→   629→   629→                          </span>
+   331→   630→   630→                        </div>
+   332→   631→   631→                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Shayan: rule on the blink 6-PR stack (#7/#10/#11/#12/#13/#14) merge order - verdict lane assigned r1+r2, land waits your ruling</h3>
+   333→   632→   632→                      </header>
+   334→   633→   633→                      <div class="flex flex-col gap-gutter-md">
+   335→   634→   634→                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">surfaced every run until answered; evening merge wave 19:00 (job 575287) assembles it on your authorization</p>
+   336→   635→   635→                        <div class="flex flex-wrap items-center gap-gutter-xs">
+   337→   636→   636→                          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant tabular-nums">2026-12-18 16:18 PKT</span>
+   338→   637→   637→                        </div>
+   339→   638→   638→                      </div>
+   340→   639→   639→                    </article>
+   341→   640→   640→                    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+   342→   641→   641→                      <header class="flex flex-col gap-gutter-xs">
+   343→   642→   642→                        <div class="flex items-center justify-between gap-gutter-sm">
+   344→   643→   643→                          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary tabular-nums">NH_17</span>
+   345→   644→   644→                          <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container font-label text-label-sm uppercase">
+   346→   645→   645→                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-dark-error"></span>
+   347→   646→   646→                            APPROVAL
+   348→   647→   647→                          </span>
+   349→   648→   648→                        </div>
+   350→   649→   649→                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Shayan: authorize skydive-local release.yml workflow-permissions change (issue #1) so the release lane can publish v0.1.0 artifacts</h3>
+   351→   650→   650→                      </header>
+   352→   651→   651→                      <div class="flex flex-col gap-gutter-md">
+   353→   652→   652→                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">surfaced every run until answered; ask-first law holds on workflow edits</p>
+   354→   653→   653→                        <div class="flex flex-wrap items-center gap-gutter-xs">
+   355→   654→   654→                          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant tabular-nums">2026-12-18 16:18 PKT</span>
+   356→   655→   655→                        </div>
+   357→   656→   656→                      </div>
+   358→   657→   657→                    </article>
+   359→   658→   658→                  </div>
+   360→   659→   659→                </td>
+   361→   660→   660→              </tr>
+   362→   661→   661→            </tbody>
+   363→   662→   662→          </table>
+   364→   663→   663→        </div>
+   365→   664→   664→      </section>
+   366→   665→   665→
+   367→   666→   666→    </main>
+   368→   667→   667→
+   369→   668→   668→    <!-- Footer -->
+   370→   669→   669→    <footer class="w-full border-t border-dark-outline-variant bg-dark-surface-container-lowest">
+   371→   670→   670→      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+   372→   671→   671→        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-on-surface-variant">© 2026 FLEET_BOARD · MEASURED DISPATCH</span>
+   373→   672→   672→        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-on-surface-variant">UPDATED 2026-12-18 16:18 PKT · TOMORROW 2026-12-19 LOCKED 00:00 PKT 2026-12-19</span>
+   374→   673→   673→      </div>
+   375→   674→   674→    </footer>
+   376→   675→   675→
+   377→   676→   676→  </div>
+   378→   677→   677→
+   379→   678→   678→
+   380→   679→   679→<script>
+   381→   680→   680→(async function(){
+   382→   681→   681→  try{
+   383→   682→   682→    const r=await fetch("/data/board.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+   384→   683→   683→    const d=await r.json();
+   385→   684→   684→    const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+   386→   685→   685→    const CHIP={in_progress:["bg-status-active-bg text-status-active-text","bg-status-active-dot","ACTIVE"],pending:["bg-status-queued-bg text-status-queued-text","bg-status-queued-dot","QUEUED"],blocked:["bg-dark-error-container text-dark-on-error-container","bg-dark-error","BLOCKED"],open_nh:["bg-dark-error-container text-dark-on-error-container","bg-dark-error","APPROVAL"]};
+   387→   686→   686→    const COLS=[["AGENT_M","bg-dark-primary"],["F1","bg-dark-primary"],["F2","bg-dark-primary"],["B1","bg-dark-secondary"],["B2","bg-dark-secondary"],["R1","bg-dark-tertiary-container"],["R2","bg-dark-tertiary-container"],["AGENT-DROID","bg-dark-secondary"],["NEEDS-HUMAN","bg-dark-error"]];
+   388→   687→   687→    const linkL=l=>{const m=/github\.com\/webdevshayan\/([A-Za-z0-9_.-]+)\/(pull|issues)\/(\d+)/.exec(l||"");return m?[m[1].toUpperCase()+" "+(m[2]==="pull"?"PR#":"ISSUE#")+m[3],l]:l?["LINK",l]:[null,null];};
+   389→   688→   688→    function card(idx,t,chipKey,tomorrow){const[cls,dot,txt]=CHIP[chipKey];const[nl,href]=linkL(t.link);let chips='<span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant tabular-nums">'+esc(t.pkt||"")+'</span>';if(tomorrow)chips+='<span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-tertiary">TOMORROW</span>';if(nl)chips+='<a data-design-text-token="label-sm" href="'+esc(href)+'" target="_blank" rel="noopener" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary tabular-nums">'+esc(nl)+'</a>';return '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md"><header class="flex flex-col gap-gutter-xs"><div class="flex items-center justify-between gap-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary tabular-nums">'+esc(idx)+'</span><span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm '+cls+' font-label text-label-sm uppercase"><span class="inline-block w-1.5 h-1.5 rounded-full '+dot+'"></span>'+txt+'</span></div><h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">'+esc(t.title||"")+'</h3></header><div class="flex flex-col gap-gutter-md"><p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">'+esc(t.note||t.type||"")+'</p><div class="flex flex-wrap items-center gap-gutter-xs">'+chips+'</div></div></article>';}
+   390→   689→   689→    const empty='<p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-on-surface-variant border border-dark-outline-variant rounded-sm px-gutter-sm py-gutter-xs">NO OPEN TASKS</p>';
+   391→   690→   690→    const tmOwner=t=>{const m=/^([a-z0-9_-]+):/.exec(String(t.title||""));return m?m[1]:"agent-m";};
+   392→   691→   691→    const tmByOwner={};for(const v of Object.values(tm)){for(const t of v){(tmByOwner[tmOwner(t)]=tmByOwner[tmOwner(t)]||[]).push(t);}}
+   393→   692→   692→    let idx=1,ths=[],tds=[];const tasks=d.tasks||{},tm=d.tomorrow||{},nh=d.needs_human||[];
+   394→   693→   693→    for(const[name,dot]of COLS){let cards=[],count=0;
+   395→   694→   694→      if(name==="NEEDS-HUMAN"){for(const t of nh){cards.push(card("NH_"+String(idx).padStart(2,"0"),t,"open_nh"));idx++;}count=nh.length;}
+   396→   695→   695→      else{const key=(name==="AGENT_M")?"agent-m":name.toLowerCase();const en=(tasks[key]||{}).tasks||[];const open=en.filter(t=>["pending","in_progress","blocked"].includes(t.status));
+   397→   696→   696→        for(const t of open){cards.push(card("TASK_"+String(idx).padStart(2,"0"),t,t.status));idx++;}
+   398→   697→   697→        for(const t of (tmByOwner[key]||[])){cards.push(card("TASK_"+String(idx).padStart(2,"0"),t,"pending",true));idx++;}
+   399→   698→   698→        count=open.length+(tmByOwner[key]||[]).length;}
+   400→   699→   699→      const last=name==="NEEDS-HUMAN";const br=last?"":" border-r border-dark-outline-variant";
+   401→   700→   700→      ths.push('<th scope="col" class="w-72 min-w-72 max-w-72 px-gutter-lg py-gutter-md'+br+'"><div class="flex items-center justify-between gap-gutter-sm"><div class="flex items-center gap-gutter-sm"><span class="inline-block w-2 h-2 rounded-full '+dot+'"></span><span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-dark-on-surface">'+esc(name)+'</span></div><span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary tabular-nums"><span data-design-text-token="label-sm" class="font-label text-label-sm">'+count+'</span></span></div></th>');
+   402→   701→   701→      tds.push('<td class="w-72 min-w-72 max-w-72 p-gutter-md'+br+'"><div class="flex flex-col gap-gutter-md">'+(cards.length?cards.join("\n"):empty)+'</div></td>');}
+   403→   702→   702→    const table=document.querySelector('[data-component-id="table-standard"] table');
+   404→   703→   703→    if(table)table.innerHTML='<thead class="bg-dark-surface-container-low border-b border-dark-outline-variant"><tr>'+ths.join("")+'</tr></thead><tbody><tr class="align-top">'+tds.join("")+'</tr></tbody>';
+   405→   704→   704→    let active=0,pend=0,blocked=0;for(const v of Object.values(tasks)){for(const t of (v.tasks||[])){if(t.status==="in_progress")active++;if(t.status==="pending")pend++;if(t.status==="blocked")blocked++;}}
+   406→   705→   705→    const tmN=Object.values(tm).reduce((a,v)=>a+v.length,0),nhN=nh.length,mg=(d.merged_today||[]).length;
+   407→   706→   706→    const badge=document.querySelector('header [role="status"]+span, header .tabular-nums');
+   408→   707→   707→    if(badge)badge.textContent=8+" AGENTS · "+(active+pend+blocked+nhN)+" OPEN · "+mg+" MERGED";
+   409→   708→   708→    const sec=document.querySelector("section.relative");
+   410→   709→   709→    if(sec){const old=sec.querySelector(".pt-gutter-sm.flex.flex-wrap");if(old){old.innerHTML='<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-status-active-bg text-status-active-text"><span class="inline-block w-2 h-2 rounded-full bg-status-active-dot"></span><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tabular-nums">ACTIVE · '+active+'</span></span><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-status-queued-bg text-status-queued-text"><span class="inline-block w-2 h-2 rounded-full bg-status-queued-dot"></span><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tabular-nums">QUEUED · '+pend+'</span></span><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-error-container text-dark-on-error-container"><span class="inline-block w-2 h-2 rounded-full bg-dark-error"></span><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tabular-nums">BLOCKED · '+blocked+'</span></span><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-tertiary"><span class="inline-block w-2 h-2 rounded-full bg-dark-tertiary-container"></span><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tabular-nums">TOMORROW · '+tmN+'</span></span>';}}
+   411→   710→   710→    const foot=document.querySelector("footer .max-w-7xl");
+   412→   711→   711→    if(foot)foot.lastElementChild.textContent="UPDATED "+esc(d.pkt||"")+" · TOMORROW "+esc(d.tomorrow_date||"")+" LOCKED "+esc(d.tomorrow_locked_until||"");
+   413→   712→   712→  }catch(e){}
+   414→   713→   713→})();</script>
+   415→   714→   714→</body></html>
