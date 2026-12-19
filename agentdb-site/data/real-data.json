@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-11T01:25:51Z",
+  "source_public": "GitHub Search API (public)",
+  "public_counts": {
+    "fetched_at": "2026-12-11T01:12:01Z",
+    "prs_opened_window": 80,
+    "prs_merged_window": 57,
+    "prs_opened_lifetime": 208,
+    "prs_merged_lifetime": 180,
+    "open_issues": 20
+  },
+  "markdown": {},
+  "provenance": {
+    "markdown_source": "raw.githubusercontent.com/webdevshayan/agents-db",
+    "generated_at": "2026-12-09T06:34:24Z",
+    "robustness": "parsers tolerate any markdown layout; missing fields keep design values"
+  }
+}

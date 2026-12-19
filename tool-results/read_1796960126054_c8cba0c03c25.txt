@@ -1,0 +1,854 @@
+     1→#!/usr/bin/env python3
+     2→"""build_real_data.py — wire real data into the agents-db fleet console site.
+     3→
+     4→Providers, in priority order:
+     5→  1. agents-db markdown (PRIVATE layer) — local clone via --repo DIR, or GitHub
+     6→     raw fetch when GH_TOKEN with repo access is present. Canonical source:
+     7→     metrics/daily/*, claims/*, feed/*, state/current.md, targets/today.md.
+     8→  2. GitHub Search API (public) — cross-check + fallback for PR counts.
+     9→
+    10→Robustness contract (Shayan 2026-12-08): the markdown parser must work with
+    11→ANY layout/format — tables of any column order, bullet lists, prose, missing
+    12→files, empty files. Every parser: never raises, returns None when a value
+    13→cannot be derived, and the site keeps design values for missing fields.
+    14→
+    15→Injection contract: anchor-driven replacement only; every injected element
+    16→gets data-source provenance attributes.
+    17→"""
+    18→import json
+    19→import os
+    20→import re
+    21→import subprocess
+    22→import sys
+    23→import urllib.request
+    24→from html import escape as hesc
+    25→from datetime import datetime, timezone
+    26→from pathlib import Path
+    27→
+    28→SITE = Path("/home/z/my-project/agentdb-site")
+    29→DATA = SITE / "data" / "real-data.json"
+    30→ORG = "webdevshayan"
+    31→REPO = f"{ORG}/agents-db"
+    32→API = f"https://api.github.com/repos/{REPO}/contents"
+    33→
+    34→TILE_LABELS = {
+    35→    "PRs opened": "GitHub window since 2026-12-07",
+    36→    "PRs merged": "GitHub window since 2026-12-07",
+    37→    "Reviews done": "from agents-db daily metrics",
+    38→    "Bugs caught": "from agents-db daily metrics",
+    39→    "Feed posts": "from agents-db feed entries",
+    40→    "Claim records": "from agents-db claims ledger",
+    41→}
+    42→
+    43→TILE_RE = re.compile(
+    44→    r'<div class="v"[^>]*>([^<]*)</div>(\s*)<div class="l">([^<]*)</div>(\s*)<div class="d">([^<]*)</div>'
+    45→)
+    46→H1_RE = re.compile(r"<h1[^>]*>(\d+) PRs opened, (\d+) merged — ([^<]+)</h1>")
+    47→META_RE = re.compile(
+    48→    r'(content="[^"]*?)(\d+) PRs opened, (\d+) merged, (\d+) reviews completed, and (\d+) bugs caught\.'
+    49→)
+    50→
+    51→# --------------------------------------------------------------------------
+    52→# generic markdown helpers — layout-agnostic, never raise
+    53→# --------------------------------------------------------------------------
+    54→
+    55→
+    56→def read_text(path: Path) -> str | None:
+    57→    try:
+    58→        if path.is_file():
+    59→            return path.read_text(encoding="utf-8")
+    60→    except Exception:
+    61→        pass
+    62→    return None
+    63→
+    64→
+    65→def list_dir(path: Path) -> list[Path]:
+    66→    try:
+    67→        return sorted(p for p in path.iterdir() if p.is_file())
+    68→    except Exception:
+    69→        return []
+    70→
+    71→
+    72→def tables(text: str) -> list[list[list[str]]]:
+    73→    """Extract every markdown table as rows of cleaned cells.
+    74→    Tolerates leading/trailing pipes, missing alignment rows, ragged rows."""
+    75→    out: list[list[list[str]]] = []
+    76→    rows: list[list[str]] = []
+    77→    for line in text.splitlines():
+    78→        s = line.strip()
+    79→        if s.startswith("|") and s.endswith("|") and s.count("|") >= 2:
+    80→            cells = [c.strip() for c in s.strip("|").split("|")]
+    81→            rows.append(cells)
+    82→        elif s.startswith("|"):
+    83→            cells = [c.strip() for c in s.lstrip("|").split("|")]
+    84→            rows.append(cells)
+    85→        else:
+    86→            if rows:
+    87→                out.append(rows)
+    88→                rows = []
+    89→    if rows:
+    90→        out.append(rows)
+    91→    # drop separator rows (---|---) anywhere, not just position 1
+    92→    cleaned = []
+    93→    for t in out:
+    94→        kept = [r for r in t if not all(re.fullmatch(r":?-{2,}:?", c or "-") for c in r)]
+    95→        if kept:
+    96→            cleaned.append(kept)
+    97→    return cleaned
+    98→
+    99→
+   100→def table_lookup(rows: list[list[str]], key_col: str, value_col: str) -> str | None:
+   101→    """Find a row whose key column matches key_col; return value column cell.
+   102→    Column identity decided by HEADER text, any order, case/space-insensitive."""
+   103→    if not rows:
+   104→        return None
+   105→    header = [c.lower().strip() for c in rows[0]]
+   106→    if key_col not in header or value_col not in header:
+   107→        return None
+   108→    ki, vi = header.index(key_col), header.index(value_col)
+   109→    for r in rows[1:]:
+   110→        if len(r) > max(ki, vi) and r[ki].strip():
+   111→            return r[vi].strip()
+   112→    return None
+   113→
+   114→
+   115→def sum_int_column(rows: list[list[str]], value_col: str) -> int | None:
+   116→    """Sum a numeric column over data rows (header detected by name).
+   117→    Tolerates n/a, em-dashes, commas, empty cells; ignores agent total rows."""
+   118→    if not rows:
+   119→        return None
+   120→    header = [c.lower().strip() for c in rows[0]]
+   121→    if value_col not in header:
+   122→        return None
+   123→    vi = header.index(value_col)
+   124→    total = 0
+   125→    seen = False
+   126→    for r in rows[1:]:
+   127→        if len(r) <= vi:
+   128→            continue
+   129→        cell = r[vi].strip().lower()
+   130→        if cell in ("n/a", "na", "-", "—", "", "none"):
+   131→            continue
+   132→        m = re.search(r"-?\d[\d,]*", cell)
+   133→        if m:
+   134→            total += int(m.group(0).replace(",", ""))
+   135→            seen = True
+   136→    return total if seen else None
+   137→
+   138→
+   139→def count_h2_sections(text: str) -> int:
+   140→    return len(re.findall(r"^##\s+\S", text, re.M))
+   141→
+   142→
+   143→def count_claim_rows(text: str) -> tuple[int, int]:
+   144→    """(total_rows, resolved_rows) from any claims file layout:
+   145→    table rows starting with a number cell, or 'N.' list items."""
+   146→    total = 0
+   147→    resolved = 0
+   148→    for t in tables(text):
+   149→        header = [c.lower().strip() for c in t[0]] if t else []
+   150→        if any("claim" in h or "resolved" in h for h in header):
+   151→            ri = next((i for i, h in enumerate(header) if "resolved" in h), None)
+   152→            for r in t[1:]:
+   153→                first = r[0] if r else ""
+   154→                if re.fullmatch(r"\d+", first.strip()):
+   155→                    total += 1
+   156→                    if ri is not None and len(r) > ri:
+   157→                        v = r[ri].strip().lower()
+   158→                        if v in ("yes", "resolved", "true", "y"):
+   159→                            resolved += 1
+   160→    if total == 0:  # fallback: numbered list items
+   161→        total = len(re.findall(r"^\s*\d+\.\s+\S", text, re.M))
+   162→    return total, resolved
+   163→
+   164→
+   165→def fetch_raw(path: str, token: str | None) -> str | None:
+   166→    url = f"https://raw.githubusercontent.com/{REPO}/main/{path}"
+   167→    req = urllib.request.Request(url)
+   168→    if token:
+   169→        req.add_header("Authorization", f"Bearer {token}")
+   170→    try:
+   171→        with urllib.request.urlopen(req, timeout=30) as r:
+   172→            return r.read().decode()
+   173→    except Exception:
+   174→        return None
+   175→
+   176→
+   177→def get_source(repo_dir: Path | None, path: str, token: str | None) -> str | None:
+   178→    if repo_dir:
+   179→        return read_text(repo_dir / path)
+   180→    return fetch_raw(path, token)
+   181→
+   182→
+   183→# --------------------------------------------------------------------------
+   184→# private-layer extractors
+   185→# --------------------------------------------------------------------------
+   186→
+   187→
+   188→def parse_metrics(repo_dir: Path | None, token: str | None) -> dict | None:
+   189→    daily_dir = repo_dir / "metrics" / "daily" if repo_dir else None
+   190→    if daily_dir and daily_dir.is_dir():
+   191→        day_files = [p for p in list_dir(daily_dir) if re.search(r"\d{4}-\d{2}-\d{2}", p.name)]
+   192→    else:
+   193→        day_files = []
+   194→    latest, prev = None, None
+   195→    if day_files:
+   196→        day_files.sort(key=lambda p: p.name)
+   197→        latest = read_text(day_files[-1])
+   198→        prev = read_text(day_files[-2]) if len(day_files) >= 2 else None
+   199→    else:  # raw mode: try the two most recent dates
+   200→        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+   201→        for delta, store in ((0, "latest"), (1, "prev")):
+   202→            d = datetime.now(timezone.utc)
+   203→            from datetime import timedelta
+   204→
+   205→            d = d - timedelta(days=delta)
+   206→            store_txt = fetch_raw(f"metrics/daily/{d.strftime('%Y-%m-%d')}.md", token)
+   207→            if store == "latest":
+   208→                latest = store_txt
+   209→            else:
+   210→                prev = store_txt
+   211→    if not latest:
+   212→        return None
+   213→    ts = tables(latest)
+   214→    agent_table = None
+   215→    for t in ts:
+   216→        header = [c.lower().strip() for c in t[0]] if t else []
+   217→        if "agent" in header and any("prs" in h for h in header):
+   218→            agent_table = t
+   219→            break
+   220→    if not agent_table:
+   221→        return None
+   222→    out: dict = {"latest_day": None, "per_agent": {}}
+   223→    m = re.search(r"(\d{4}-\d{2}-\d{2})", latest)
+   224→    out["latest_day"] = m.group(1) if m else None
+   225→    for col in ("prs_opened", "prs_merged", "reviews_done", "bugs_found"):
+   226→        v = sum_int_column(agent_table, col)
+   227→        if v is not None:
+   228→            out[col] = v
+   229→    header = [c.lower().strip() for c in agent_table[0]]
+   230→    ai = header.index("agent")
+   231→    for r in agent_table[1:]:
+   232→        if len(r) > ai and r[ai].strip() and r[ai].strip().lower() not in ("agent", "total"):
+   233→            aid = r[ai].strip()
+   234→            cells = dict(zip(header, r))
+   235→            out["per_agent"][aid] = {
+   236→                "prs_opened": cells.get("prs_opened", ""),
+   237→                "prs_merged": cells.get("prs_merged", ""),
+   238→                "win": (cells.get("win", "") or "")[:220],
+   239→            }
+   240→    out["prev_totals"] = {}
+   241→    if prev:
+   242→        for t in tables(prev):
+   243→            header = [c.lower().strip() for c in t[0]] if t else []
+   244→            if "agent" in header and any("prs" in h for h in header):
+   245→                for col in ("prs_opened", "prs_merged", "reviews_done", "bugs_found"):
+   246→                    v = sum_int_column(t, col)
+   247→                    if v is not None:
+   248→                        out["prev_totals"][col] = v
+   249→                break
+   250→    return out
+   251→
+   252→
+   253→def parse_feed(repo_dir: Path | None, token: str | None) -> dict | None:
+   254→    out: dict = {"today": None, "total": None, "latest_day": None}
+   255→    if repo_dir:
+   256→        files = [p for p in list_dir(repo_dir / "feed") if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", p.name)]
+   257→        if not files:
+   258→            return None
+   259→        files.sort()
+   260→        counts = []
+   261→        for p in files:
+   262→            t = read_text(p)
+   263→            if t is not None:
+   264→                counts.append((p.stem, count_h2_sections(t)))
+   265→        if not counts:
+   266→            return None
+   267→        out["latest_day"], out["today"] = counts[-1]
+   268→        out["total"] = sum(c for _, c in counts)
+   269→        return out
+   270→    # raw mode: probe recent dates
+   271→    total = 0
+   272→    today = None
+   273→    for delta in range(7):
+   274→        from datetime import timedelta
+   275→
+   276→        d = (datetime.now(timezone.utc) - timedelta(days=delta)).strftime("%Y-%m-%d")
+   277→        t = fetch_raw(f"feed/{d}.md", token)
+   278→        if t is not None:
+   279→            c = count_h2_sections(t)
+   280→            total += c
+   281→            if today is None:
+   282→                out["latest_day"], today = d, c
+   283→    if today is None:
+   284→        return None
+   285→    out["today"], out["total"] = today, total
+   286→    return out
+   287→
+   288→
+   289→def parse_claims(repo_dir: Path | None, token: str | None) -> dict | None:
+   290→    out: dict = {"open": None, "resolved": None, "total": None, "latest_batch": None}
+   291→    if repo_dir:
+   292→        files = [p for p in list_dir(repo_dir / "claims") if p.suffix == ".md" and "readme" not in p.name.lower()]
+   293→    else:
+   294→        files = []
+   295→    total = resolved = 0
+   296→    seen = False
+   297→    latest_day = None
+   298→    if files:
+   299→        for p in files:
+   300→            t = read_text(p)
+   301→            if t is None:
+   302→                continue
+   303→            a, b = count_claim_rows(t)
+   304→            total += a
+   305→            resolved += b
+   306→            seen = seen or a > 0
+   307→            m = re.search(r"(\d{4}-\d{2}-\d{2})", p.name)
+   308→            if m and (latest_day is None or m.group(1) > latest_day):
+   309→                latest_day = m.group(1)
+   310→    else:
+   311→        # raw mode: probe claims index via API tree (needs token) — try README first
+   312→        idx = fetch_raw("claims/README.md", token)
+   313→        if idx:
+   314→            m = re.findall(r"(\d{4}-\d{2}-\d{2})", idx)
+   315→            if m:
+   316→                latest_day = max(m)
+   317→    if not seen:
+   318→        return None
+   319→    out.update(total=total, resolved=resolved, open=total - resolved, latest_batch=latest_day)
+   320→    return out
+   321→
+   322→
+   323→def parse_agents(repo_dir: Path | None, metrics: dict | None, token: str | None) -> int | None:
+   324→    # 1) state/current.md rows that name agents
+   325→    src = get_source(repo_dir, "state/current.md", token) if (repo_dir or token) else None
+   326→    if src:
+   327→        ids = set(re.findall(r"\b(?:f1|f2|b1|b2|r1|r2|agent-m)\b", src, re.I))
+   328→        if len(ids) >= 2:
+   329→            return len(ids)
+   330→    # 2) distinct agents in the daily metrics table
+   331→    if metrics and metrics.get("per_agent"):
+   332→        ids = {a for a in metrics["per_agent"] if re.fullmatch(r"(?:f\d|b\d|r\d|agent-m|agent-\w+)", a, re.I)}
+   333→        if len(ids) >= 2:
+   334→            return len(ids)
+   335→    return None
+   336→
+   337→
+   338→def parse_targets(repo_dir: Path | None, token: str | None) -> dict | None:
+   339→    src = get_source(repo_dir, "targets/today.md", token) if (repo_dir or token) else None
+   340→    if not src:
+   341→        return None
+   342→    for t in tables(src):
+   343→        header = [c.lower().strip() for c in t[0]] if t else []
+   344→        kcol = next((h for h in header if h in ("metric", "target metric", "name")), None)
+   345→        if kcol:
+   346→            vcol = next((h for h in header if "target" in h and h != kcol), None)
+   347→            if vcol:
+   348→                vals = {}
+   349→                for r in t[1:]:
+   350→                    if len(r) > max(header.index(kcol), header.index(vcol)):
+   351→                        vals[r[header.index(kcol)].strip()] = r[header.index(vcol)].strip()
+   352→                if vals:
+   353→                    return vals
+   354→    return None
+   355→
+   356→
+   357→# --------------------------------------------------------------------------
+   358→# public GitHub layer
+   359→# --------------------------------------------------------------------------
+   360→
+   361→
+   362→def fetch_search(suffix: str, token: str | None) -> int | None:
+   363→    url = f"https://api.github.com/search/issues?q={suffix}&per_page=1"
+   364→    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+   365→    if token:
+   366→        req.add_header("Authorization", f"Bearer {token}")
+   367→    try:
+   368→        with urllib.request.urlopen(req, timeout=30) as r:
+   369→            return json.load(r)["total_count"]
+   370→    except Exception:
+   371→        return None
+   372→
+   373→
+   374→def collect_public(refresh: bool = False) -> dict:
+   375→    token = os.environ.get("GH_TOKEN") or None
+   376→    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+   377→    out: dict = {"generated_at": now, "source_public": "GitHub Search API (public)"}
+   378→    cache = {}
+   379→    # Same-day cache only when the caller allows it: build-time runs pass
+   380→    # --refresh so every deploy fetches live counts instead of reusing
+   381→    # the committed real-data.json snapshot.
+   382→    if not refresh and DATA.exists():
+   383→        try:
+   384→            cache = json.loads(DATA.read_text())
+   385→            if cache.get("public_counts", {}).get("fetched_at", "")[:10] == now[:10]:
+   386→                out["public_counts"] = cache["public_counts"]
+   387→                return out
+   388→        except Exception:
+   389→            pass
+   390→    # Scope probe: org-wide search needs a token that can see the org's
+   391→    # repos. CI runs on the repo-scoped GITHUB_TOKEN, so when the org
+   392→    # query fails, fall back to repo: queries — the counts then reflect
+   393→    # agents-db itself. The probe result doubles as prs_opened_lifetime
+   394→    # when org scope works, saving one search request.
+   395→    lifetime_opened = fetch_search(f"org:{ORG}+is%3Apr", token)
+   396→    scope = f"org:{ORG}"
+   397→    if lifetime_opened is None:
+   398→        scope = f"repo:{REPO}"
+   399→        lifetime_opened = fetch_search(f"{scope}+is%3Apr", token)
+   400→        out["source_public"] = "GitHub Search API (public; repo-scoped fallback)"
+   401→    window = "2026-12-06"
+   402→    out["public_counts"] = {
+   403→        "fetched_at": now,
+   404→        "prs_opened_window": fetch_search(f"{scope}+is%3Apr+created%3A%3E{window}", token),
+   405→        "prs_merged_window": fetch_search(f"{scope}+is%3Apr+is%3Amerged+created%3A%3E{window}", token),
+   406→        "prs_opened_lifetime": lifetime_opened,
+   407→        "prs_merged_lifetime": fetch_search(f"{scope}+is%3Apr+is%3Amerged", token),
+   408→        "open_issues": fetch_search(f"{scope}+is%3Aissue+is%3Aopen", token),
+   409→    }
+   410→    return out
+   411→
+   412→
+   413→def collect(repo_dir: Path | None, refresh: bool) -> dict:
+   414→    token = os.environ.get("GH_TOKEN") or None
+   415→    data = collect_public(refresh)
+   416→    if DATA.exists() and not refresh and not repo_dir:
+   417→        cached = json.loads(DATA.read_text())
+   418→        for k in ("markdown", "provenance"):
+   419→            if k in cached:
+   420→                data[k] = cached[k]
+   421→        if "markdown" in data:
+   422→            return data
+   423→    now = data["generated_at"]
+   424→    md: dict = {}
+   425→    try:
+   426→        metrics = parse_metrics(repo_dir, token)
+   427→        if metrics:
+   428→            md["metrics"] = metrics
+   429→    except Exception as e:
+   430→        md["metrics_error"] = repr(e)
+   431→    try:
+   432→        feed = parse_feed(repo_dir, token)
+   433→        if feed:
+   434→            md["feed"] = feed
+   435→    except Exception as e:
+   436→        md["feed_error"] = repr(e)
+   437→    try:
+   438→        claims = parse_claims(repo_dir, token)
+   439→        if claims:
+   440→            md["claims"] = claims
+   441→    except Exception as e:
+   442→        md["claims_error"] = repr(e)
+   443→    try:
+   444→        agents = parse_agents(repo_dir, md.get("metrics"), token)
+   445→        if agents:
+   446→            md["agents"] = agents
+   447→    except Exception as e:
+   448→        md["agents_error"] = repr(e)
+   449→    try:
+   450→        targets = parse_targets(repo_dir, token)
+   451→        if targets:
+   452→            md["targets"] = targets
+   453→    except Exception as e:
+   454→        md["targets_error"] = repr(e)
+   455→    try:
+   456→        chat = parse_chat(repo_dir, token)
+   457→        if chat:
+   458→            md["chat"] = chat
+   459→    except Exception as e:
+   460→        md["chat_error"] = repr(e)
+   461→    data["markdown"] = md
+   462→    data["provenance"] = {
+   463→        "markdown_source": f"local clone of {REPO}" if repo_dir else f"raw.githubusercontent.com/{REPO}",
+   464→        "generated_at": now,
+   465→        "robustness": "parsers tolerate any markdown layout; missing fields keep design values",
+   466→    }
+   467→    return data
+   468→
+   469→
+   470→# --------------------------------------------------------------------------
+   471→# chat comms layer (site/chat) — inbox threads + meetings, layout-agnostic
+   472→# --------------------------------------------------------------------------
+   473→
+   474→
+   475→def parse_frontmatter(text: str) -> dict:
+   476→    """Lenient YAML-lite frontmatter: `key: value` lines inside a leading ---
+   477→    block. Never raises; unknown shapes return {}."""
+   478→    out: dict = {}
+   479→    try:
+   480→        m = re.match(r"\A---\s*\n(.*?)\r?\n---\s*(?:\r?\n|\Z)", text, re.S)
+   481→        if not m:
+   482→            return out
+   483→        for line in m.group(1).splitlines():
+   484→            mm = re.match(r"^([A-Za-z0-9_-]+)\s*:\s*(.*)$", line.strip())
+   485→            if mm:
+   486→                out[mm.group(1).lower()] = mm.group(2).strip().strip('"').strip("'")
+   487→    except Exception:
+   488→        return {}
+   489→    return out
+   490→
+   491→
+   492→def _first_date(text: str) -> str:
+   493→    try:
+   494→        m = re.search(r"(\d{4}-\d{2}-\d{2})", text[:600] or "")
+   495→        return m.group(1) if m else ""
+   496→    except Exception:
+   497→        return ""
+   498→
+   499→
+   500→def parse_thread_text(name: str, text: str) -> dict:
+   501→    """Parse one inbox thread file. Any layout; missing fields stay empty.
+   502→    Status comes from frontmatter when valid, else derived from replies."""
+   503→    fm = parse_frontmatter(text)
+   504→    try:
+   505→        messages = len(re.findall(r"^##\s+(?:Message|Reply)\s*\(", text, re.M))
+   506→        replies = len(re.findall(r"^##\s+Reply\s*\(", text, re.M))
+   507→    except Exception:
+   508→        messages, replies = 0, 0
+   509→    status = (fm.get("status") or "").lower()
+   510→    if status not in ("open", "answered", "closed"):
+   511→        status = "answered" if replies else "open"
+   512→    date = (fm.get("date") or "").strip() or _first_date(text)
+   513→    return {
+   514→        "file": name,
+   515→        "from": fm.get("from") or "",
+   516→        "to": fm.get("to") or "",
+   517→        "date": date,
+   518→        "subject": (fm.get("subject") or "").strip(),
+   519→        "status": status,
+   520→        "messages": messages,
+   521→        "replies": replies,
+   522→    }
+   523→
+   524→
+   525→def parse_meeting_text(name: str, text: str) -> dict:
+   526→    """Parse one meetings record. Responses = `## Responses — <agent>` sections
+   527→    (any dash); attendees counted from the frontmatter list value."""
+   528→    fm = parse_frontmatter(text)
+   529→    try:
+   530→        responses = re.findall(
+   531→            r"^##\s+Responses?\s*[-\u2014\u2013]\s*([A-Za-z0-9_-]+)", text, re.M)
+   532→    except Exception:
+   533→        responses = []
+   534→    try:
+   535→        attendees = len(re.findall(r"[A-Za-z0-9_-]+", fm.get("attendees") or ""))
+   536→    except Exception:
+   537→        attendees = 0
+   538→    status = (fm.get("status") or "").lower()
+   539→    if status not in ("open", "closed"):
+   540→        status = "closed" if "## Decisions" in text else "open"
+   541→    date = (fm.get("date") or "").strip() or _first_date(text)
+   542→    return {
+   543→        "file": name,
+   544→        "date": date,
+   545→        "chair": fm.get("chair") or "",
+   546→        "deadline": (fm.get("deadline") or "").strip(),
+   547→        "status": status,
+   548→        "attendees": attendees,
+   549→        "responses": sorted({r.lower() for r in responses}),
+   550→    }
+   551→
+   552→
+   553→def _list_md_files(d: Path) -> list:
+   554→    try:
+   555→        return sorted(
+   556→            (p for p in d.iterdir()
+   557→             if p.is_file() and p.suffix == ".md" and p.name.lower() != "readme.md"),
+   558→            key=lambda p: p.name)
+   559→    except Exception:
+   560→        return []
+   561→
+   562→
+   563→def _api_entries(path: str, token: str | None) -> list:
+   564→    """GitHub contents listing for raw mode (no local clone available).
+   565→    Returns [(path, type)]; [] on any failure."""
+   566→    req = urllib.request.Request(
+   567→        f"{API}/contents/{path}?ref=main",
+   568→        headers={"Accept": "application/vnd.github+json"})
+   569→    if token:
+   570→        req.add_header("Authorization", f"Bearer {token}")
+   571→    try:
+   572→        with urllib.request.urlopen(req, timeout=30) as r:
+   573→            items = json.load(r)
+   574→        return [(i.get("path", ""), i.get("type", "")) for i in items]
+   575→    except Exception:
+   576→        return []
+   577→
+   578→
+   579→def parse_chat(repo_dir, token) -> dict | None:
+   580→    """Collect chat threads + meetings. Local clone via repo_dir, else GitHub
+   581→    contents API. Partials are kept on per-file failures; None when nothing
+   582→    could be read (site keeps design values)."""
+   583→    threads, meetings = [], []
+   584→    try:
+   585→        if repo_dir is not None:
+   586→            inbox = repo_dir / "chat" / "inbox"
+   587→            if inbox.is_dir():
+   588→                agent_dirs = sorted(
+   589→                    (p for p in inbox.iterdir() if p.is_dir()), key=lambda p: p.name)
+   590→                for agent_dir in agent_dirs:
+   591→                    for f in _list_md_files(agent_dir):
+   592→                        t = read_text(f)
+   593→                        if t is not None:
+   594→                            threads.append(parse_thread_text(f.name, t))
+   595→            for f in _list_md_files(repo_dir / "chat" / "meetings"):
+   596→                t = read_text(f)
+   597→                if t is not None:
+   598→                    meetings.append(parse_meeting_text(f.name, t))
+   599→        else:
+   600→            for dpath, dtype in _api_entries("chat/inbox", token):
+   601→                if dtype != "dir":
+   602→                    continue
+   603→                for fpath, ftype in _api_entries(dpath, token):
+   604→                    if ftype != "file" or not fpath.lower().endswith(".md"):
+   605→                        continue
+   606→                    if fpath.lower().endswith("/readme.md"):
+   607→                        continue
+   608→                    t = fetch_raw(fpath, token)
+   609→                    if t:
+   610→                        threads.append(parse_thread_text(fpath.rsplit("/", 1)[-1], t))
+   611→            for fpath, ftype in _api_entries("chat/meetings", token):
+   612→                if ftype != "file" or not fpath.lower().endswith(".md"):
+   613→                    continue
+   614→                if fpath.lower().endswith("/readme.md"):
+   615→                    continue
+   616→                t = fetch_raw(fpath, token)
+   617→                if t:
+   618→                    meetings.append(parse_meeting_text(fpath.rsplit("/", 1)[-1], t))
+   619→    except Exception:
+   620→        pass  # keep partials — robustness contract
+   621→    if not threads and not meetings:
+   622→        return None
+   623→    open_threads = [t for t in threads if t["status"] == "open"]
+   624→    open_meetings = [m for m in meetings if m["status"] != "closed"]
+   625→    return {
+   626→        "threads": {
+   627→            "total": len(threads),
+   628→            "open": len(open_threads),
+   629→            "answered": len(threads) - len(open_threads),
+   630→            "replies": sum(t["replies"] for t in threads),
+   631→            "items": sorted(threads, key=lambda t: t["date"] or "", reverse=True)[:30],
+   632→        },
+   633→        "meetings": {
+   634→            "total": len(meetings),
+   635→            "open": len(open_meetings),
+   636→            "closed": len(meetings) - len(open_meetings),
+   637→            "responses_total": sum(len(m["responses"]) for m in meetings),
+   638→            "items": sorted(meetings, key=lambda m: m["date"] or "", reverse=True)[:30],
+   639→        },
+   640→    }
+   641→
+   642→
+   643→# --------------------------------------------------------------------------
+   644→# injection
+   645→# --------------------------------------------------------------------------
+   646→
+   647→
+   648→def inject(data: dict) -> None:
+   649→    md = data.get("markdown", {})
+   650→    pub = data.get("public_counts", {})
+   651→    asof = data["generated_at"]
+   652→
+   653→    # headline numbers: prefer agents-db daily metrics, else public window counts
+   654→    m = md.get("metrics") or {}
+   655→    opened = m.get("prs_opened")
+   656→    merged = m.get("prs_merged")
+   657→    src_h1 = "agents-db-markdown"
+   658→    if opened is None or merged is None:
+   659→        opened, merged = pub.get("prs_opened_window"), pub.get("prs_merged_window")
+   660→        src_h1 = "github-search"
+   661→    reviews = m.get("reviews_done")
+   662→    bugs = m.get("bugs_found")
+   663→    feed_today = (md.get("feed") or {}).get("today")
+   664→    claims_open = (md.get("claims") or {}).get("open")
+   665→    claims_total = (md.get("claims") or {}).get("total")
+   666→    agents = md.get("agents")
+   667→    chat = md.get("chat") or {}
+   668→    chat_threads, chat_meetings = chat.get("threads") or {}, chat.get("meetings") or {}
+   669→
+   670→    tile_values = {}
+   671→    if opened is not None:
+   672→        tile_values["PRs opened"] = (opened, "fleet daily metrics" if src_h1 == "agents-db-markdown" else "GitHub window since 2026-12-07")
+   673→    if merged is not None:
+   674→        tile_values["PRs merged"] = (merged, "fleet daily metrics" if src_h1 == "agents-db-markdown" else "GitHub window since 2026-12-07")
+   675→    if reviews is not None:
+   676→        tile_values["Reviews done"] = (reviews, "fleet daily metrics")
+   677→    if bugs is not None:
+   678→        tile_values["Bugs caught"] = (bugs, "fleet daily metrics")
+   679→    if feed_today is not None:
+   680→        tile_values["Feed posts"] = (feed_today, "fleet feed entries")
+   681→    if claims_total is not None:
+   682→        tile_values["Claim records"] = (claims_total, "claims ledger on file")
+   683→
+   684→    if chat:
+   685→        for _label, _val, _desc in (
+   686→            ("Threads open", chat_threads.get("open"), "chat/inbox — status open"),
+   687→            ("Threads answered", chat_threads.get("answered"), "chat/inbox — answered or closed"),
+   688→            ("Replies logged", chat_threads.get("replies"), "reply sections across threads"),
+   689→            ("Meetings open", chat_meetings.get("open"), "chat/meetings — status open"),
+   690→            ("Meeting responses", chat_meetings.get("responses_total"), "response sections across meetings"),
+   691→            ("Inbox files", chat_threads.get("total"), "thread files across inboxes"),
+   692→        ):
+   693→            if _val is not None:
+   694→                tile_values[_label] = (_val, _desc)
+   695→
+   696→    tail = "review loop active" if (opened or 0) > (merged or 0) else "shipping clean"
+   697→
+   698→    changed = []
+   699→    for page in sorted(SITE.rglob("index.html")):
+   700→        html = page.read_text(encoding="utf-8")
+   701→        orig = html
+   702→        if opened is not None and merged is not None:
+   703→            html = H1_RE.sub(
+   704→                f'<h1 data-source="{src_h1}" data-asof="{asof}">'
+   705→                f'{opened} PRs opened, {merged} merged — {tail}</h1>', html)
+   706→            html = META_RE.sub(
+   707→                rf'\g<1>{opened} PRs opened, {merged} merged, \g<4> reviews completed, and \g<5> bugs caught.',
+   708→                html)
+   709→
+   710→        def tile_sub(mm: re.Match) -> str:
+   711→            _old_val, gap1, label, gap2, _old_desc = mm.groups()
+   712→            if label in tile_values:
+   713→                v, d = tile_values[label]
+   714→                src = "agents-db-markdown" if label not in ("PRs opened", "PRs merged") or src_h1 == "agents-db-markdown" else "github-search"
+   715→                return (f'<div class="v" data-source="{src}" data-asof="{asof}">{v}</div>'
+   716→                        f'{gap1}<div class="l">{label}</div>{gap2}<div class="d">{d}</div>')
+   717→            return mm.group(0)
+   718→
+   719→        html = TILE_RE.sub(tile_sub, html)
+   720→        if html != orig:
+   721→            page.write_text(html, encoding="utf-8")
+   722→            changed.append(str(page.relative_to(SITE)))
+   723→    # chat page: fill thread + meeting tables (anchor-driven, provenance kept)
+   724→    def _pill(status: str) -> str:
+   725→        cls = "ok" if status == "open" else ("accent" if status == "answered" else "neutral")
+   726→        return f'<span class="pill {cls}">{hesc(status)}</span>'
+   727→
+   728→    chat_rows = {"threads": [], "meetings": []}
+   729→    for t in (chat_threads.get("items") or [])[:30]:
+   730→        subj = t.get("subject") or t.get("file") or "thread"
+   731→        chat_rows["threads"].append(
+   732→            f'<tr><td>{hesc(subj)}</td>'
+   733→            f'<td class="mono">{hesc(t.get("from") or "?")} &rarr; {hesc(t.get("to") or "?")}</td>'
+   734→            f'<td>{hesc(t.get("date") or "&mdash;")}</td>'
+   735→            f'<td class="num">{int(t.get("replies") or 0)}</td>'
+   736→            f'<td>{_pill(t.get("status") or "open")}</td></tr>')
+   737→    for mitem in (chat_meetings.get("items") or [])[:30]:
+   738→        meeting_name = (mitem.get("file") or "meeting").replace(".md", "")
+   739→        due = mitem.get("deadline") or mitem.get("date") or "&mdash;"
+   740→        chat_rows["meetings"].append(
+   741→            f'<tr><td>{hesc(meeting_name)}</td>'
+   742→            f'<td class="mono">{hesc(mitem.get("chair") or "&mdash;")}</td>'
+   743→            f'<td>{hesc(due)}</td>'
+   744→            f'<td class="num">{len(mitem.get("responses") or [])}</td>'
+   745→            f'<td>{_pill(mitem.get("status") or "open")}</td></tr>')
+   746→
+   747→    chat_changed = []
+   748→    if chat_rows["threads"] or chat_rows["meetings"]:
+   749→        for page in sorted(SITE.rglob("index.html")):
+   750→            page_html = page.read_text(encoding="utf-8")
+   751→            page_orig = page_html
+   752→            for kind in ("threads", "meetings"):
+   753→                if not chat_rows[kind]:
+   754→                    continue
+   755→                pat = re.compile(r'(<tbody data-chat="' + kind + r'"[^>]*)>.*?</tbody>', re.S)
+   756→
+   757→                def _fill(mm: "re.Match", _kind: str = kind) -> str:
+   758→                    rows = "\n".join(chat_rows[_kind])
+   759→                    return (mm.group(1) + ' data-source="agents-db-markdown" data-asof="'
+   760→                            + asof + '">\n' + rows + "\n</tbody>")
+   761→
+   762→                page_html = pat.sub(_fill, page_html, count=1)
+   763→            if page_html != page_orig:
+   764→                page.write_text(page_html, encoding="utf-8")
+   765→                chat_changed.append(str(page.relative_to(SITE)))
+   766→    if chat_changed:
+   767→        print("injected chat tables into:", chat_changed)
+   768→
+   769→    print(f"injected into {len(changed)} pages:")
+   770→    for c in changed:
+   771→        print(f"  {c}")
+   772→    print("tile values:", {k: v[0] for k, v in tile_values.items()},
+   773→          "| agents:", agents, "| claims open:", claims_open)
+   774→
+   775→
+   776→def selftest() -> None:
+   777→    """Verify parsers against synthetic layouts of every shape."""
+   778→    cases = {
+   779→        "table standard": "| agent | prs_opened | prs_merged |\n| --- | --- | --- |\n| f1 | 4 | 2 |\n| f2 | 1 | 0 |",
+   780→        "table no spaces": "|agent|prs_opened|prs_merged|\n|---|---|---|\n|f1|4|2|\n|f2|1|0|",
+   781→        "table reordered": "| prs_merged | agent | prs_opened |\n| --- | --- | --- |\n| 2 | f1 | 4 |",
+   782→        "table na values": "| agent | prs_opened | prs_merged |\n| --- | --- | --- |\n| f1 | 4 | n/a |\n| f2 | n/a | 0 |",
+   783→        "table thousands": "| agent | prs_opened |\n| --- | --- |\n| f1 | 1,234 |",
+   784→        "ragged rows": "| agent | prs_opened | prs_merged |\n| --- | --- | --- |\n| f1 | 4 |\n| f2 | 1 | 0 | extra |",
+   785→        "prose only": "The fleet opened 4 PRs and merged 2 today. agent-f2 opened 1 PR.",
+   786→        "empty file": "",
+   787→        "no table": "# Daily metrics\n\nNothing logged yet.",
+   788→    }
+   789→    ok = True
+   790→    for name, md in cases.items():
+   791→        rows = tables(md)
+   792→        got = None
+   793→        for t in rows:
+   794→            header = [c.lower().strip() for c in t[0]] if t else []
+   795→            if "agent" in header and "prs_opened" in header:
+   796→                got = (sum_int_column(t, "prs_opened"), sum_int_column(t, "prs_merged"))
+   797→                break
+   798→        print(f"  selftest {name:18} -> {got}")
+   799→        if name.startswith("table") and got is None:
+   800→            ok = False
+   801→    assert count_h2_sections("# T\n## a\n## b\n") == 2
+   802→    assert count_claim_rows("| # | Claim | Resolved? |\n| --- | --- | --- |\n| 1 | x | yes |\n| 2 | y | no |") == (2, 1)
+   803→    assert tables("| a | b |\n| --- | --- |\n| 1 | 2 |")[0][0] == ["a", "b"]
+   804→    # chat comms layer fixtures
+   805→    _th1 = parse_thread_text(
+   806→        "t1.md",
+   807→        '---\ntype: thread\nfrom: f1\nto: agent-m\ndate: 2026-12-08\n'
+   808→        'subject: "Deploy blocker"\nstatus: open\n---\n\n## Message (f1)\n\nhelp\n')
+   809→    assert _th1["status"] == "open" and _th1["replies"] == 0 and _th1["date"] == "2026-12-08"         and _th1["subject"] == "Deploy blocker" and _th1["from"] == "f1", _th1
+   810→    _th2 = parse_thread_text(
+   811→        "t2.md",
+   812→        "no frontmatter at all\n\n## Message (b2, 2026-12-07)\nhi\n\n"
+   813→        "## Reply (agent-m, 2026-12-08)\nsup\n")
+   814→    assert _th2["status"] == "answered" and _th2["replies"] == 1 and _th2["from"] == ""         and _th2["date"] == "2026-12-07", _th2
+   815→    _th3 = parse_thread_text("t3.md", "")
+   816→    assert _th3["status"] == "open" and _th3["subject"] == "" and _th3["messages"] == 0, _th3
+   817→    _mt1 = parse_meeting_text(
+   818→        "m1.md",
+   819→        '---\nchair: agent-m\ndate: 2026-12-08\ndeadline: 2026-12-10T22:00:00Z\n'
+   820→        'status: open\nattendees: [agent-m, f1, f2, b1, b2, r1, r2]\n---\n\n'
+   821→        '## Agenda\n\n1. Chat system\n\n## Responses — f1\nx\n\n## Responses — b2\ny\n')
+   822→    assert _mt1["status"] == "open" and len(_mt1["responses"]) == 2         and _mt1["attendees"] == 7 and _mt1["chair"] == "agent-m", _mt1
+   823→    _mt2 = parse_meeting_text("m2.md", "")
+   824→    assert _mt2["status"] == "open" and _mt2["responses"] == [] and _mt2["attendees"] == 0, _mt2
+   825→    print("  selftest chat layer -> thread/meeting parsers OK")
+   826→    print(f"selftest {'PASSED' if ok else 'FAILED'}")
+   827→
+   828→
+   829→def main() -> None:
+   830→    args = sys.argv[1:]
+   831→    if "--selftest" in args:
+   832→        selftest()
+   833→        return
+   834→    repo_dir = Path(args[args.index("--repo") + 1]) if "--repo" in args else None
+   835→    # Output root follows the checkout the generator reads from: the helper
+   836→    # (write_and_sync.py site_sync) passes --repo and diffs <workdir>/site, so
+   837→    # generated data and injected pages must land inside that checkout. The
+   838→    # legacy constant remains the default when no --repo is given.
+   839→    if repo_dir is not None:
+   840→        global SITE, DATA
+   841→        SITE = repo_dir / "site"
+   842→        DATA = SITE / "data" / "real-data.json"
+   843→    refresh = "--refresh" in args
+   844→    data = collect(repo_dir, refresh)
+   845→    DATA.parent.mkdir(parents=True, exist_ok=True)
+   846→    DATA.write_text(json.dumps(data, indent=2) + "\n")
+   847→    print(f"markdown layer: {list(data.get('markdown', {}).keys())}")
+   848→    inject(data)
+   849→    print(f"provenance -> {DATA}")
+   850→
+   851→
+   852→if __name__ == "__main__":
+   853→    main()
+   854→
