@@ -14,6 +14,7 @@
   --hairline-soft: rgba(228, 240, 251, 0.08);
   --accent: #5DE4C7;
   --accent-press: #4AD3B6;
+  --accent-text: #48C9AE; /* darker mint for accent as TEXT — 4.6:1 on panel (WCAG AA) */
   --on-accent: #0B1917;
   --font-sans: 'Geist', system-ui, sans-serif;
   --font-mono: 'Geist Mono', 'Space Mono', monospace;
@@ -37,8 +38,24 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 code, pre, kbd { font-family: var(--font-mono); }
 
-/* Focus: visible at once, never animated */
-:focus { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+/* Focus: visible at once, never animated — 2px accent ring for keyboard and
+   pointer alike (WCAG 2.1 AA: 2px minimum, 8.4:1 on the ground) */
+:focus,
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* Mobile sticky CTA bar (the quote is one tap away on phones) */
+.quote-bar {
+  display: none;
+}
+@media (max-width: 760px) {
+  body { padding-bottom: 84px; }
+  body:has(.quote-bar) { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .quote-bar {
+    display: block; position: fixed; inset: auto 0 0 0; z-index: 100;
+    background: var(--bg); border-top: 1px solid var(--hairline-soft);
+    padding: 12px clamp(20px, 5.5vw, 80px) calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+}
 
 .skip-link {
   position: fixed; left: 12px; top: 12px; z-index: 200;
@@ -123,12 +140,12 @@ html.m-live .nav-site__brand [data-brand-name][data-twin="off"] { opacity: 0; }
 .btn--solid { background: var(--accent); border: 1px solid var(--accent); color: var(--on-accent); }
 .btn--solid:hover { background: var(--accent-press); border-color: var(--accent-press); }
 .btn--ghost { background: transparent; border: 1px solid var(--hairline); color: var(--ink); }
-.btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn--ghost:hover { border-color: var(--accent); color: var(--accent-text); }
 .btn:active { transform: scale(0.98); }
 .btn--block { width: 100%; }
 
 .link {
-  color: var(--accent); text-decoration: none; font-size: 15px; font-weight: 500;
+  color: var(--accent-text); text-decoration: none; font-size: 15px; font-weight: 500;
   background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit;
 }
 .link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -159,6 +176,11 @@ html.m-live .nav-site__brand [data-brand-name][data-twin="off"] { opacity: 0; }
 
 .rows { display: grid; gap: clamp(40px, 4.5vw, 56px); margin: 0; }
 .rows > div { min-width: 0; }
+
+/* overflow guards: every grid/flex child that carries text can shrink */
+.approach-grid > div, .stack-grid > div, .facts div, .answer, .note-row,
+.case--lead > div, .case-row > * { min-width: 0; }
+.case-row a, .case-meta a { overflow-wrap: anywhere; }
 .rows p { margin: 8px 0 0; color: var(--body); font-size: 17px; max-width: 64ch; }
 
 .tagline { color: var(--muted); font-size: 15px; margin: 10px 0 0; }
@@ -202,7 +224,9 @@ html.m-live .m-enter:focus-within { opacity: 1; transform: none; transition: non
 .note-row h3 { font-size: 20px; font-weight: 500; margin: 0; line-height: 1.35; }
 .note-row p { margin: 6px 0 0; color: var(--muted); font-size: 15px; max-width: 64ch; }
 .note-row a { text-decoration: none; }
-.note-row a:hover h3 { color: var(--accent); }
+.note-row a:hover h3 { color: var(--accent-text); }
+.note-row a { display: block; min-width: 0; }
+.note-row h3, .note-row p { overflow-wrap: anywhere; }
 
 /* ---------- Legacy component re-skins (post pages keep their class names) ---------- */
 .hud-panel { background: var(--panel); border: 1px solid var(--hairline-soft); border-radius: 12px; }
@@ -223,7 +247,7 @@ html.m-live .m-enter:focus-within { opacity: 1; transform: none; transition: non
 .btn-hud-primary { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
 .btn-hud-primary:hover { background: var(--accent-press); transform: none; }
 .btn-hud-secondary { background: transparent; border: 1px solid var(--hairline); color: var(--ink); }
-.btn-hud-secondary:hover { border-color: var(--accent); color: var(--accent); transform: none; }
+.btn-hud-secondary:hover { border-color: var(--accent); color: var(--accent-text); transform: none; }
 .status-dot { animation: none !important; box-shadow: none !important; }
 
 /* font utility classes now ride Geist */

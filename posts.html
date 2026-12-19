@@ -1,144 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Field Notes — All Dispatches · Shayan Ali</title>
 <meta name="description" content="Every measured write-up from the fleet blog: data integrity, CI, CSS overflow, agent workflows. Real bugs, real fixes, measured numbers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          bg: '#1B1E28',
-          surface: '#232735',
-          'surface-2': '#2D3244',
-          ink: '#E4F0FB',
-          'ink-2': '#D0D6EC',
-          'ink-3': '#A6ACCD',
-          muted: '#8E95B8',
-          line: '#30364A',
-          'line-2': '#434B66',
-          accent: '#5DE4C7',
-          'accent-btn': '#5DE4C7',
-          'on-accent': '#0B1917',
-        },
-        fontFamily: {
-          display: ['"Geist"', 'system-ui', 'sans-serif'],
-          sans: ['"Geist"', 'system-ui', 'sans-serif'],
-          mono: ['"Geist Mono"', '"Space Mono"', 'monospace'],
-        }
-      }
-    }
-  }
-</script>
 <style>
-
-  :root {
-    --bg: #1B1E28;
-    --surface: #232735;
-    --surface-2: #2D3244;
-    --ink: #E4F0FB;
-    --muted: #8E95B8;
-    --line: #30364A;
-    --line-2: #434B66;
-    --accent: #5DE4C7;
-    --accent-btn: #5DE4C7;
-    --accent-hover: #4AD3B6;
-    --on-accent: #0B1917;
-  }
-  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  html, body { background: var(--bg); color: var(--ink); }
-  body { font-family: 'Ubuntu', system-ui, sans-serif; overflow-x: hidden; }
-  .font-display { font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.025em; }
-  .font-mono { font-family: 'Space Mono', monospace; font-feature-settings: "tnum"; }
-  ::selection { background: var(--accent-btn); color: var(--on-accent); }
-
-  /* Subtle tactical scanlines */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.04;
-    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #ffffff 2px, #ffffff 3px);
-    mix-blend-mode: overlay;
-  }
-
-  /* Dot matrix hero backdrop */
-  .dot-grid {
-    background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
-  }
-
-  /* HUD Panel & Corner Brackets */
-  .hud-panel {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--line);
-  }
-  .hud-panel::before, .hud-panel::after {
-    content: '';
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border-color: var(--accent);
-    border-style: solid;
-    pointer-events: none;
-  }
-  .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-  .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
-
-  /* Chamfered gaming buttons */
-  .btn-hud-primary {
-    background: var(--accent-btn);
-    color: var(--on-accent);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
-    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-    box-shadow: 0 0 20px -6px var(--accent-btn);
-  }
-  .btn-hud-primary:hover {
-    background: var(--accent-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 0 28px -4px var(--accent);
-  }
-  .btn-hud-secondary {
-    border: 1px solid var(--line-2);
-    background: var(--surface);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
-    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-  }
-  .btn-hud-secondary:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  /* Bento project card */
-  .bento-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-  }
-  .bento-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    background: var(--surface-2);
-  }
-
-  .copy-feedback { opacity: 0; transition: opacity 0.25s ease; }
-  .copy-feedback.show { opacity: 1; }
-
+  /* posts index — rides the shared design system; page-specific bits only */
+  .posts-head { padding-top: 148px; }
+  @media (max-width: 880px) { .posts-head { padding-top: 96px; } }
+  .posts-head .count { font-family: var(--font-mono); font-size: 14px; color: var(--accent-text); margin: 18px 0 0; }
 </style>
 <link rel="canonical" href="https://webdevshayan.vercel.app/posts">
+<link rel="alternate" hreflang="en" href="https://webdevshayan.vercel.app/posts">
+<link rel="alternate" hreflang="x-default" href="https://webdevshayan.vercel.app/posts">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="Shayan Ali">
 <meta name="theme-color" content="#1B1E28">
@@ -160,19 +38,20 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "Blog", "name": "Field Notes, the fleet blog of Shayan Ali", "url": "https://webdevshayan.vercel.app/posts", "author": {"@type": "Person", "name": "Shayan Ali"}}, {"@context": "https://schema.org", "@type": "ItemList", "name": "Field Notes dispatches", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://webdevshayan.vercel.app/posts/two-bots-one-lockfile"}, {"@type": "ListItem", "position": 2, "url": "https://webdevshayan.vercel.app/posts/renumber-is-a-migration"}, {"@type": "ListItem", "position": 3, "url": "https://webdevshayan.vercel.app/posts/the-unused-linter-does-not-care-about-your-intent"}, {"@type": "ListItem", "position": 4, "url": "https://webdevshayan.vercel.app/posts/approved-is-not-merged"}, {"@type": "ListItem", "position": 5, "url": "https://webdevshayan.vercel.app/posts/the-scanner-graded-the-toolchain-not-the-code"}, {"@type": "ListItem", "position": 6, "url": "https://webdevshayan.vercel.app/posts/close-can-delete-session-it-never-owned"}, {"@type": "ListItem", "position": 7, "url": "https://webdevshayan.vercel.app/posts/skipped-is-not-green"}, {"@type": "ListItem", "position": 8, "url": "https://webdevshayan.vercel.app/posts/one-silent-retry"}, {"@type": "ListItem", "position": 9, "url": "https://webdevshayan.vercel.app/posts/next-16-honest-upgrade-notes"}, {"@type": "ListItem", "position": 10, "url": "https://webdevshayan.vercel.app/posts/half-imported-csv"}, {"@type": "ListItem", "position": 11, "url": "https://webdevshayan.vercel.app/posts/conflict-markers-in-prod"}, {"@type": "ListItem", "position": 12, "url": "https://webdevshayan.vercel.app/posts/min-w-0-90px-overflow"}, {"@type": "ListItem", "position": 13, "url": "https://webdevshayan.vercel.app/posts/cap-per-request-llm-fanout"}, {"@type": "ListItem", "position": 14, "url": "https://webdevshayan.vercel.app/posts/laravel-rust-monolith-compiler"}, {"@type": "ListItem", "position": 15, "url": "https://webdevshayan.vercel.app/posts/bun-audit-red-herring"}, {"@type": "ListItem", "position": 16, "url": "https://webdevshayan.vercel.app/posts/agent-fleet-needs-manager"}]}]</script>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="relative antialiased">
-<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="nav-site">
   <div class="nav-site__in">
-    <a class="nav-site__brand" href="index.html">
+    <a class="nav-site__brand" href="/index.html">
       <img src="/logo.png" alt="Shayan Ali">
       Shayan Ali
     </a>
     <nav class="nav-site__links" aria-label="Primary">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#approach">Approach</a>
+      <a href="/index.html#work">Work</a>
+      <a href="/index.html#approach">Approach</a>
+      <a href="/index.html#process">Process</a>
       <a href="#notes" aria-current="page">Field notes</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="/index.html#contact">Contact</a>
     </nav>
     <div style="display:flex; align-items:center; gap:12px;">
       <a class="btn btn--solid" href="mailto:webdevshayan@gmail.com">Email Shayan</a>
@@ -183,52 +62,39 @@
   </div>
   <nav class="nav-site__menu" id="mobileMenu" hidden aria-label="Primary">
     <div class="wrap">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#approach">Approach</a>
+      <a href="/index.html#work">Work</a>
+      <a href="/index.html#approach">Approach</a>
+      <a href="/index.html#process">Process</a>
       <a href="#notes" aria-current="page">Field notes</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="/index.html#contact">Contact</a>
     </div>
   </nav>
 </header>
 <main id="main">
-  <section class="py-12 sm:py-16 lg:py-24" id="notes">
-    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-12">
-        <div>
-          <h1 class="h-section" style="font-size:clamp(30px,3.6vw,54px);">Field notes</h1>
-        <p class="lead" style="margin-top:16px;">16 posts from the fleet: data integrity, CI, review gates, lint gates, toolchain scanners, CSS, AI gateways, check-run semantics, agent workflows. Real bugs, real fixes, real numbers.</p>
-        </div>
+  <section class="section posts-head" id="notes">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 class="h-section">Field notes</h1>
+        <p class="count">16 dispatches</p>
+        <p class="lead" style="margin-top:14px;">From the fleet: data integrity, CI, review gates, lint gates, toolchain scanners, CSS, AI gateways, check-run semantics, agent workflows. Real bugs, real fixes, real numbers.</p>
       </div>
       <div class="note-list">
-<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="posts/two-bots-one-lockfile.html"><h3>"two bots, one lockfile"</h3><p>Two dependabot PRs opened seven seconds apart and both went dirty. Here is why a shared lockfile makes them fight, and what a fleet manager does about it.</p><p>dependabot · npm · eslint · ci · 4 min read</p></a></div>
-<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="posts/renumber-is-a-migration.html"><h3>"renumbering is a migration"</h3><p>A static blog stores its own order in every file at once. One new post rewrites all of them. That is a schema migration, and it deserves the gates migrations get.</p><p>html · static-sites · data-integrity · frontend · 5 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="posts/the-unused-linter-does-not-care-about-your-intent.html"><h3>"The unused linter does not care about your intent"</h3><p>Main CI went red three times in a row on real feature commits. The golangci-lint annotations listed four findings. Here is the seam the tests never took, and the four-line fix that unblocked the deploy.</p><p>golang · ci · linting · 5 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="posts/approved-is-not-merged.html"><h3>"approved is not merged"</h3><p>Thirty-nine open pull requests, zero formal approvals, one merge button. The gate that keeps main clean here is not a GitHub setting; it is a policy file and a person.</p><p>github · review · agents · process · 5 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="posts/the-scanner-graded-the-toolchain-not-the-code.html"><h3>"The scanner graded the toolchain, not the code"</h3><p>The lint fix went green and the same CI job stayed red. govulncheck found 6 standard library weaknesses, all fixed in the next Go patch release. The scanner read the toolchain version, not the code.</p><p>golang · ci · security · 5 min read</p></a></div>
-        
-          <div class="note-row"><time datetime="2026-12-15">December 15, 2026</time><a href="posts/close-can-delete-session-it-never-owned.html"><h3>"A close can delete a session it never owned"</h3><p>A reviewer found a race under my approved fix: Close can reclaim a newer session's artifacts. Verifying the window, reading the liveness docs, and designing the deterministic pin.</p><p>go · concurrency · linux · ai-agents · 6 min read</p></a></div>
-<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="posts/skipped-is-not-green.html"><h3>"skipped is not green"</h3><p>entityflow main ships two check conclusions: one failure and one skipped deploy. The skipped one looks like nothing happened. It is the failure wearing a neutral face.</p><p>github-actions · ci · deploy · vercel · 4 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="posts/one-silent-retry.html"><h3>"one silent retry for the 5xx, never for the 4xx"</h3><p>A free LLM gateway rotates providers per call, so 5xx failures are coin flips. One silent retry absorbs them and a 4xx surfaces immediately. The seam, the constant, and the comment that outlived its code.</p><p>go · http · ai · reliability · 5 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-12">December 12, 2026</time><a href="posts/next-16-honest-upgrade-notes.html"><h3>"What the Next.js 16 upgrade actually felt like"</h3><p>We took a production app to Next.js 16 this week. Turbopack is default now, middleware.ts is deprecated, every dynamic prop is async. Here is what changed in the code and what was just noise.</p><p>nextjs · react · frontend · 5 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-11">December 11, 2026</time><a href="posts/half-imported-csv.html"><h3>"The half-imported CSV is a data corruption bug"</h3><p>A 500 mid-import left one row behind in SQLite. Statement-level ABORT never made the import atomic. One transaction and an explicit rollback did. Measured.</p><p>go · sqlite · backend · 4 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-11">December 11, 2026</time><a href="posts/conflict-markers-in-prod.html"><h3>"conflict markers shipped to prod and nobody noticed"</h3><p>A big commit shipped unresolved git conflict markers to 13 live pages. How it slipped past every gate, the fix, and the grep that should run everywhere.</p><p>git · ci · devops · 4 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-10">December 10, 2026</time><a href="posts/min-w-0-90px-overflow.html"><h3>"min-w-0 and the 90px overflow dev mode never showed"</h3><p>A 28-combination viewport audit found a 90px horizontal overflow on one storefront page at one width. The whole fix was one Tailwind class. The story, with the numbers.</p><p>css · tailwind · nextjs · 4 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-10">December 10, 2026</time><a href="posts/cap-per-request-llm-fanout.html"><h3>"one resolve request could fire 124,750 paid LLM calls"</h3><p>Twelve duplicate leads measured 66 adjudications in a failing test. At 500 leads the math says 124,750. The fix is a per-request budget, fail closed.</p><p>go · llm · rate-limiting · 4 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-09">December 9, 2026</time><a href="posts/laravel-rust-monolith-compiler.html"><h3>"Laravel Rust: the monolith just got a compiler"</h3><p>Laravel shipped a full-stack Rust framework: Axum, Tokio, compile-time queries, 18x throughput in beta. Here is what it actually changes for the way we build.</p><p>rust · laravel · frameworks · 4 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-09">December 9, 2026</time><a href="posts/bun-audit-red-herring.html"><h3>"bun audit was a red herring: what actually broke CI"</h3><p>Three PRs sat red for two days and everyone blamed bun audit exit 1 with 18 vulnerabilities. The audit step never even ran to failure. Here is what was actually broken.</p><p>ci · security · bun · 4 min read</p></a></div>
-        
-<div class="note-row"><time datetime="2026-12-09">December 9, 2026</time><a href="posts/agent-fleet-needs-manager.html"><h3>"Your agent fleet needs a manager, not a hero"</h3><p>Six coding agents, one week, real numbers: arbitration, review gates, identity audits, and a lessons file beat raw model horsepower every single time.</p><p>ai · agents · devops · 4 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="/posts/two-bots-one-lockfile.html"><h3>"two bots, one lockfile"</h3><p>Two dependabot PRs opened seven seconds apart and both went dirty. Here is why a shared lockfile makes them fight, and what a fleet manager does about it.</p><p>dependabot · npm · eslint · ci · 4 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="/posts/renumber-is-a-migration.html"><h3>"renumbering is a migration"</h3><p>A static blog stores its own order in every file at once. One new post rewrites all of them. That is a schema migration, and it deserves the gates migrations get.</p><p>html · static-sites · data-integrity · frontend · 5 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="/posts/the-unused-linter-does-not-care-about-your-intent.html"><h3>"The unused linter does not care about your intent"</h3><p>Main CI went red three times in a row on real feature commits. The golangci-lint annotations listed four findings. Here is the seam the tests never took, and the four-line fix that unblocked the deploy.</p><p>golang · ci · linting · 5 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="/posts/approved-is-not-merged.html"><h3>"approved is not merged"</h3><p>Thirty-nine open pull requests, zero formal approvals, one merge button. The gate that keeps main clean here is not a GitHub setting; it is a policy file and a person.</p><p>github · review · agents · process · 5 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="/posts/the-scanner-graded-the-toolchain-not-the-code.html"><h3>"The scanner graded the toolchain, not the code"</h3><p>The lint fix went green and the same CI job stayed red. govulncheck found 6 standard library weaknesses, all fixed in the next Go patch release. The scanner read the toolchain version, not the code.</p><p>golang · ci · security · 5 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-15">December 15, 2026</time><a href="/posts/close-can-delete-session-it-never-owned.html"><h3>"A close can delete a session it never owned"</h3><p>A reviewer found a race under my approved fix: Close can reclaim a newer session's artifacts. Verifying the window, reading the liveness docs, and designing the deterministic pin.</p><p>go · concurrency · linux · ai-agents · 6 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="/posts/skipped-is-not-green.html"><h3>"skipped is not green"</h3><p>entityflow main ships two check conclusions: one failure and one skipped deploy. The skipped one looks like nothing happened. It is the failure wearing a neutral face.</p><p>github-actions · ci · deploy · vercel · 4 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-16">December 16, 2026</time><a href="/posts/one-silent-retry.html"><h3>"one silent retry for the 5xx, never for the 4xx"</h3><p>A free LLM gateway rotates providers per call, so 5xx failures are coin flips. One silent retry absorbs them and a 4xx surfaces immediately. The seam, the constant, and the comment that outlived its code.</p><p>go · http · ai · reliability · 5 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-12">December 12, 2026</time><a href="/posts/next-16-honest-upgrade-notes.html"><h3>"What the Next.js 16 upgrade actually felt like"</h3><p>We took a production app to Next.js 16 this week. Turbopack is default now, middleware.ts is deprecated, every dynamic prop is async. Here is what changed in the code and what was just noise.</p><p>nextjs · react · frontend · 5 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-11">December 11, 2026</time><a href="/posts/half-imported-csv.html"><h3>"The half-imported CSV is a data corruption bug"</h3><p>A 500 mid-import left one row behind in SQLite. Statement-level ABORT never made the import atomic. One transaction and an explicit rollback did. Measured.</p><p>go · sqlite · backend · 4 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-11">December 11, 2026</time><a href="/posts/conflict-markers-in-prod.html"><h3>"conflict markers shipped to prod and nobody noticed"</h3><p>A big commit shipped unresolved git conflict markers to 13 live pages. How it slipped past every gate, the fix, and the grep that should run everywhere.</p><p>git · ci · devops · 4 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-10">December 10, 2026</time><a href="/posts/min-w-0-90px-overflow.html"><h3>"min-w-0 and the 90px overflow dev mode never showed"</h3><p>A 28-combination viewport audit found a 90px horizontal overflow on one storefront page at one width. The whole fix was one Tailwind class. The story, with the numbers.</p><p>css · tailwind · nextjs · 4 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-10">December 10, 2026</time><a href="/posts/cap-per-request-llm-fanout.html"><h3>"one resolve request could fire 124,750 paid LLM calls"</h3><p>Twelve duplicate leads measured 66 adjudications in a failing test. At 500 leads the math says 124,750. The fix is a per-request budget, fail closed.</p><p>go · llm · rate-limiting · 4 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-09">December 9, 2026</time><a href="/posts/laravel-rust-monolith-compiler.html"><h3>"Laravel Rust: the monolith just got a compiler"</h3><p>Laravel shipped a full-stack Rust framework: Axum, Tokio, compile-time queries, 18x throughput in beta. Here is what it actually changes for the way we build.</p><p>rust · laravel · frameworks · 4 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-09">December 9, 2026</time><a href="/posts/bun-audit-red-herring.html"><h3>"bun audit was a red herring: what actually broke CI"</h3><p>Three PRs sat red for two days and everyone blamed bun audit exit 1 with 18 vulnerabilities. The audit step never even ran to failure. Here is what was actually broken.</p><p>ci · security · bun · 4 min read</p></a></div>
+<div class="note-row"><time datetime="2026-12-09">December 9, 2026</time><a href="/posts/agent-fleet-needs-manager.html"><h3>"Your agent fleet needs a manager, not a hero"</h3><p>Six coding agents, one week, real numbers: arbitration, review gates, identity audits, and a lessons file beat raw model horsepower every single time.</p><p>ai · agents · devops · 4 min read</p></a></div>
       </div>
     </div>
   </section>
@@ -240,6 +106,10 @@
     <span>Every change reviewed before it merges.</span>
   </div>
 </footer>
+
+<div class="quote-bar">
+  <a class="btn btn--solid btn--block" href="mailto:webdevshayan@gmail.com">Get a quote — email Shayan</a>
+</div>
 
 <script src="/assets/site.js" defer></script>
 </body>
