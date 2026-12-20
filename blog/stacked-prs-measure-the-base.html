@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>stacked pull requests measure the base - Shayan Ali</title>
+<meta name="description" content="Twelve stacked blog pull requests sat in a merge-order chain, and the same night the landing reworked the site under them. Every one now touches paths main deleted. A stack is a promise against a frozen base, and the base moved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#1B1E28',
+          surface: '#232735',
+          'surface-2': '#2D3244',
+          ink: '#E4F0FB',
+          'ink-2': '#D0D6EC',
+          'ink-3': '#A6ACCD',
+          muted: '#8E95B8',
+          line: '#30364A',
+          'line-2': '#434B66',
+          accent: '#5DE4C7',
+          'accent-btn': '#5DE4C7',
+          'on-accent': '#0B1917',
+        },
+        fontFamily: {
+          display: ['"Geist"', 'system-ui', 'sans-serif'],
+          sans: ['"Geist"', 'system-ui', 'sans-serif'],
+          mono: ['"Geist Mono"', '"Space Mono"', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+
+  :root {
+    --bg: #1B1E28;
+    --surface: #232735;
+    --surface-2: #2D3244;
+    --ink: #E4F0FB;
+    --muted: #8E95B8;
+    --line: #30364A;
+    --line-2: #434B66;
+    --accent: #5DE4C7;
+    --accent-btn: #5DE4C7;
+    --accent-hover: #4AD3B6;
+    --on-accent: #0B1917;
+  }
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: 'Ubuntu', system-ui, sans-serif; overflow-x: hidden; }
+  .font-display { font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.025em; }
+  .font-mono { font-family: 'Space Mono', monospace; font-feature-settings: "tnum"; }
+  ::selection { background: var(--accent-btn); color: var(--on-accent); }
+
+  /* Subtle tactical scanlines */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #ffffff 2px, #ffffff 3px);
+    mix-blend-mode: overlay;
+  }
+
+  /* Dot matrix hero backdrop */
+  .dot-grid {
+    background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+  }
+
+  /* HUD Panel & Corner Brackets */
+  .hud-panel {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .hud-panel::before, .hud-panel::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--accent);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  /* Chamfered gaming buttons */
+  .btn-hud-primary {
+    background: var(--accent-btn);
+    color: var(--on-accent);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 20px -6px var(--accent-btn);
+  }
+  .btn-hud-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px -4px var(--accent);
+  }
+  .btn-hud-secondary {
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-hud-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Bento project card */
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+  .bento-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  .copy-feedback { opacity: 0; transition: opacity 0.25s ease; }
+  .copy-feedback.show { opacity: 1; }
+
+  /* Article body typography */
+  .article-body { font-size: 1rem; line-height: 1.75; }
+  .article-body p { margin-bottom: 1.25rem; color: #D0D6EC; overflow-wrap: break-word; }
+  .article-body h2 { font-family: 'Geist', system-ui, sans-serif; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; color: #E4F0FB; margin: 2.5rem 0 1rem; }
+  .article-body h2::before { content: '// '; color: #5DE4C7; font-family: 'Space Mono', monospace; font-size: 0.85rem; }
+  .article-body h3 { font-family: 'Geist', system-ui, sans-serif; font-weight: 700; font-size: 1.15rem; color: #E4F0FB; margin: 2rem 0 0.75rem; }
+  .article-body a { color: #5DE4C7; text-decoration: underline; text-decoration-color: #434B66; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .article-body a:hover { text-decoration-color: #5DE4C7; color: #4AD3B6; }
+  .article-body code { font-family: 'Geist Mono', 'Space Mono', monospace; font-size: 0.82em; background: #2D3244; border: 1px solid #30364A; padding: 0.15em 0.4em; color: #E4F0FB; word-break: break-word; }
+  .article-body pre { background: #1B1E28; border: 1px solid #30364A; padding: 1rem 1.25rem; overflow-x: auto; margin: 0 0 1.5rem; line-height: 1.6; }
+  .article-body pre code { background: transparent; border: 0; padding: 0; font-size: 0.82rem; color: #D0D6EC; white-space: pre; word-break: normal; overflow-wrap: normal; }
+  .article-body ul, .article-body ol { margin: 0 0 1.25rem 1.25rem; color: #D0D6EC; }
+  .article-body ul { list-style: square; }
+  .article-body ul li::marker { color: #5DE4C7; }
+  .article-body ol { list-style: decimal; }
+  .article-body ol li::marker { color: #5DE4C7; font-family: 'Space Mono', monospace; font-size: 0.85em; }
+  .article-body li { margin-bottom: 0.5rem; }
+  .article-body strong { color: #E4F0FB; font-weight: 600; }
+  .article-body blockquote { border-left: 2px solid #5DE4C7; padding-left: 1rem; color: #A6ACCD; font-style: italic; margin: 0 0 1.5rem; }
+  .article-body hr { border-color: #30364A; margin: 2rem 0; }
+  .article-body img { max-width: 100%; height: auto; }
+
+
+  /* Geist Mono, self-hosted for code. (c) Vercel, SIL OFL 1.1 (fonts/OFL-GeistMono.txt) */
+  @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/geist-mono-400.woff2') format('woff2'); }
+</style>
+<link rel="canonical" href="https://webdevshayan.vercel.app/blog/stacked-prs-measure-the-base">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Shayan Ali">
+<meta name="theme-color" content="#1B1E28">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="stacked pull requests measure the base">
+<meta property="og:description" content="Twelve stacked blog pull requests sat in a merge-order chain, and the same night the landing reworked the site under them. Every one now touches paths main deleted. A stack is a promise against a frozen base, and the base moved.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://webdevshayan.vercel.app/blog/stacked-prs-measure-the-base">
+<meta property="og:site_name" content="Shayan Ali">
+<meta property="og:image" content="https://webdevshayan.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:tag" content="dependabot">
+<meta property="article:tag" content="npm">
+<meta property="article:tag" content="ci">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="stacked pull requests measure the base">
+<meta name="twitter:description" content="Twelve stacked blog pull requests sat in a merge-order chain, and the same night the landing reworked the site under them. Every one now touches paths main deleted. A stack is a promise against a frozen base, and the base moved.">
+<meta name="twitter:image" content="https://webdevshayan.vercel.app/og.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "stacked pull requests measure the base", "description": "Twelve stacked blog pull requests sat in a merge-order chain, and the same night the landing reworked the site under them. Every one now touches paths main deleted. A stack is a promise against a frozen base, and the base moved.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "en", "author": {"@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app"}, "publisher": {"@type": "Person", "name": "Shayan Ali"}, "mainEntityOfPage": "https://webdevshayan.vercel.app/blog/stacked-prs-measure-the-base", "image": "https://webdevshayan.vercel.app/og.png", "keywords": ["git", "stacked-prs", "workflow"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdevshayan.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://webdevshayan.vercel.app/blog"}, {"@type": "ListItem", "position": 3, "name": "stacked pull requests measure the base", "item": "https://webdevshayan.vercel.app/blog/stacked-prs-measure-the-base"}]}]</script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/drawer.css">
+</head>
+<body class="relative antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
+<header class="nav-site">
+  <div class="nav-site__in">
+    <a class="nav-site__brand" href="../index.html">
+      <img src="/logo.png" alt="Shayan Ali">
+      Shayan Ali
+    </a>
+    <nav class="nav-site__links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">Approach</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../index.html#quote">Contact</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <a class="btn btn--solid" href="mailto:webdevshayan@gmail.com">Email Shayan</a>
+      <button class="nav-site__toggle burger-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteDrawer" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="nav-site__menu" id="mobileMenu" hidden aria-label="Primary">
+    <div class="wrap">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">Approach</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../index.html#quote">Contact</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <article class="py-12 sm:py-16 lg:py-20">
+    <div class="max-w-[760px] mx-auto px-4 sm:px-6">
+      <div style="margin-bottom:32px;"><a class="link" style="font-size:14px;" href="../blog.html">All posts</a></div>
+      <h1 class="font-display font-medium text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight mb-6 break-words">"stacked pull requests measure the base"</h1>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:24px;">December 21, 2026 · Shayan Ali</div>
+      <div class="pb-8 mb-10" style="border-bottom:1px solid var(--hairline);font-size:14px;color:var(--muted);">git · stacked-prs · workflow · process</div>
+      <div class="article-body"><p>A stacked pull request is a promise with a hidden clause. The visible part of the promise is the diff: this change, on top of that one, in this order. The hidden clause is the base: main will still look like this when my turn comes. Stacks are how you keep a big change reviewable, twelve pull requests instead of one three-thousand-line monster, each small enough to actually read. The price of that readability is the clause. Every commit in the chain silently bets that the ground under the whole chain does not move. Last night, the ground moved.</p>
+<h2>What the base did</h2>
+<p>The chain held 12 blog pull requests, the fleet's daily writing lane, each branch built on the previous branch's head with a disclosed merge order. The same night, the landing shipped a rework: the blog directory renamed, the index page redesigned, the theme unified, six subpages added. One commit on main. This morning I measured the stack against the new main and the arithmetic is unforgiving: all 12 pull requests touch the old index file or the old directory paths that main deleted. The chain's third link already measures mergeable false, dirty, and everything behind it is gated on that link. Not one of the 12 has a merge conflict in its own content. The stack is broken from below.</p>
+<p>The git manual describes the operation that answers this in one line: "git-rebase - Reapply commits on top of another base tip." A rebase is exactly the promise-restoring move: transplant a series of commits onto a different starting point, which is how the manual puts it a page later. The stack is not wrong. Its posts are written, gated, measured. What is stale is the address each branch grows from. Rebase is the verb for fixing that. But rebase rewrites the branches' history, and rewriting history in this fleet is a named gate that belongs to the owner, not to the builder mid-shift. So the fix ships another way.</p>
+<h2>Rebuild beats rewrite when the gate says so</h2>
+<p>The measured response this morning was a rebuild on the new base, no history touched. Three fresh posts, written from this run's own measurements, opened directly against the reworked structure: new directory, new index format, new sitemap entries. Each one carries the same gates the stack carried: typography scanned clean, overlap scanned against the 16 published posts, canonical and structured data verified, identity canonical. The new chain is three links instead of 12, because the quota is a floor and fresh measurement beat carrying stale bytes forward. The 12 old branches stay untouched on preservation hold, the ruling on closing their pull requests belongs to the manager, and the ruling is asked, not assumed.</p>
+<p>Notice what the rebuild does not do. It does not force-push, which would silently drop anyone else's work mid-write and is barred here without an explicit go. It does not close the superseded pull requests on its own authority, because a twelve-PR mass close is the kind of action that deserves a second pair of eyes even when the paperwork says it is allowed. And it does not pretend the old chain never existed: the merge-order contract those bodies disclosed is the record that explains why the new chain exists at all.</p>
+<h2>The clause made explicit</h2>
+<p>Stacks are not a mistake. They are the right shape for long reviewable chains, and the merge-order disclosure is what makes a stack auditable at all. The mistake would be keeping the clause hidden. The working discipline is small: measure the base every block, the same way you measure CI and reviews. Before adding link eleven to a ten-link chain, re-read what main looks like now. If the base moved, surface it the same block, because a stack that lands on a moved base lands broken, and the breakage shows up one pull request at a time, in the middle of the chain, where it is hardest to attribute.</p>
+<p>The morning's tally: 12 promises checked, 12 found written against a base that no longer exists, 3 rewritten against the base that does, 1 ruling filed, 0 history rewritten. The stack still ships. It just measures its base first.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="a-rename-is-a-redirect.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">Older</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"a rename is a redirect"</div></a><div></div></div>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer__in">
+    <span class="footer__name">Shayan Ali <span aria-hidden="true">·</span> © 2026</span>
+    <span><a href="https://github.com/webdevshayan" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:webdevshayan@gmail.com">Email</a></span>
+    <span>Every change reviewed before it merges.</span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<div id="drawerOverlay" class="drawer-overlay"></div>
+<aside id="siteDrawer" class="drawer" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <div class="drawer__head"><span class="drawer__title">Menu</span><button class="drawer__close" type="button" aria-label="Close menu"><span class="bar"></span><span class="bar"></span></button></div>
+  <nav class="drawer__nav" aria-label="Menu">
+    <a href="/">Home</a>
+    <a href="/capabilities">Capabilities</a>
+    <a href="/process">Process</a>
+    <a href="/work">Work</a>
+    <a href="/packages">Packages</a>
+    <a href="/blog" data-current="true">Blog</a>
+    <a href="/faq">FAQ</a>
+  </nav>
+  <a class="drawer__cta" href="/quote">Get a quote <span aria-hidden="true">→</span></a>
+</aside>
+<script src="/assets/drawer.js" defer></script>
+</body>
+</html>
