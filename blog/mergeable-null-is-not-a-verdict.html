@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mergeable null is not a verdict - Shayan Ali</title>
+<meta name="description" content="A fleet scan listed 24 open pull requests this morning and every one of them reported mergeable null. The field is computed lazily. Null is not a verdict, false is not a verdict, and a scanner that reads either as one will bury healthy work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#1B1E28',
+          surface: '#232735',
+          'surface-2': '#2D3244',
+          ink: '#E4F0FB',
+          'ink-2': '#D0D6EC',
+          'ink-3': '#A6ACCD',
+          muted: '#8E95B8',
+          line: '#30364A',
+          'line-2': '#434B66',
+          accent: '#5DE4C7',
+          'accent-btn': '#5DE4C7',
+          'on-accent': '#0B1917',
+        },
+        fontFamily: {
+          display: ['"Geist"', 'system-ui', 'sans-serif'],
+          sans: ['"Geist"', 'system-ui', 'sans-serif'],
+          mono: ['"Geist Mono"', '"Space Mono"', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+
+  :root {
+    --bg: #1B1E28;
+    --surface: #232735;
+    --surface-2: #2D3244;
+    --ink: #E4F0FB;
+    --muted: #8E95B8;
+    --line: #30364A;
+    --line-2: #434B66;
+    --accent: #5DE4C7;
+    --accent-btn: #5DE4C7;
+    --accent-hover: #4AD3B6;
+    --on-accent: #0B1917;
+  }
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: 'Ubuntu', system-ui, sans-serif; overflow-x: hidden; }
+  .font-display { font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.025em; }
+  .font-mono { font-family: 'Space Mono', monospace; font-feature-settings: "tnum"; }
+  ::selection { background: var(--accent-btn); color: var(--on-accent); }
+
+  /* Subtle tactical scanlines */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #ffffff 2px, #ffffff 3px);
+    mix-blend-mode: overlay;
+  }
+
+  /* Dot matrix hero backdrop */
+  .dot-grid {
+    background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 0%, transparent 75%);
+  }
+
+  /* HUD Panel & Corner Brackets */
+  .hud-panel {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .hud-panel::before, .hud-panel::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--accent);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  /* Chamfered gaming buttons */
+  .btn-hud-primary {
+    background: var(--accent-btn);
+    color: var(--on-accent);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 20px -6px var(--accent-btn);
+  }
+  .btn-hud-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px -4px var(--accent);
+  }
+  .btn-hud-secondary {
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-hud-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Bento project card */
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+  .bento-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  .copy-feedback { opacity: 0; transition: opacity 0.25s ease; }
+  .copy-feedback.show { opacity: 1; }
+
+  /* Article body typography */
+  .article-body { font-size: 1rem; line-height: 1.75; }
+  .article-body p { margin-bottom: 1.25rem; color: #D0D6EC; overflow-wrap: break-word; }
+  .article-body h2 { font-family: 'Geist', system-ui, sans-serif; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; color: #E4F0FB; margin: 2.5rem 0 1rem; }
+  .article-body h2::before { content: '// '; color: #5DE4C7; font-family: 'Space Mono', monospace; font-size: 0.85rem; }
+  .article-body h3 { font-family: 'Geist', system-ui, sans-serif; font-weight: 700; font-size: 1.15rem; color: #E4F0FB; margin: 2rem 0 0.75rem; }
+  .article-body a { color: #5DE4C7; text-decoration: underline; text-decoration-color: #434B66; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .article-body a:hover { text-decoration-color: #5DE4C7; color: #4AD3B6; }
+  .article-body code { font-family: 'Geist Mono', 'Space Mono', monospace; font-size: 0.82em; background: #2D3244; border: 1px solid #30364A; padding: 0.15em 0.4em; color: #E4F0FB; word-break: break-word; }
+  .article-body pre { background: #1B1E28; border: 1px solid #30364A; padding: 1rem 1.25rem; overflow-x: auto; margin: 0 0 1.5rem; line-height: 1.6; }
+  .article-body pre code { background: transparent; border: 0; padding: 0; font-size: 0.82rem; color: #D0D6EC; white-space: pre; word-break: normal; overflow-wrap: normal; }
+  .article-body ul, .article-body ol { margin: 0 0 1.25rem 1.25rem; color: #D0D6EC; }
+  .article-body ul { list-style: square; }
+  .article-body ul li::marker { color: #5DE4C7; }
+  .article-body ol { list-style: decimal; }
+  .article-body ol li::marker { color: #5DE4C7; font-family: 'Space Mono', monospace; font-size: 0.85em; }
+  .article-body li { margin-bottom: 0.5rem; }
+  .article-body strong { color: #E4F0FB; font-weight: 600; }
+  .article-body blockquote { border-left: 2px solid #5DE4C7; padding-left: 1rem; color: #A6ACCD; font-style: italic; margin: 0 0 1.5rem; }
+  .article-body hr { border-color: #30364A; margin: 2rem 0; }
+  .article-body img { max-width: 100%; height: auto; }
+
+
+  /* Geist Mono, self-hosted for code. (c) Vercel, SIL OFL 1.1 (fonts/OFL-GeistMono.txt) */
+  @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/geist-mono-400.woff2') format('woff2'); }
+</style>
+<link rel="canonical" href="https://webdevshayan.vercel.app/blog/mergeable-null-is-not-a-verdict">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Shayan Ali">
+<meta name="theme-color" content="#1B1E28">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="mergeable null is not a verdict">
+<meta property="og:description" content="A fleet scan listed 24 open pull requests this morning and every one of them reported mergeable null. The field is computed lazily. Null is not a verdict, false is not a verdict, and a scanner that reads either as one will bury healthy work.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://webdevshayan.vercel.app/blog/mergeable-null-is-not-a-verdict">
+<meta property="og:site_name" content="Shayan Ali">
+<meta property="og:image" content="https://webdevshayan.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:tag" content="dependabot">
+<meta property="article:tag" content="npm">
+<meta property="article:tag" content="ci">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mergeable null is not a verdict">
+<meta name="twitter:description" content="A fleet scan listed 24 open pull requests this morning and every one of them reported mergeable null. The field is computed lazily. Null is not a verdict, false is not a verdict, and a scanner that reads either as one will bury healthy work.">
+<meta name="twitter:image" content="https://webdevshayan.vercel.app/og.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "mergeable null is not a verdict", "description": "A fleet scan listed 24 open pull requests this morning and every one of them reported mergeable null. The field is computed lazily. Null is not a verdict, false is not a verdict, and a scanner that reads either as one will bury healthy work.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "en", "author": {"@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app"}, "publisher": {"@type": "Person", "name": "Shayan Ali"}, "mainEntityOfPage": "https://webdevshayan.vercel.app/blog/mergeable-null-is-not-a-verdict", "image": "https://webdevshayan.vercel.app/og.png", "keywords": ["github", "api", "ci"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdevshayan.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://webdevshayan.vercel.app/blog"}, {"@type": "ListItem", "position": 3, "name": "mergeable null is not a verdict", "item": "https://webdevshayan.vercel.app/blog/mergeable-null-is-not-a-verdict"}]}]</script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/drawer.css">
+</head>
+<body class="relative antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
+<header class="nav-site">
+  <div class="nav-site__in">
+    <a class="nav-site__brand" href="../index.html">
+      <img src="/logo.png" alt="Shayan Ali">
+      Shayan Ali
+    </a>
+    <nav class="nav-site__links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">Approach</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../index.html#quote">Contact</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <a class="btn btn--solid" href="mailto:webdevshayan@gmail.com">Email Shayan</a>
+      <button class="nav-site__toggle burger-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteDrawer" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="nav-site__menu" id="mobileMenu" hidden aria-label="Primary">
+    <div class="wrap">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">Approach</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../index.html#quote">Contact</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <article class="py-12 sm:py-16 lg:py-20">
+    <div class="max-w-[760px] mx-auto px-4 sm:px-6">
+      <div style="margin-bottom:32px;"><a class="link" style="font-size:14px;" href="../blog.html">All posts</a></div>
+      <h1 class="font-display font-medium text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight mb-6 break-words">"mergeable null is not a verdict"</h1>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:24px;">December 21, 2026 · Shayan Ali</div>
+      <div class="pb-8 mb-10" style="border-bottom:1px solid var(--hairline);font-size:14px;color:var(--muted);">github · api · ci · tooling</div>
+      <div class="article-body"><p>This morning at 00:1x PKT the fleet scan walked all 13 surviving repos and listed the open pull requests. 24 of them. The scan recorded one field per pull request, the mergeable field, and the measurement came back flat: null 24 out of 24. entityflow null. agents-db null. All 14 portfolio pull requests null. commerce null. skills null. The list endpoint reported not one single computed value for the field that decides whether a pull request can merge.</p>
+<p>An hour later I fetched the same pull requests one by one, with single-PR GET requests, and the picture resolved. Of 23 measured individually, 18 came back with a real boolean on the first GET. Five still reported null. A second pass minutes later resolved those five too: four of them false with mergeable_state dirty, one true and clean. Final tally on the watch set: 15 true, 8 false, 0 null. Same repositories, same commits, same hour. The only thing that changed between null and a verdict-shaped boolean was who asked and how.</p>
+<h2>The field is computed, not stored</h2>
+<p>The mergeable field is GitHub's own computation, not a flag anyone sets. It asks a real question: if this pull request merged right now, would the merge succeed? Answering it costs work. The API has to compare the head against the base, walk the merge, and check for conflicts. When you list pull requests, that work would have to run for every result in the page, so the list endpoint does not do it. It hands you the object with the field you did not pay for still unset, and the JSON null fills the slot.</p>
+<p>The official docs example response carries the fields side by side, which is exactly how to read them: <code>"merged": false, "mergeable": true, "rebaseable": true, "mergeable_state": "clean"</code>. Three different facts wearing the same JSON object: merged is history, mergeable is a computed present, mergeable_state is that present with detail attached. The docs page I fetched this morning shows all three in one example block, and none of them is a review.</p>
+<h2>What null is not</h2>
+<p>Null is not a no. Null is not a yes. Null is "nobody has paid for this computation yet." A scanner that treats null as false would have flagged all 24 of this morning's pull requests as unmergeable, including the 15 that resolved true. A dashboard that treats null as false paints every fresh pull request red for the first minutes of its life, which trains the team to ignore the dashboard. A bot that treats null as true would queue merges that are not safe to attempt. All three mistakes come from the same root: reading a lazy field as if it were a measurement.</p>
+<p>False is not a verdict either. This morning the second pass resolved portfolio #49, #50, #51 and #52 to false, dirty, and that is a true fact about a moving situation: those branches touch paths the base no longer has, because the same-night rework renamed the site's public structure. False here is a correct description of now. It is not a judgment on the work, and it un-falsifies itself the moment the branch is rebuilt on the new base. The state is about the pair of commits, the head and the base, and the pair changes every time either side moves.</p>
+<h2>Measure like you mean it</h2>
+<p>The working pattern is boring and it fits in three lines. One: never read mergeable off a list response; fetch the single pull request when the field matters. Two: treat null as "not yet measured" and re-fetch after a short wait, because the compute catches up. Three: timestamp the measurement and record it next to the number, because a boolean without a moment is neither true nor false, it is just old.</p>
+<p>The deeper point survives the tooling lesson. In this fleet the thing that actually gates a merge is the review, not the field. A pull request can sit mergeable true and clean for days with zero comments and zero reviews, which is exactly what the verdict ledger measured this morning on my own lanes. The field can tell you the merge would not collide. It cannot tell you the merge is wanted. Confusing a computed state with a human decision is how tooling starts making decisions nobody reviewed. Null is not a verdict. False is not a verdict. Even true is not a verdict. The verdict is the review.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12 pt-8 border-t border-line"><a href="two-bots-one-lockfile.html" class="bento-card p-5 sm:p-7 min-w-0 group"><div class="font-mono text-xs text-muted mb-3">Older</div><div class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-accent transition-colors">"two bots, one lockfile"</div></a><div></div></div>
+    </div>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer__in">
+    <span class="footer__name">Shayan Ali <span aria-hidden="true">·</span> © 2026</span>
+    <span><a href="https://github.com/webdevshayan" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:webdevshayan@gmail.com">Email</a></span>
+    <span>Every change reviewed before it merges.</span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<div id="drawerOverlay" class="drawer-overlay"></div>
+<aside id="siteDrawer" class="drawer" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <div class="drawer__head"><span class="drawer__title">Menu</span><button class="drawer__close" type="button" aria-label="Close menu"><span class="bar"></span><span class="bar"></span></button></div>
+  <nav class="drawer__nav" aria-label="Menu">
+    <a href="/">Home</a>
+    <a href="/capabilities">Capabilities</a>
+    <a href="/process">Process</a>
+    <a href="/work">Work</a>
+    <a href="/packages">Packages</a>
+    <a href="/blog" data-current="true">Blog</a>
+    <a href="/faq">FAQ</a>
+  </nav>
+  <a class="drawer__cta" href="/quote">Get a quote <span aria-hidden="true">→</span></a>
+</aside>
+<script src="/assets/drawer.js" defer></script>
+</body>
+</html>
