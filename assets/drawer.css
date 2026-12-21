@@ -1,0 +1,83 @@
+/* drawer.css — right-side slide-in menu, Poimandres tokens, no framework deps */
+:root {
+  --dw-bg: #232735;
+  --dw-ink: #E4F0FB;
+  --dw-ink2: #A6ACCD;
+  --dw-line: #30364A;
+  --dw-accent: #5DE4C7;
+  --dw-on: #0B1917;
+}
+
+/* trigger button — works in both the stitch header and the blog nav-site header */
+.burger-btn {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 999px;
+  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16);
+  cursor: pointer; flex-shrink: 0; color: #E4F0FB; padding: 0;
+}
+.blog-shell .burger-btn, .nav-site .burger-btn { background: rgba(255,255,255,.06); }
+.burger-btn .bar { display: block; width: 18px; height: 2px; background: currentColor; margin: 2.5px 0; border-radius: 2px; }
+.burger-btn:focus-visible { outline: 2px solid var(--dw-accent); outline-offset: 2px; }
+
+.drawer-overlay {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(6,9,18,.62); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  opacity: 0; pointer-events: none; transition: opacity .28s ease;
+}
+.drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed; top: 0; right: 0; z-index: 70;
+  height: 100dvh; width: min(86vw, 380px);
+  background: var(--dw-bg); border-left: 1px solid var(--dw-line);
+  box-shadow: -18px 0 48px rgba(5,8,16,.45);
+  display: flex; flex-direction: column;
+  padding: max(18px, env(safe-area-inset-top)) 22px max(20px, env(safe-area-inset-bottom)) 22px;
+  transform: translateX(103%); visibility: hidden;
+  transition: transform .32s cubic-bezier(.4,0,.2,1), visibility 0s linear .32s;
+}
+.drawer.open { transform: translateX(0); visibility: visible; transition: transform .32s cubic-bezier(.4,0,.2,1); }
+
+.drawer__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.drawer__title {
+  font-family: 'Geist Mono', 'Source Code Pro', monospace; font-size: 13px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--dw-ink2);
+}
+.drawer__close {
+  width: 44px; height: 44px; border: 1px solid var(--dw-line); background: transparent;
+  border-radius: 10px; display: grid; place-items: center; cursor: pointer; position: relative; padding: 0;
+}
+.drawer__close .bar { position: absolute; width: 18px; height: 2px; background: var(--dw-ink); transform: rotate(45deg); }
+.drawer__close .bar:last-child { transform: rotate(-45deg); }
+.drawer__close:focus-visible { outline: 2px solid var(--dw-accent); outline-offset: 2px; }
+
+.drawer__nav { display: flex; flex-direction: column; flex: 1; overflow-y: auto; margin: 0 -4px; }
+.drawer__nav a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 56px; padding: 14px 4px;
+  font-family: 'Radio Canada Big', 'Geist', sans-serif; font-size: clamp(1.45rem, 5.5vw, 1.9rem);
+  font-weight: 600; line-height: 1.15; color: var(--dw-ink); text-decoration: none;
+  border-bottom: 1px solid var(--dw-line);
+}
+.drawer__nav a::after { content: '›'; font-size: 1.4rem; line-height: 1; color: var(--dw-ink2); }
+.drawer__nav a:hover, .drawer__nav a:focus-visible { color: var(--dw-accent); }
+.drawer__nav a[data-current="true"] { color: var(--dw-accent); }
+.drawer__nav a:focus-visible { outline: 2px solid var(--dw-accent); outline-offset: -2px; }
+
+.drawer__cta {
+  margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; border-radius: 999px; background: var(--dw-accent); color: var(--dw-on);
+  font-family: 'Radio Canada Big', 'Geist', sans-serif; font-size: 1.15rem; font-weight: 600;
+  text-decoration: none;
+}
+.drawer__cta:hover { filter: brightness(1.06); }
+.drawer__cta:focus-visible { outline: 2px solid var(--dw-ink); outline-offset: 3px; }
+
+html.drawer-lock, html.drawer-lock body { overflow: hidden; }
+
+/* mobile-only hides requested by Shayan (hero badges, estimator price sub-labels) */
+@media (max-width: 639px) { .mob-hide { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer, .drawer-overlay { transition: none; }
+}
