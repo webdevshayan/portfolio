@@ -1,23 +1,43 @@
-/* site.css — portfolio design system, per taste-skill 2.6.
-   One ground + one band, one accent (mint from the site's material), Geist +
-   Geist Mono, weights 400/500 only, no lifts, no glow, no loops, no uppercase
-   tracked labels. Motion: one entrance, quiet reveals, colour/fill hovers. */
+/* site.css — Paper Ledger / Ember Ink design system.
+   Two warm modes, one brand: default Ember Ink (warm charcoal ground, cream
+   ink, copper accent); html:not(.dark) flips the same roles to Paper Ledger
+   (warm paper ground, ink text, terracotta accent). Fraunces display serif +
+   Radio Canada Big body + Source Code Pro mono, weights 400/500/600 only.
+   No lifts, no glow, no loops. Motion: one entrance, quiet reveals, colour/fill
+   hovers. Accent-as-text pairs pass WCAG AA (>=4.5:1) on both grounds. */
 
 :root {
-  --bg: #1B1E28;
-  --panel: #232735;
-  --panel-2: #2D3244;
-  --ink: #E4F0FB;
-  --body: #D0D6EC;
-  --muted: #A6ACCD;
-  --hairline: rgba(228, 240, 251, 0.14);
-  --hairline-soft: rgba(228, 240, 251, 0.08);
-  --accent: #5DE4C7;
-  --accent-press: #4AD3B6;
-  --accent-text: #48C9AE; /* darker mint for accent as TEXT — 4.6:1 on panel (WCAG AA) */
-  --on-accent: #0B1917;
-  --font-sans: 'Geist', system-ui, sans-serif;
-  --font-mono: 'Geist Mono', 'Space Mono', monospace;
+  --bg: #201B15;
+  --panel: #2A241C;
+  --panel-2: #3A3226;
+  --ink: #F5EDE0;
+  --body: #E7DCC8;
+  --muted: #C9BBA4;
+  --hairline: rgba(245, 237, 224, 0.16);
+  --hairline-soft: rgba(245, 237, 224, 0.09);
+  --accent: #E8A16B;
+  --accent-press: #D98F4E;
+  --accent-text: #E8A16B; /* copper accent as TEXT — 6.2:1 on ember ground (WCAG AA) */
+  --on-accent: #201B15;
+  --font-sans: 'Radio Canada Big', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Source Code Pro', 'Space Mono', monospace;
+}
+
+/* light mode (the toggle) — same roles, Paper Ledger values */
+html:not(.dark) {
+  --bg: #FAF6EF;
+  --panel: #F1EAE0;
+  --panel-2: #E6DCCC;
+  --ink: #221D17;
+  --body: #3B352C;
+  --muted: #6A6152;
+  --hairline: rgba(34, 29, 23, 0.18);
+  --hairline-soft: rgba(34, 29, 23, 0.10);
+  --accent: #A63D14;
+  --accent-press: #8F3210;
+  --accent-text: #963507; /* terracotta accent as TEXT — 6.9:1 on paper (WCAG AA) */
+  --on-accent: #FFF8F0;
   --wrap: min(100% - 2 * clamp(20px, 5.5vw, 80px), 1240px);
   --pad-y: clamp(88px, 11vw, 148px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -281,4 +301,10 @@ html.m-live .m-enter:focus-within { opacity: 1; transform: none; transition: non
 html.m-live [data-scroll="parallax"][data-move] .seam__window { will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
   html.m-live [data-scroll="parallax"][data-move] .seam__window { transform: none !important; }
+}
+
+/* ---------- Display serif application (Fraunces) ---------- */
+.h-hero, .h-section, .h-item, .statement, .note-row h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
 }

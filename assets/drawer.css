@@ -1,11 +1,11 @@
 /* drawer.css — right-side slide-in menu, Poimandres tokens, no framework deps */
 :root {
-  --dw-bg: #232735;
-  --dw-ink: #E4F0FB;
-  --dw-ink2: #A6ACCD;
-  --dw-line: #30364A;
-  --dw-accent: #5DE4C7;
-  --dw-on: #0B1917;
+  --dw-bg: #2A241C;
+  --dw-ink: #F5EDE0;
+  --dw-ink2: #C9BBA4;
+  --dw-line: #3E362A;
+  --dw-accent: #E8A16B;
+  --dw-on: #201B15;
 }
 
 /* trigger button — works in both the stitch header and the blog nav-site header */
@@ -13,7 +13,7 @@
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
   width: 44px; height: 44px; border-radius: 999px;
   background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16);
-  cursor: pointer; flex-shrink: 0; color: #E4F0FB; padding: 0;
+  cursor: pointer; flex-shrink: 0; color: #F5EDE0; padding: 0;
 }
 .blog-shell .burger-btn, .nav-site .burger-btn { background: rgba(255,255,255,.06); }
 .burger-btn .bar { display: block; width: 18px; height: 2px; background: currentColor; margin: 2.5px 0; border-radius: 2px; }
