@@ -1,46 +1,46 @@
-/* site.css — Paper Ledger / Ember Ink design system.
-   Two warm modes, one brand: default Ember Ink (warm charcoal ground, cream
-   ink, copper accent); html:not(.dark) flips the same roles to Paper Ledger
-   (warm paper ground, ink text, terracotta accent). Fraunces display serif +
-   Radio Canada Big body + Source Code Pro mono, weights 400/500/600 only.
-   No lifts, no glow, no loops. Motion: one entrance, quiet reveals, colour/fill
-   hovers. Accent-as-text pairs pass WCAG AA (>=4.5:1) on both grounds. */
+/* site.css — Obsidian Studio skin for the blog post chrome (post pages,
+   drawer, shared article styles). Marketing pages are self-contained
+   (Tailwind + inline design CSS); this file serves the post pages only.
+   Default: Obsidian light (mint-tinted editorial ground, emerald accent);
+   html.dark flips the same roles to Obsidian dark. Post pages render light.
+   Mona Sans display + Plus Jakarta Sans body + JetBrains Mono mono.
+   Same var names as before — post pages keep their class names. */
 
 :root {
-  --bg: #201B15;
-  --panel: #2A241C;
-  --panel-2: #3A3226;
-  --ink: #F5EDE0;
-  --body: #E7DCC8;
-  --muted: #C9BBA4;
-  --hairline: rgba(245, 237, 224, 0.16);
-  --hairline-soft: rgba(245, 237, 224, 0.09);
-  --accent: #E8A16B;
-  --accent-press: #D98F4E;
-  --accent-text: #E8A16B; /* copper accent as TEXT — 6.2:1 on ember ground (WCAG AA) */
-  --on-accent: #201B15;
-  --font-sans: 'Radio Canada Big', system-ui, sans-serif;
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-mono: 'Source Code Pro', 'Space Mono', monospace;
-}
-
-/* light mode (the toggle) — same roles, Paper Ledger values */
-html:not(.dark) {
-  --bg: #FAF6EF;
-  --panel: #F1EAE0;
-  --panel-2: #E6DCCC;
-  --ink: #221D17;
-  --body: #3B352C;
-  --muted: #6A6152;
-  --hairline: rgba(34, 29, 23, 0.18);
-  --hairline-soft: rgba(34, 29, 23, 0.10);
-  --accent: #A63D14;
-  --accent-press: #8F3210;
-  --accent-text: #963507; /* terracotta accent as TEXT — 6.9:1 on paper (WCAG AA) */
-  --on-accent: #FFF8F0;
+  --bg: #F4FCF0;
+  --panel: #EFF6EA;
+  --panel-2: #E9F0E5;
+  --ink: #171D17;
+  --body: #2E3230;
+  --muted: #5A605D;
+  --hairline: rgba(23, 29, 23, 0.18);
+  --hairline-soft: rgba(23, 29, 23, 0.10);
+  --accent: #006B2C;
+  --accent-press: #005623;
+  --accent-text: #006B2C; /* emerald accent as TEXT — 6.4:1 on ground (WCAG AA) */
+  --on-accent: #FFFFFF;
   --wrap: min(100% - 2 * clamp(20px, 5.5vw, 80px), 1240px);
   --pad-y: clamp(88px, 11vw, 148px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Mona Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Source Code Pro', monospace;
+}
+
+/* dark mode (the toggle on marketing pages) — same roles, Obsidian dark */
+html.dark {
+  --bg: #0B0B0D;
+  --panel: #131316;
+  --panel-2: #18181C;
+  --ink: #E8E8EC;
+  --body: #C4C8D0;
+  --muted: #8B919E;
+  --hairline: rgba(232, 232, 236, 0.16);
+  --hairline-soft: rgba(232, 232, 236, 0.09);
+  --accent: #62DF7E;
+  --accent-press: #3FC95F;
+  --accent-text: #62DF7E; /* mint accent as TEXT — 11.6:1 on obsidian (WCAG AA) */
+  --on-accent: #003914;
 }
 
 * { box-sizing: border-box; }
@@ -270,17 +270,21 @@ html.m-live .m-enter:focus-within { opacity: 1; transform: none; transition: non
 .btn-hud-secondary:hover { border-color: var(--accent); color: var(--accent-text); transform: none; }
 .status-dot { animation: none !important; box-shadow: none !important; }
 
-/* font utility classes now ride Geist */
-.font-display { font-family: var(--font-sans) !important; letter-spacing: -0.014em; }
+/* font utility classes ride the Obsidian triad */
+.font-display { font-family: var(--font-display) !important; letter-spacing: -0.014em; }
 .font-mono { font-family: var(--font-mono) !important; }
 
 /* ---------- Article (post pages) ---------- */
-.article-body h2, .article-body h3 { font-family: var(--font-sans) !important; }
-.article-body h2 { font-weight: 500 !important; }
+/* posts: clear the fixed 64px nav on small screens (py-12 breadcrumb clipped under it) */
+@media (max-width: 640px) {
+  main > article[class] { padding-top: 84px !important; }
+}
+.article-body h2, .article-body h3 { font-family: var(--font-display) !important; }
+.article-body h2 { font-weight: 600 !important; }
 .article-body h2::before { content: none !important; }
-.article-body h3 { font-weight: 500 !important; }
+.article-body h3 { font-weight: 600 !important; }
 .article-body blockquote { border-left: 2px solid var(--accent); }
-.article-body strong { font-weight: 500; }
+.article-body strong { font-weight: 600; }
 
 /* shiki code blocks: language tag stays functional, restyled quiet */
 .article-body pre.shiki { position: relative; border-radius: 12px; }
@@ -303,7 +307,7 @@ html.m-live [data-scroll="parallax"][data-move] .seam__window { will-change: tra
   html.m-live [data-scroll="parallax"][data-move] .seam__window { transform: none !important; }
 }
 
-/* ---------- Display serif application (Fraunces) ---------- */
+/* ---------- Display face application (Mona Sans) ---------- */
 .h-hero, .h-section, .h-item, .statement, .note-row h3 {
   font-family: var(--font-display);
   font-weight: 600;

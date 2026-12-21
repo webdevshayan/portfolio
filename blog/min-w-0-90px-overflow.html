@@ -8,7 +8,7 @@
 <meta name="description" content="A 28-combination viewport audit found a 90px horizontal overflow on one storefront page at one width. The whole fix was one Tailwind class. The story, with the numbers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Radio+Canada+Big:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -29,9 +29,9 @@
           'on-accent': 'var(--on-accent)',
         },
         fontFamily: {
-          display: ['"Fraunces"', 'Georgia', 'serif'],
-          sans: ['"Radio Canada Big"', 'system-ui', 'sans-serif'],
-          mono: ['"Geist Mono"', '"Space Mono"', 'monospace'],
+          display: ['"Mona Sans"', 'Georgia', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', '"JetBrains Mono"', 'monospace'],
         }
       }
     }
@@ -39,24 +39,20 @@
 </script>
 <style>
 
-  :root {
-    --bg: #201B15;
-    --surface: var(--panel);
+  :root { --surface: var(--panel);
     --surface-2: var(--panel-2);
     
     
     --line: var(--hairline-soft);
     --line-2: var(--hairline);
-    --accent: #E8A16B;
     --accent-btn: var(--accent);
     --accent-hover: var(--accent-press);
-    --on-accent: #201B15;
   }
   * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   html, body { background: var(--bg); color: var(--ink); }
-  body { font-family: 'Radio Canada Big', system-ui, sans-serif; overflow-x: hidden; }
-  .font-display { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.025em; }
-  .font-mono { font-family: 'Space Mono', monospace; font-feature-settings: "tnum"; }
+  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: hidden; }
+  .font-display { font-family: 'Mona Sans', Georgia, serif; letter-spacing: -0.025em; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; font-feature-settings: "tnum"; }
   ::selection { background: var(--accent-btn); color: var(--on-accent); }
 
   /* Subtle tactical scanlines */
@@ -141,19 +137,19 @@
   /* Article body typography */
   .article-body { font-size: 1rem; line-height: 1.75; }
   .article-body p { margin-bottom: 1.25rem; color: var(--body); overflow-wrap: break-word; }
-  .article-body h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; color: var(--ink); margin: 2.5rem 0 1rem; }
-  .article-body h2::before { content: '// '; color: var(--accent-text); font-family: 'Space Mono', monospace; font-size: 0.85rem; }
-  .article-body h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--ink); margin: 2rem 0 0.75rem; }
+  .article-body h2 { font-family: 'Mona Sans', Georgia, serif; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; color: var(--ink); margin: 2.5rem 0 1rem; }
+  .article-body h2::before { content: '// '; color: var(--accent-text); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+  .article-body h3 { font-family: 'Mona Sans', Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--ink); margin: 2rem 0 0.75rem; }
   .article-body a { color: var(--accent-text); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; overflow-wrap: anywhere; }
   .article-body a:hover { text-decoration-color: var(--accent-text); color: var(--accent-press); }
-  .article-body code { font-family: 'Geist Mono', 'Space Mono', monospace; font-size: 0.82em; background: #3A3226; border: 1px solid #3E362A; padding: 0.15em 0.4em; color: var(--ink); word-break: break-word; }
-  .article-body pre { background: #201B15; border: 1px solid #3E362A; padding: 1rem 1.25rem; overflow-x: auto; margin: 0 0 1.5rem; line-height: 1.6; }
+  .article-body code { font-family: 'JetBrains Mono', 'JetBrains Mono', monospace; font-size: 0.82em; background: var(--panel-2); border: 1px solid var(--hairline); padding: 0.15em 0.4em; color: var(--ink); word-break: break-word; }
+  .article-body pre { background: var(--panel-2); border: 1px solid var(--hairline); padding: 1rem 1.25rem; overflow-x: auto; margin: 0 0 1.5rem; line-height: 1.6; }
   .article-body pre code { background: transparent; border: 0; padding: 0; font-size: 0.82rem; color: var(--body); white-space: pre; word-break: normal; overflow-wrap: normal; }
   .article-body ul, .article-body ol { margin: 0 0 1.25rem 1.25rem; color: var(--body); }
   .article-body ul { list-style: square; }
   .article-body ul li::marker { color: var(--accent-text); }
   .article-body ol { list-style: decimal; }
-  .article-body ol li::marker { color: var(--accent-text); font-family: 'Space Mono', monospace; font-size: 0.85em; }
+  .article-body ol li::marker { color: var(--accent-text); font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
   .article-body li { margin-bottom: 0.5rem; }
   .article-body strong { color: var(--ink); font-weight: 600; }
   .article-body blockquote { border-left: 2px solid var(--accent); padding-left: 1rem; color: var(--muted); font-style: italic; margin: 0 0 1.5rem; }
@@ -161,13 +157,11 @@
   .article-body img { max-width: 100%; height: auto; }
 
 
-  /* Geist Mono, self-hosted for code. (c) Vercel, SIL OFL 1.1 (fonts/OFL-GeistMono.txt) */
-  @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/geist-mono-400.woff2') format('woff2'); }
-</style>
+  </style>
 <link rel="canonical" href="https://webdevshayan.vercel.app/blog/min-w-0-90px-overflow">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="Shayan Ali">
-<meta name="theme-color" content="#201B15">
+<meta name="theme-color" content="#F4FCF0">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="min-w-0 and the 90px overflow dev mode never showed">
@@ -175,7 +169,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://webdevshayan.vercel.app/blog/min-w-0-90px-overflow">
 <meta property="og:site_name" content="Shayan Ali">
-<meta property="og:image" content="https://webdevshayan.vercel.app/og.png">
+<meta property="og:image" content="https://webdevshayan.vercel.app/og-light.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
@@ -186,8 +180,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="min-w-0 and the 90px overflow dev mode never showed">
 <meta name="twitter:description" content="A 28-combination viewport audit found a 90px horizontal overflow on one storefront page at one width. The whole fix was one Tailwind class. The story, with the numbers.">
-<meta name="twitter:image" content="https://webdevshayan.vercel.app/og.png">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "min-w-0 and the 90px overflow dev mode never showed", "description": "A 28-combination viewport audit found a 90px horizontal overflow on one storefront page at one width. The whole fix was one Tailwind class. The story, with the numbers.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "en", "author": {"@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app"}, "publisher": {"@type": "Person", "name": "Shayan Ali"}, "mainEntityOfPage": "https://webdevshayan.vercel.app/blog/min-w-0-90px-overflow", "image": "https://webdevshayan.vercel.app/og.png", "keywords": ["css", "responsive", "tailwind"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdevshayan.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://webdevshayan.vercel.app/blog"}, {"@type": "ListItem", "position": 3, "name": "min-w-0 and the 90px overflow dev mode never showed", "item": "https://webdevshayan.vercel.app/blog/min-w-0-90px-overflow"}]}]</script>
+<meta name="twitter:image" content="https://webdevshayan.vercel.app/og-light.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app", "jobTitle": "Full-stack developer and Claude Code specialist", "description": "Shayan Ali builds AI-native web applications and runs a multi-agent coding fleet that ships review-gated, measured code.", "email": "mailto:webdevshayan@gmail.com", "sameAs": ["https://github.com/webdevshayan"], "knowsAbout": ["TypeScript", "React", "Next.js", "Go", "Claude Code", "AI agents", "CI/CD"]}, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "min-w-0 and the 90px overflow dev mode never showed", "description": "A 28-combination viewport audit found a 90px horizontal overflow on one storefront page at one width. The whole fix was one Tailwind class. The story, with the numbers.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "en", "author": {"@type": "Person", "name": "Shayan Ali", "url": "https://webdevshayan.vercel.app"}, "publisher": {"@type": "Person", "name": "Shayan Ali"}, "mainEntityOfPage": "https://webdevshayan.vercel.app/blog/min-w-0-90px-overflow", "image": "https://webdevshayan.vercel.app/og-light.jpg", "keywords": ["css", "responsive", "tailwind"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdevshayan.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://webdevshayan.vercel.app/blog"}, {"@type": "ListItem", "position": 3, "name": "min-w-0 and the 90px overflow dev mode never showed", "item": "https://webdevshayan.vercel.app/blog/min-w-0-90px-overflow"}]}]</script>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/drawer.css">
 </head>
