@@ -1,27 +1,27 @@
-/* drawer.css — right-side slide-in menu, Poimandres tokens, no framework deps */
+/* drawer.css — right-side slide-in menu, Obsidian Studio tokens, no framework deps */
 :root {
-  --dw-bg: #2A241C;
-  --dw-ink: #F5EDE0;
-  --dw-ink2: #C9BBA4;
-  --dw-line: #3E362A;
-  --dw-accent: #E8A16B;
-  --dw-on: #201B15;
+  --dw-bg: #EFF6EA;
+  --dw-ink: #171D17;
+  --dw-ink2: #5A605D;
+  --dw-line: #D9E6D5;
+  --dw-accent: #006B2C;
+  --dw-on: #FFFFFF;
 }
 
 /* trigger button — works in both the stitch header and the blog nav-site header */
 .burger-btn {
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
   width: 44px; height: 44px; border-radius: 999px;
-  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16);
-  cursor: pointer; flex-shrink: 0; color: #F5EDE0; padding: 0;
+  background: rgba(23,29,23,.08); border: 1px solid rgba(23,29,23,.16);
+  cursor: pointer; flex-shrink: 0; color: #171D17; padding: 0;
 }
-.blog-shell .burger-btn, .nav-site .burger-btn { background: rgba(255,255,255,.06); }
+.blog-shell .burger-btn, .nav-site .burger-btn { background: rgba(23,29,23,.06); }
 .burger-btn .bar { display: block; width: 18px; height: 2px; background: currentColor; margin: 2.5px 0; border-radius: 2px; }
 .burger-btn:focus-visible { outline: 2px solid var(--dw-accent); outline-offset: 2px; }
 
 .drawer-overlay {
   position: fixed; inset: 0; z-index: 60;
-  background: rgba(6,9,18,.62); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  background: rgba(11,11,13,.55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
   opacity: 0; pointer-events: none; transition: opacity .28s ease;
 }
 .drawer-overlay.open { opacity: 1; pointer-events: auto; }
@@ -30,7 +30,7 @@
   position: fixed; top: 0; right: 0; z-index: 70;
   height: 100dvh; width: min(86vw, 380px);
   background: var(--dw-bg); border-left: 1px solid var(--dw-line);
-  box-shadow: -18px 0 48px rgba(5,8,16,.45);
+  box-shadow: -18px 0 48px rgba(11,11,13,.28);
   display: flex; flex-direction: column;
   padding: max(18px, env(safe-area-inset-top)) 22px max(20px, env(safe-area-inset-bottom)) 22px;
   transform: translateX(103%); visibility: hidden;
@@ -40,7 +40,7 @@
 
 .drawer__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .drawer__title {
-  font-family: 'Geist Mono', 'Source Code Pro', monospace; font-size: 13px; font-weight: 600;
+  font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600;
   letter-spacing: .14em; text-transform: uppercase; color: var(--dw-ink2);
 }
 .drawer__close {
@@ -55,7 +55,7 @@
 .drawer__nav a {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-height: 56px; padding: 14px 4px;
-  font-family: 'Radio Canada Big', 'Geist', sans-serif; font-size: clamp(1.45rem, 5.5vw, 1.9rem);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.45rem, 5.5vw, 1.9rem);
   font-weight: 600; line-height: 1.15; color: var(--dw-ink); text-decoration: none;
   border-bottom: 1px solid var(--dw-line);
 }
@@ -67,10 +67,10 @@
 .drawer__cta {
   margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 56px; border-radius: 999px; background: var(--dw-accent); color: var(--dw-on);
-  font-family: 'Radio Canada Big', 'Geist', sans-serif; font-size: 1.15rem; font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 600;
   text-decoration: none;
 }
-.drawer__cta:hover { filter: brightness(1.06); }
+.drawer__cta:hover { filter: brightness(1.08); }
 .drawer__cta:focus-visible { outline: 2px solid var(--dw-ink); outline-offset: 3px; }
 
 html.drawer-lock, html.drawer-lock body { overflow: hidden; }
