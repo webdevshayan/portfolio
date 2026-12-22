@@ -31,3 +31,4 @@
 - Turnaround: landing pages in 2–3 days; website systems in 5–7 days.
 - Ownership: clients keep full code, repo, and domain ownership.
 - Hosting: Vercel free tier ($0/month); custom domains at cost.
+- Icons: inline SVGs from the PikaIcons free set (icon.pikaicons.com, MIT license) on every page; no icon font, no external icon requests.

@@ -150,8 +150,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>/* Shared Responsive Hardening: Ultrawide -> Desktop -> Tablet -> Mobile -> Micro Phone (<=319px) -> Smartwatch (<=239px) & Short-Height (<=540px) */
+  <style>
+  /* PikaIcons inline SVG sizing (replaces Material Symbols font glyphs) */
+  svg.pika-icon{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-0.125em;overflow:visible}
+/* Shared Responsive Hardening: Ultrawide -> Desktop -> Tablet -> Mobile -> Micro Phone (<=319px) -> Smartwatch (<=239px) & Short-Height (<=540px) */
 
 html,
 body {
@@ -771,12 +773,12 @@ details summary::-webkit-details-marker {
   display: none;
 }
 
-details summary .material-symbols-outlined {
+details summary .pika-icon {
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-details > summary[aria-expanded="true"] .material-symbols-outlined,
-details[open] > summary .material-symbols-outlined {
+details > summary[aria-expanded="true"] .pika-icon,
+details[open] > summary .pika-icon {
   transform: rotate(180deg);
 }
 
@@ -1126,7 +1128,7 @@ html.dark section[class*="bg-dark-primary"] h2 {
   color: #FFFFFF;
 }
 
-.footer-studio .footer-pill:not([class*="bg-light-primary"]) .material-symbols-outlined {
+.footer-studio .footer-pill:not([class*="bg-light-primary"]) .pika-icon {
   color: #9AA39E;
 }
 
@@ -1243,11 +1245,11 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
-details > summary .material-symbols-outlined {
+details > summary .pika-icon {
   transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-details[open] > summary .material-symbols-outlined {
+details[open] > summary .pika-icon {
   transform: rotate(180deg);
 }
 
@@ -1697,14 +1699,14 @@ html:has(#theme-toggle-cb:checked) .est-wire-card {
   .footer-aura { animation: none; }
   .footer-pill:hover { transform: none; }
   details::details-content { transition: none; }
-  details > summary .material-symbols-outlined { transition: none; }
+  details > summary .pika-icon { transition: none; }
   .studio-choice-card,
   .studio-input-group,
   .est-seg-tab { transition: none; transform: none; }
 }
 
 /* Block-sized icons: never squish or overlap when adjacent text wraps */
-.material-symbols-outlined {
+.pika-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2039,7 +2041,7 @@ pre.code-wrap,
     }
   </style>
   <style>
-    .material-symbols-outlined {
+    .pika-icon {
       display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
       box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
     }
@@ -2098,14 +2100,14 @@ pre.code-wrap,
 
       <div class="justify-self-end flex items-center gap-2.5">
         <label for="theme-toggle-cb" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle light and dark mode" class="cursor-pointer inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 backdrop-blur-sm text-[#F7FFF2] hover:bg-white/20 transition-colors duration-state-change">
-          <span class="theme-icon-dark material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
-          <span class="theme-icon-light material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="theme-icon-dark text-title-md pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 11.966c-1.425 2.259-4.086 3.416-6.71 2.918-2.624-.498-4.676-2.551-5.173-5.174-.498-2.624.659-5.285 2.918-6.71H12c-4.971 0-9 4.029-9 9 0 4.971 4.029 9 9 9 4.971 0 9-4.029 9-9z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="theme-icon-light text-title-md pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 23v-1m-7.778-2.222.707-.707M1 12h1m2.222-7.778.707.707M12 2V1m7.071 3.929.707-.707M22 12h1m-3.929 7.071.707.707M18 12c0 3.314-2.686 6-6 6-3.314 0-6-2.686-6-6c0-3.314 2.686-6 6-6 3.314 0 6 2.686 6 6Z"/></svg>
         </label>
         <a href="/quote" class="inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full bg-dark-primary text-dark-on-primary font-body text-label-lg hover:bg-[#7CEB94] transition-colors duration-state-change whitespace-nowrap">
           <span>Get a quote</span>
         </a>
         <label for="nav-drawer-cb" id="nav-drawer-open" role="button" tabindex="0" aria-label="Open navigation menu" class="cursor-pointer md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/15 backdrop-blur-sm text-[#F7FFF2] hover:bg-white/25 transition-colors">
-          <span class="material-symbols-outlined text-[22px] leading-none" aria-hidden="true">menu</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[22px] leading-none pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h16M4 18h16M4 6h16"/></svg>
         </label>
       </div>
     </div>
@@ -2119,37 +2121,37 @@ pre.code-wrap,
       <div class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
         <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">QUICK NAVIGATION</span>
         <label for="nav-drawer-cb" id="nav-drawer-close" role="button" tabindex="0" aria-label="Close navigation menu" class="cursor-pointer inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container transition-colors">
-          <span class="material-symbols-outlined text-[22px] leading-none" aria-hidden="true">close</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[22px] leading-none pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 18 6-6m0 0 6-6m-6 6L6 6m6 6 6 6"/></svg>
         </label>
       </div>
       <nav aria-label="Mobile page links" class="flex flex-col gap-2">
         <a href="/" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Home</span>
-          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
         </a>
         <a href="/capabilities" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Capabilities</span>
-          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
         </a>
         <a href="/process" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Process</span>
-          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
         </a>
         <a href="/work" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Work</span>
-          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
         </a>
         <a href="/blog" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Blog</span>
-          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
         </a>
         <a href="/packages" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Packages</span>
-          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
         </a>
         <a href="/faq" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Answers</span>
-          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
         </a>
       </nav>
     </div>
@@ -2157,15 +2159,15 @@ pre.code-wrap,
     <div class="pt-5 mt-5 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-2.5">
       <a href="/quote" class="w-full min-h-[52px] px-5 py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2">
         <span>Get a quote in 4 hours</span>
-        <span class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">arrow_forward</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[18px] leading-none pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
       </a>
       <div class="grid grid-cols-2 gap-2">
         <a href="mailto:webdevshayan@gmail.com?subject=Project%20Scope%20%E2%80%94%20Shayan%20Ali" class="min-h-[46px] px-3 py-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5">
-          <span class="material-symbols-outlined text-[16px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">mail</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[16px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.803 7.762-5.508 3.505c-1.557.99-2.335 1.486-3.171 1.678c-.74.171-1.508.171-2.248 0c-.836-.192-1.614-.688-3.171-1.678L2.197 7.762m19.606 0C22 8.722 22 10.006 22 12c0 2.8 0 4.2-.545 5.27c-.479.941-1.244 1.706-2.185 2.185C18.2 20 16.8 20 14 20h-4c-2.8 0-4.2 0-5.27-.545c-.941-.479-1.706-1.244-2.185-2.185C2 16.2 2 14.8 2 12c0-1.994 0-3.278.197-4.238m19.606 0c-.068-.358-.185-.705-.348-1.032c-.479-.941-1.244-1.706-2.185-2.185C18.2 4 16.8 4 14 4h-4c-2.8 0-4.2 0-5.27.545c-.941.479-1.706 1.244-2.185 2.185c-.163.327-.28.674-.348 1.032"/></svg>
           <span>Email</span>
         </a>
         <a href="https://instagram.com/webdevshayan" target="_blank" rel="noopener noreferrer" class="min-h-[46px] px-3 py-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5">
-          <span class="material-symbols-outlined text-[16px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chat</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[16px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8m-8 4h4m9-2c0 2.609-1.132 5.09-3.103 6.799-1.971 1.71-4.586 2.48-7.169 2.111c-1.203-.17-1.805-.255-1.964-.267-.257-.02-.165-.016-.423-.014-.159 0-.34.014-.702.04l-2.153.153c-.857.062-1.286.092-1.607-.06c-.281-.133-.508-.36-.641-.641c-.152-.32-.122-.75-.06-1.607l.153-2.153c.026-.362.04-.543.04-.702.002-.258.006-.166-.014-.423-.012-.159-.098-.76-.268-1.964c-.472-3.332.954-6.65 3.698-8.599 2.743-1.949 6.345-2.205 9.337-.663 2.991 1.542 4.872 4.624 4.876 7.99Z"/></svg>
           <span>Instagram</span>
         </a>
       </div>
@@ -2204,14 +2206,14 @@ pre.code-wrap,
           </div>
           <div class="h-px bg-light-outline-variant/40 dark:bg-dark-outline-variant/40"></div>
           <ul class="flex flex-col gap-2.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
-            <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>Custom copy, mobile-first layout &amp; fast CTA flow</span></li>
-            <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>95+ Core Web Vitals, SEO &amp; AI search schema</span></li>
-            <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>Free Vercel hosting ($0/mo) + 100% code ownership</span></li>
+            <li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5 pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8.5 12.513 2.341 2.338c1.127-1.969 2.686-3.657 4.559-4.936l.101-.069M21.15 12c0 5.053-4.097 9.15-9.15 9.15-5.053 0-9.15-4.097-9.15-9.15c0-5.053 4.097-9.15 9.15-9.15 5.053 0 9.15 4.097 9.15 9.15Z"/></svg><span>Custom copy, mobile-first layout &amp; fast CTA flow</span></li>
+            <li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5 pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8.5 12.513 2.341 2.338c1.127-1.969 2.686-3.657 4.559-4.936l.101-.069M21.15 12c0 5.053-4.097 9.15-9.15 9.15-5.053 0-9.15-4.097-9.15-9.15c0-5.053 4.097-9.15 9.15-9.15 5.053 0 9.15 4.097 9.15 9.15Z"/></svg><span>95+ Core Web Vitals, SEO &amp; AI search schema</span></li>
+            <li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5 pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8.5 12.513 2.341 2.338c1.127-1.969 2.686-3.657 4.559-4.936l.101-.069M21.15 12c0 5.053-4.097 9.15-9.15 9.15-5.053 0-9.15-4.097-9.15-9.15c0-5.053 4.097-9.15 9.15-9.15 5.053 0 9.15 4.097 9.15 9.15Z"/></svg><span>Free Vercel hosting ($0/mo) + 100% code ownership</span></li>
           </ul>
         </div>
         <a href="/quote" class="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-colors whitespace-nowrap">
           <span>Scope landing page</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-title-md pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
         </a>
       </article>
 
@@ -2230,14 +2232,14 @@ pre.code-wrap,
           </div>
           <div class="h-px bg-light-outline-variant/40 dark:bg-dark-outline-variant/40"></div>
           <ul class="flex flex-col gap-2.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
-            <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>Multi-page architecture, services, work &amp; FAQ</span></li>
-            <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>AI-accelerated delivery + full dark/light design system</span></li>
-            <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>30-day post-launch support &amp; 100% ownership</span></li>
+            <li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5 pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8.5 12.513 2.341 2.338c1.127-1.969 2.686-3.657 4.559-4.936l.101-.069M21.15 12c0 5.053-4.097 9.15-9.15 9.15-5.053 0-9.15-4.097-9.15-9.15c0-5.053 4.097-9.15 9.15-9.15 5.053 0 9.15 4.097 9.15 9.15Z"/></svg><span>Multi-page architecture, services, work &amp; FAQ</span></li>
+            <li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5 pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8.5 12.513 2.341 2.338c1.127-1.969 2.686-3.657 4.559-4.936l.101-.069M21.15 12c0 5.053-4.097 9.15-9.15 9.15-5.053 0-9.15-4.097-9.15-9.15c0-5.053 4.097-9.15 9.15-9.15 5.053 0 9.15 4.097 9.15 9.15Z"/></svg><span>AI-accelerated delivery + full dark/light design system</span></li>
+            <li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5 pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8.5 12.513 2.341 2.338c1.127-1.969 2.686-3.657 4.559-4.936l.101-.069M21.15 12c0 5.053-4.097 9.15-9.15 9.15-5.053 0-9.15-4.097-9.15-9.15c0-5.053 4.097-9.15 9.15-9.15 5.053 0 9.15 4.097 9.15 9.15Z"/></svg><span>30-day post-launch support &amp; 100% ownership</span></li>
           </ul>
         </div>
         <a href="/quote" class="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors whitespace-nowrap">
           <span>Scope website system</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-title-md pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
         </a>
       </article>
 
@@ -2256,14 +2258,14 @@ pre.code-wrap,
           </div>
           <div class="h-px bg-light-outline-variant/40 dark:bg-dark-outline-variant/40"></div>
           <ul class="flex flex-col gap-2.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
-            <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>Google AI Overview &amp; ChatGPT readiness</span></li>
-            <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>JSON-LD schema, llms.txt &amp; answer pages</span></li>
-            <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>No long contracts—pause any month</span></li>
+            <li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5 pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8.5 12.513 2.341 2.338c1.127-1.969 2.686-3.657 4.559-4.936l.101-.069M21.15 12c0 5.053-4.097 9.15-9.15 9.15-5.053 0-9.15-4.097-9.15-9.15c0-5.053 4.097-9.15 9.15-9.15 5.053 0 9.15 4.097 9.15 9.15Z"/></svg><span>Google AI Overview &amp; ChatGPT readiness</span></li>
+            <li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5 pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8.5 12.513 2.341 2.338c1.127-1.969 2.686-3.657 4.559-4.936l.101-.069M21.15 12c0 5.053-4.097 9.15-9.15 9.15-5.053 0-9.15-4.097-9.15-9.15c0-5.053 4.097-9.15 9.15-9.15 5.053 0 9.15 4.097 9.15 9.15Z"/></svg><span>JSON-LD schema, llms.txt &amp; answer pages</span></li>
+            <li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 mt-0.5 pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8.5 12.513 2.341 2.338c1.127-1.969 2.686-3.657 4.559-4.936l.101-.069M21.15 12c0 5.053-4.097 9.15-9.15 9.15-5.053 0-9.15-4.097-9.15-9.15c0-5.053 4.097-9.15 9.15-9.15 5.053 0 9.15 4.097 9.15 9.15Z"/></svg><span>No long contracts—pause any month</span></li>
           </ul>
         </div>
         <a href="/quote" class="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-colors whitespace-nowrap">
           <span>Discuss AEO plan</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-title-md pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
         </a>
       </article>
     </section>
@@ -2280,14 +2282,14 @@ pre.code-wrap,
           <div class="flex flex-wrap items-center gap-2.5">
             <a href="/quote" class="footer-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md hover:bg-light-primary-container dark:hover:bg-dark-primary-container">
               <span>Start a scope</span>
-              <span class="material-symbols-outlined text-[16px] leading-none" aria-hidden="true">arrow_forward</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[16px] leading-none pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3"/></svg>
             </a>
             <a href="mailto:webdevshayan@gmail.com?subject=Project%20Scope%20%E2%80%94%20Shayan%20Ali" class="footer-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface hover:border-light-outline dark:hover:border-dark-outline font-body text-label-md">
-              <span class="material-symbols-outlined text-[15px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">mail</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[15px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.803 7.762-5.508 3.505c-1.557.99-2.335 1.486-3.171 1.678c-.74.171-1.508.171-2.248 0c-.836-.192-1.614-.688-3.171-1.678L2.197 7.762m19.606 0C22 8.722 22 10.006 22 12c0 2.8 0 4.2-.545 5.27c-.479.941-1.244 1.706-2.185 2.185C18.2 20 16.8 20 14 20h-4c-2.8 0-4.2 0-5.27-.545c-.941-.479-1.706-1.244-2.185-2.185C2 16.2 2 14.8 2 12c0-1.994 0-3.278.197-4.238m19.606 0c-.068-.358-.185-.705-.348-1.032c-.479-.941-1.244-1.706-2.185-2.185C18.2 4 16.8 4 14 4h-4c-2.8 0-4.2 0-5.27.545c-.941.479-1.706 1.244-2.185 2.185c-.163.327-.28.674-.348 1.032"/></svg>
               <span>Email directly</span>
             </a>
             <a href="https://instagram.com/webdevshayan" target="_blank" rel="noopener noreferrer" class="footer-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface hover:border-light-outline dark:hover:border-dark-outline font-body text-label-md">
-              <span class="material-symbols-outlined text-[15px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chat</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[15px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8m-8 4h4m9-2c0 2.609-1.132 5.09-3.103 6.799-1.971 1.71-4.586 2.48-7.169 2.111c-1.203-.17-1.805-.255-1.964-.267-.257-.02-.165-.016-.423-.014-.159 0-.34.014-.702.04l-2.153.153c-.857.062-1.286.092-1.607-.06c-.281-.133-.508-.36-.641-.641c-.152-.32-.122-.75-.06-1.607l.153-2.153c.026-.362.04-.543.04-.702.002-.258.006-.166-.014-.423-.012-.159-.098-.76-.268-1.964c-.472-3.332.954-6.65 3.698-8.599 2.743-1.949 6.345-2.205 9.337-.663 2.991 1.542 4.872 4.624 4.876 7.99Z"/></svg>
               <span>Message on Instagram</span>
             </a>
           </div>
