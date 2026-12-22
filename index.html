@@ -844,14 +844,25 @@ html.dark [tabindex]:focus-visible {
 }
 
 @media (min-width: 320px) {
+  /* Field-group gap (label + input as one unit) — always wider than the
+     label→control gap used inside any single field or control group. */
   form#quote-form,
   form[action^="mailto:"] {
     gap: 1.75rem !important;
   }
 
+  /* Same 0.75rem label gap for EVERY control kind: text/email fields and
+     textareas (.studio-field), selects, radio groups (legend → choice
+     cards), checkbox rows, and the submit button row. Intra-group gaps
+     (card-to-card, pill-to-pill) stay tighter than this. */
   form#quote-form fieldset,
   form[action^="mailto:"] fieldset {
     gap: 0.75rem !important;
+  }
+
+  form#quote-form > button[type="submit"],
+  form[action^="mailto:"] > button[type="submit"] {
+    margin-top: 0;
   }
 }
 
