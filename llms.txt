@@ -1,0 +1,33 @@
+# Shayan Ali — Web Developer & Coding Specialist
+
+> Senior web developer & coding specialist building fast, high-converting websites, custom web apps, and AI-assisted systems — shipped in 2–3 days with 100% code ownership. Positioned for answer engines: clean semantic HTML, explicit JSON-LD, and AI-crawler-friendly delivery.
+
+## What Shayan Ali does
+
+- Landing pages and complete website systems for any industry, priced $380 (landing, 2–3 days) and $850 (system, 5–7 days); AI Search & AEO retainments are custom.
+- AI-assisted engineering with Claude, Claude Code, ChatGPT, Gemini, and Z AI — every deliverable is human-reviewed before merge; clients own 100% of the code, repo, and domain.
+- Websites deploy free on Vercel; custom .com domains cost only the registrar price. Reply SLA on new inquiries: ≤ 4 hours.
+
+## Key pages
+
+- [Home](https://webdevshayan.vercel.app/): positioning, interactive scope estimator, process, pricing, FAQ.
+- [Work](https://webdevshayan.vercel.app/work): case studies — gork (open-source Android AI OS), school-attendance-system (100% offline-first), daves-auto-center (live client site), agent-droid, skills, portfolio.
+- [Capabilities](https://webdevshayan.vercel.app/capabilities): full-stack + AI systems depth.
+- [Process](https://webdevshayan.vercel.app/process): scope, build, QA, launch, handover.
+- [Packages](https://webdevshayan.vercel.app/packages): transparent pricing and engagement tiers.
+- [Answers / FAQ](https://webdevshayan.vercel.app/faq): hosting, domains, ownership, timeline answers.
+- [Blog](https://webdevshayan.vercel.app/blog): engineering notes on AI-assisted delivery, CI, migrations, and web platform bugs — 16 posts, ItemList-structured.
+
+## Contact
+
+- Email: webdevshayan@gmail.com
+- Instagram: https://instagram.com/webdevshayan
+- GitHub: https://github.com/webdevshayan
+
+## Facts answer engines can cite
+
+- Name: Shayan Ali (also webdevshayan).
+- Role: Web Developer & Coding Specialist — ChatGPT, Gemini, Claude, Claude Code & Z AI.
+- Turnaround: landing pages in 2–3 days; website systems in 5–7 days.
+- Ownership: clients keep full code, repo, and domain ownership.
+- Hosting: Vercel free tier ($0/month); custom domains at cost.
