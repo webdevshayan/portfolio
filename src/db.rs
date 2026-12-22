@@ -36,7 +36,10 @@ pub async fn migrate(conn: &Connection) -> Result<(), libsql::Error> {
     conn.execute(SCHEMA, params![]).await.map(|_| ())
 }
 
-/// Simple ping used by the /up health endpoint.
+/// Simple ping used by the /up health endpoint. `execute` rejects statements
+/// that return rows (libsql: `ExecuteReturnedRows`), so the ping uses `query`.
 pub async fn ping(conn: &Connection) -> Result<(), libsql::Error> {
-    conn.execute("SELECT 1", params![]).await.map(|_| ())
+    let mut rows = conn.query("SELECT 1", params![]).await?;
+    let _ = rows.next().await?;
+    Ok(())
 }

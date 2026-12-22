@@ -30,6 +30,14 @@ jobs:
               with:
                   node-version: 24
 
+            # Vercel's Rust runtime cross-builds with `cargo zigbuild`
+            # (zig is the linker). The runner ships cargo but not the
+            # cargo-zigbuild subcommand, so install it plus zig first.
+            - name: Install cargo-zigbuild and zig
+              run: |
+                  pip3 install --quiet cargo-zigbuild ziglang
+                  rustup target add x86_64-unknown-linux-gnu
+
             - name: Install Vercel CLI
               run: npm install -g vercel@latest
 
@@ -38,6 +46,15 @@ jobs:
 
             - name: Build
               run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+            # Views are read from resources/views at runtime, so they must
+            # travel inside the function bundle. includeFiles in vercel.json
+            # requests this; this copy guarantees it lands in the prebuilt
+            # output regardless of builder support.
+            - name: Ship views into the function bundle
+              run: |
+                  mkdir -p .vercel/output/functions/index.func/resources
+                  cp -R resources/views .vercel/output/functions/index.func/resources/
 
             - name: Deploy to production
               run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

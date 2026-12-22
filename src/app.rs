@@ -1,0 +1,32 @@
+use laravel::foundation::ApplicationBuilder;
+use laravel::Application;
+
+use crate::routes;
+
+/// Application configuration, in the Laravel Rust convention: routes are
+/// registered in `src/routes`, handlers live in `src/http/handlers`, and the
+/// pages themselves are views under `resources/views`.
+///
+/// Neither route group below mounts sessions or encrypted cookies, so no
+/// `APP_KEY` and no session storage are required - the serverless runtime has
+/// no writable filesystem outside `/tmp`.
+pub fn configure() -> ApplicationBuilder {
+    Application::configure().with_routing(|routing, _| {
+        // Groupless routes: no session, no CSRF check, no prefix. The
+        // marketing pages, the blog, and the /up health check live here.
+        routing.routes(routes::web::routes);
+
+        // Stateless API routes, served under the /api prefix.
+        routing.api(routes::api::routes);
+    })
+}
+
+/// Build the application, as `app::create()`.
+///
+/// # Panics
+///
+/// Panics with the [`laravel::foundation::StartupError`] when the application
+/// can't be built, for example when required configuration is missing.
+pub fn create() -> Application {
+    configure().create()
+}

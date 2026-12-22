@@ -1,14 +1,12 @@
 // Blog engine. Posts live as .md / .mdx files in content/blog/ (embedded into
 // the binary at build time, so the function has no runtime filesystem
-// dependency). Markdown is rendered with comrak and poured into the exact
-// page shell the static posts used, so the UI is pixel-identical.
+// dependency). Markdown is rendered with comrak; the view data is assembled
+// here and the HTML shell lives in resources/views/posts/show.html.
 use comrak::{markdown_to_html, Options};
 use include_dir::{include_dir, Dir};
 use serde_json::json;
-use vercel_runtime::{Error, Response, ResponseBody};
 
 pub static BLOG: Dir = include_dir!("$CARGO_MANIFEST_DIR/content/blog");
-const TEMPLATE: &str = include_str!("../templates/post.html");
 const SITE: &str = "https://webdevshayan.vercel.app";
 
 #[derive(Debug, Clone)]
@@ -20,6 +18,25 @@ pub struct PostMeta {
     pub tags_line: Option<String>,
     pub prev: Option<(String, String)>,
     pub next: Option<(String, String)>,
+}
+
+/// Everything the `posts.show` view needs, with the trusted-HTML fields
+/// separated from the escaped text fields.
+#[derive(Debug, Clone)]
+pub struct RenderedPost {
+    pub slug: String,
+    /// Page title tag, e.g. `"... — Shayan Ali"`.
+    pub title_tag: String,
+    /// Plain post title, escaped: headings, og:title, twitter:title.
+    pub headline: String,
+    pub description: String,
+    pub date_iso: String,
+    pub date_line: String,
+    pub tags_line: String,
+    pub content: String,
+    pub nav: String,
+    pub article_tags: String,
+    pub json_ld: String,
 }
 
 pub fn valid_slug(slug: &str) -> bool {
@@ -175,9 +192,12 @@ fn json_ld(meta: &PostMeta, slug: &str) -> String {
     format!("[{},{},{}]", person, posting, crumbs)
 }
 
-/// Render a post by slug. Markdown -> HTML (GFM tables, strikethrough,
-/// autolinks) -> the shared post shell.
-pub fn render_post(slug: &str) -> Option<String> {
+/// Render a post by slug: strict frontmatter parse, GFM markdown (tables,
+/// strikethrough, autolinks), and the view data for `posts.show`.
+///
+/// Returns `None` for unknown slugs, malformed frontmatter, or anything that
+/// fails `valid_slug`, which the handler turns into a 404.
+pub fn render_post(slug: &str) -> Option<RenderedPost> {
     if !valid_slug(slug) {
         return None;
     }
@@ -193,44 +213,23 @@ pub fn render_post(slug: &str) -> Option<String> {
     opts.extension.autolink = true;
     let content = markdown_to_html(&body, &opts);
 
-    let html = TEMPLATE
-        .replace("{{TITLE_TAG}}", &format!("{} — Shayan Ali", esc(&meta.title)))
-        .replace("{{DESCRIPTION}}", &esc(&meta.description))
-        .replace("{{HEADLINE}}", &esc(&meta.title))
-        .replace("{{SLUG}}", slug)
-        .replace("{{DATE_ISO}}", &meta.date)
-        .replace("{{ARTICLE_TAGS}}", &article_tags(&meta.tags))
-        .replace("{{JSON_LD}}", &json_ld(&meta, slug))
-        .replace(
-            "{{DATE_LINE}}",
-            &format!("{} · Shayan Ali", esc(&date_human(&meta.date))),
-        )
-        .replace(
-            "{{TAGS_LINE}}",
-            &esc(
-                meta.tags_line
-                    .as_deref()
-                    .unwrap_or(&meta.tags.join(" · ")),
-            ),
-        )
-        .replace("{{POST_NAV}}", &post_nav(&meta))
-        // content last: it is the only value that could theoretically
-        // contain another placeholder-looking token
-        .replace("{{CONTENT}}", &content);
-    Some(html)
-}
-
-pub fn handle(slug: Option<&str>) -> Result<Response<ResponseBody>, Error> {
-    match slug.and_then(render_post) {
-        Some(html) => Ok(Response::builder()
-            .status(200u16)
-            .header("Content-Type", "text/html; charset=utf-8")
-            .body(ResponseBody::from(html))?),
-        None => Ok(Response::builder()
-            .status(404u16)
-            .header("Content-Type", "text/plain; charset=utf-8")
-            .body(ResponseBody::from("Not found"))?),
-    }
+    Some(RenderedPost {
+        slug: slug.to_string(),
+        title_tag: format!("{} — Shayan Ali", esc(&meta.title)),
+        headline: esc(&meta.title),
+        description: esc(&meta.description),
+        date_iso: meta.date.clone(),
+        date_line: format!("{} · Shayan Ali", esc(&date_human(&meta.date))),
+        tags_line: esc(
+            meta.tags_line
+                .as_deref()
+                .unwrap_or(&meta.tags.join(" · ")),
+        ),
+        content,
+        nav: post_nav(&meta),
+        article_tags: article_tags(&meta.tags),
+        json_ld: json_ld(&meta, slug),
+    })
 }
 
 #[cfg(test)]
@@ -239,16 +238,17 @@ mod tests {
 
     #[test]
     fn renders_laravel_post_end_to_end() {
-        let html = render_post("laravel-rust-monolith-compiler").expect("renders");
-        assert!(html.contains("Laravel Rust: the monolith just got a compiler"));
-        assert!(html.contains("<h2>What the compiler actually buys you</h2>"));
-        assert!(html.contains("<code>Post::votes.gt(100)</code>"));
-        assert!(html.contains("/blog/bun-audit-red-herring"));
-        assert!(html.contains("/blog/cap-per-request-llm-fanout"));
-        assert!(html.contains("datePublished"));
-        assert!(html.contains("December 9, 2026 · Shayan Ali"));
-        assert!(html.contains("rust · laravel · frameworks · backend"));
-        assert!(!html.contains("{{"), "no placeholder may survive");
+        let post = render_post("laravel-rust-monolith-compiler").expect("renders");
+        assert!(post.title_tag.contains("Laravel Rust: the monolith just got a compiler"));
+        assert!(post.title_tag.ends_with("— Shayan Ali"));
+        assert!(post.content.contains("<h2>What the compiler actually buys you</h2>"));
+        assert!(post.content.contains("<code>Post::votes.gt(100)</code>"));
+        assert!(post.nav.contains("/blog/bun-audit-red-herring"));
+        assert!(post.nav.contains("/blog/cap-per-request-llm-fanout"));
+        assert!(post.json_ld.contains("datePublished"));
+        assert!(post.date_line.contains("December 9, 2026 · Shayan Ali"));
+        assert!(post.tags_line.contains("rust · laravel · frameworks · backend"));
+        assert!(post.article_tags.contains("article:tag"));
     }
 
     #[test]
