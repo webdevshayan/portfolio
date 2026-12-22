@@ -5,9 +5,17 @@ use laravel::http::Response;
 use crate::{config, db};
 
 pub async fn handle() -> laravel::Result<Response> {
-    let ok = match db::connect(&config::DbConfig::from_env()).await {
-        Ok(conn) => db::ping(&conn).await.is_ok(),
-        Err(_) => false,
+    let cfg = config::DbConfig::from_env();
+    // No database configured (a bare Vercel function has no writable SQLite
+    // path): the reachable handler itself proves the app is up. With a
+    // database configured, health includes the database ping.
+    let ok = if cfg.is_remote() {
+        match db::connect(&cfg).await {
+            Ok(conn) => db::ping(&conn).await.is_ok(),
+            Err(_) => false,
+        }
+    } else {
+        true
     };
     let (status, payload) = if ok {
         (
