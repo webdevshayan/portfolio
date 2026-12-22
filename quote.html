@@ -830,13 +830,13 @@ html.dark [tabindex]:focus-visible {
 .studio-field {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 0.75rem;
 }
 
 @media (min-width: 320px) {
   form#quote-form,
   form[action^="mailto:"] {
-    gap: 1.5rem !important;
+    gap: 1.75rem !important;
   }
 
   form#quote-form fieldset,
@@ -2292,7 +2292,7 @@ pre.code-wrap,
           </div>
         </fieldset>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-7">
           <div class="studio-field">
             <label for="quote-name" class="studio-label font-body text-light-on-surface dark:text-dark-on-surface">
               <span>Your name <span class="text-light-primary dark:text-dark-primary" aria-hidden="true">*</span></span>
