@@ -1,0 +1,26 @@
+[package]
+name = "portfolio-server"
+version = "0.1.0"
+edition = "2021"
+description = "Laravel-Rust-style full-stack backend for the portfolio: Axum + Tokio core, Vercel Rust runtime, Turso in production / SQLite in development."
+
+[lib]
+name = "portfolio_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "index"
+path = "api/index.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+vercel_runtime = "2.4"
+hyper = { version = "1", features = ["full"] }
+http = "1"
+http-body-util = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+comrak = "1.4"
+include_dir = "0.7"
+form_urlencoded = "1"
+libsql = "0.10"

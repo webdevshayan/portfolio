@@ -22,3 +22,7 @@ staging/
 staging-final/
 .opt/
 .opt-go/
+
+# Rust build artifacts + local dev database
+target/
+data/

@@ -2,6 +2,20 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/api/quote",
+      "destination": "/api/index?route=quote"
+    },
+    {
+      "source": "/up",
+      "destination": "/api/index?route=up"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/index?route=post&slug=:slug"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
