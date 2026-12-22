@@ -83,9 +83,15 @@ async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
     let method = parts.method.clone();
     let uri = original_uri(query.get("route"), &query);
 
-    let request = http::Request::builder()
-        .method(method)
-        .uri(uri)
+    // Rebuild the request with the original headers (referer, content-type,
+    // forwarded headers) so handlers see exactly what the visitor sent.
+    let request = parts
+        .headers
+        .iter()
+        .fold(
+            http::Request::builder().method(method).uri(uri),
+            |builder, (name, value)| builder.header(name, value),
+        )
         .body(axum::body::Body::from(bytes))?;
 
     let response = router().await.clone().oneshot(request).await?;
