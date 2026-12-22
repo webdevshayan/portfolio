@@ -5,8 +5,6 @@
   <meta name="description" content="Plain-English answers from Web Developer &amp; Coding Specialist Shayan Ali on pricing, timelines, ChatGPT, Gemini, Claude Code, Z AI, and 100% code ownership.">
   <meta name="keywords" content="Shayan Ali, Web Developer, Coding Specialist, ChatGPT, Gemini, Claude, Claude Code, Z AI">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Shayan Ali — Web Developer & Coding Specialist">
-  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Shayan Ali — Answers &amp; FAQ">
   <meta property="og:description" content="Plain-English answers on pricing, timelines, hosting, SEO/AEO, and code ownership.">
   <meta property="og:image" content="https://webdevshayan.vercel.app/og-light.jpg">
@@ -152,6 +150,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>/* Shared Responsive Hardening: Ultrawide -> Desktop -> Tablet -> Mobile -> Micro Phone (<=319px) -> Smartwatch (<=239px) & Short-Height (<=540px) */
 
 html,
@@ -830,29 +829,18 @@ html.dark [tabindex]:focus-visible {
 .studio-field {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.625rem;
 }
 
 @media (min-width: 320px) {
-  /* Field-group gap (label + input as one unit) — always wider than the
-     label→control gap used inside any single field or control group. */
   form#quote-form,
   form[action^="mailto:"] {
-    gap: 1.75rem !important;
+    gap: 1.5rem !important;
   }
 
-  /* Same 0.75rem label gap for EVERY control kind: text/email fields and
-     textareas (.studio-field), selects, radio groups (legend → choice
-     cards), checkbox rows, and the submit button row. Intra-group gaps
-     (card-to-card, pill-to-pill) stay tighter than this. */
   form#quote-form fieldset,
   form[action^="mailto:"] fieldset {
     gap: 0.75rem !important;
-  }
-
-  form#quote-form > button[type="submit"],
-  form[action^="mailto:"] > button[type="submit"] {
-    margin-top: 0;
   }
 }
 
@@ -2070,9 +2058,7 @@ pre.code-wrap,
   <link rel="canonical" href="https://webdevshayan.vercel.app/faq">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="alternate" hreflang="en" href="https://webdevshayan.vercel.app/faq">
-  <link rel="alternate" hreflang="x-default" href="https://webdevshayan.vercel.app/faq">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","name":"Answers & FAQ — Shayan Ali","url":"https://webdevshayan.vercel.app/answers","author":{"@type":"Person","@id":"https://webdevshayan.vercel.app/#person","name":"Shayan Ali","url":"https://webdevshayan.vercel.app/","email":"mailto:webdevshayan@gmail.com","jobTitle":"Full-Stack & AI Engineer, AEO/SEO Specialist","sameAs":["https://github.com/webdevshayan"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","name":"Answers & FAQ — Shayan Ali","url":"https://webdevshayan.vercel.app/faq","author":{"@type":"Person","@id":"https://webdevshayan.vercel.app/#person","name":"Shayan Ali","url":"https://webdevshayan.vercel.app/","email":"mailto:webdevshayan@gmail.com","jobTitle":"Full-Stack & AI Engineer, AEO/SEO Specialist","sameAs":["https://github.com/webdevshayan"]}}</script>
 </head>
 <body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary dark:selection:bg-dark-primary selection:text-light-on-primary dark:selection:text-dark-on-primary transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <input type="checkbox" id="theme-toggle-cb" class="sr-only" aria-label="Toggle light and dark mode">
@@ -2080,8 +2066,8 @@ pre.code-wrap,
 
   <header class="absolute top-0 inset-x-0 z-40 bg-transparent text-[#F7FFF2]">
     <div class="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-4">
-      <a href="../portfolio-desktop/PortfolioDesktop.html" class="justify-self-start inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full">
-        <img src="/logo.png" width="28" height="28" alt="Shayan Ali" class="w-8 h-8 rounded-full object-cover shrink-0" width="32" height="32">
+      <a href="/" class="justify-self-start inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnWgBUB_oJfWqqFGJa6f1PdvoaxBuPtG3v84GRA3gJDFdtw4upd5KElprGmsffhqHAxQEXZiQcuoWCJmKXU01Edl9W3lZbZ-afKOjw72ijPBXBNhI1xzsbC7YegSzK0PFo-VhsB7YYcHJaVQ_Vqi3Ck8jNUQXtvp23AvqGef4UJ2t7zH5LGPdQaPlACsHVCy5BpVSQJ8QkjxJfrqVHflDVPVcKxNfbx-PqGT-8RCMeA-kWmkdeMBT2sW8" alt="Shayan Ali" class="w-8 h-8 rounded-full object-cover shrink-0" width="32" height="32">
         <span class="font-body text-title-md text-[#F7FFF2] whitespace-nowrap">Shayan Ali</span>
       </a>
 
@@ -2096,17 +2082,14 @@ pre.code-wrap,
 
       <div class="justify-self-end flex items-center gap-2.5">
         <label for="theme-toggle-cb" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle light and dark mode" class="cursor-pointer inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 backdrop-blur-sm text-[#F7FFF2] hover:bg-white/20 transition-colors duration-state-change">
-          <svg class="theme-icon-dark material-symbols-outlined text-title-md" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 11.966c-1.425 2.259-4.086 3.416-6.71 2.918-2.624-.498-4.676-2.551-5.173-5.174-.498-2.624.659-5.285 2.918-6.71H12c-4.971 0-9 4.029-9 9 0 4.971 4.029 9 9 9 4.971 0 9-4.029 9-9z" fill="none"/></svg>
-
-          <svg class="theme-icon-light material-symbols-outlined text-title-md" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 23v-1m-7.778-2.222.707-.707M1 12h1m2.222-7.778.707.707M12 2V1m7.071 3.929.707-.707M22 12h1m-3.929 7.071.707.707M18 12c0 3.314-2.686 6-6 6-3.314 0-6-2.686-6-6c0-3.314 2.686-6 6-6 3.314 0 6 2.686 6 6Z" fill="none"/></svg>
-
+          <span class="theme-icon-dark material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          <span class="theme-icon-light material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
         </label>
         <a href="/quote" class="inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full bg-dark-primary text-dark-on-primary font-body text-label-lg hover:bg-[#7CEB94] transition-colors duration-state-change whitespace-nowrap">
           <span>Get a quote</span>
         </a>
         <label for="nav-drawer-cb" id="nav-drawer-open" role="button" tabindex="0" aria-label="Open navigation menu" class="cursor-pointer md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/15 backdrop-blur-sm text-[#F7FFF2] hover:bg-white/25 transition-colors">
-          <svg class="material-symbols-outlined text-[22px] leading-none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h16M4 18h16M4 6h16" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[22px] leading-none" aria-hidden="true">menu</span>
         </label>
       </div>
     </div>
@@ -2120,45 +2103,37 @@ pre.code-wrap,
       <div class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
         <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">QUICK NAVIGATION</span>
         <label for="nav-drawer-cb" id="nav-drawer-close" role="button" tabindex="0" aria-label="Close navigation menu" class="cursor-pointer inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container transition-colors">
-          <svg class="material-symbols-outlined text-[22px] leading-none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 15 3-3m0 0 3-3m-3 3L9 9m3 3 3 3m-3 6.15c-5.053 0-9.15-4.097-9.15-9.15 0-5.053 4.097-9.15 9.15-9.15c5.053 0 9.15 4.097 9.15 9.15 0 5.053-4.097 9.15-9.15 9.15Z" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[22px] leading-none" aria-hidden="true">close</span>
         </label>
       </div>
       <nav aria-label="Mobile page links" class="flex flex-col gap-2">
         <a href="/" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Home</span>
-          <svg class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
         </a>
         <a href="/capabilities" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Capabilities</span>
-          <svg class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
         </a>
         <a href="/process" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Process</span>
-          <svg class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
         </a>
         <a href="/work" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Work</span>
-          <svg class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
         </a>
         <a href="/blog" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Blog</span>
-          <svg class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
         </a>
         <a href="/packages" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Packages</span>
-          <svg class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
         </a>
         <a href="/faq" class="min-h-[52px] px-4 py-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between font-body text-title-md text-light-on-surface dark:text-dark-on-surface transition-colors">
           <span>Answers</span>
-          <svg class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[20px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
         </a>
       </nav>
     </div>
@@ -2166,18 +2141,15 @@ pre.code-wrap,
     <div class="pt-5 mt-5 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-2.5">
       <a href="/quote" class="w-full min-h-[52px] px-5 py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2">
         <span>Get a quote in 4 hours</span>
-        <svg class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3" fill="none"/></svg>
-
+        <span class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">arrow_forward</span>
       </a>
       <div class="grid grid-cols-2 gap-2">
         <a href="mailto:webdevshayan@gmail.com?subject=Project%20Scope%20%E2%80%94%20Shayan%20Ali" class="min-h-[46px] px-3 py-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5">
-          <svg class="material-symbols-outlined text-[16px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.803 7.762-5.508 3.505c-1.557.99-2.335 1.486-3.171 1.678c-.74.171-1.508.171-2.248 0c-.836-.192-1.614-.688-3.171-1.678L2.197 7.762m19.606 0C22 8.722 22 10.006 22 12c0 2.8 0 4.2-.545 5.27c-.479.941-1.244 1.706-2.185 2.185C18.2 20 16.8 20 14 20h-4c-2.8 0-4.2 0-5.27-.545c-.941-.479-1.706-1.244-2.185-2.185C2 16.2 2 14.8 2 12c0-1.994 0-3.278.197-4.238m19.606 0c-.068-.358-.185-.705-.348-1.032c-.479-.941-1.244-1.706-2.185-2.185C18.2 4 16.8 4 14 4h-4c-2.8 0-4.2 0-5.27.545c-.941.479-1.706 1.244-2.185 2.185c-.163.327-.28.674-.348 1.032" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[16px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">mail</span>
           <span>Email</span>
         </a>
         <a href="https://instagram.com/webdevshayan" target="_blank" rel="noopener noreferrer" class="min-h-[46px] px-3 py-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5">
-          <svg class="material-symbols-outlined text-[16px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8m-8 4h4m9-2c0 2.609-1.132 5.09-3.103 6.799-1.971 1.71-4.586 2.48-7.169 2.111c-1.203-.17-1.805-.255-1.964-.267-.257-.02-.165-.016-.423-.014-.159 0-.34.014-.702.04l-2.153.153c-.857.062-1.286.092-1.607-.06c-.281-.133-.508-.36-.641-.641c-.152-.32-.122-.75-.06-1.607l.153-2.153c.026-.362.04-.543.04-.702.002-.258.006-.166-.014-.423-.012-.159-.098-.76-.268-1.964c-.472-3.332.954-6.65 3.698-8.599 2.743-1.949 6.345-2.205 9.337-.663 2.991 1.542 4.872 4.624 4.876 7.99Z" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-[16px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chat</span>
           <span>Instagram</span>
         </a>
       </div>
@@ -2204,8 +2176,7 @@ pre.code-wrap,
       <details open class="group p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container">
         <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
           <span>What is the difference between the Business Landing Page and Complete Website System?</span>
-          <svg class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10.14c1.057 1.455 2.302 2.764 3.702 3.893c.175.141.42.141.596 0c1.4-1.129 2.645-2.438 3.702-3.893" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
         </summary>
         <p class="pt-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
           The Business Landing Page ($380) gives you one focused, high-converting page in 2–3 days—ideal for launching fast or capturing leads from social/ads. The Complete Website System ($850) gives you a full multi-page architecture (services, work, FAQ, interactive scope &amp; booking) with a unified light/dark design system in 5–7 days.
@@ -2215,8 +2186,7 @@ pre.code-wrap,
       <details class="group p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container">
         <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
           <span>Is hosting really free, and what does a .com domain cost?</span>
-          <svg class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10.14c1.057 1.455 2.302 2.764 3.702 3.893c.175.141.42.141.596 0c1.4-1.129 2.645-2.438 3.702-3.893" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
         </summary>
         <p class="pt-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
           Yes — I deploy websites on Vercel&#39;s free tier, so there is $0/month hosting markup for standard business sites. If you want a custom domain like yourbusiness.com managed for you, you only pay the actual domain cost, agreed transparently before launch.
@@ -2226,8 +2196,7 @@ pre.code-wrap,
       <details class="group p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container">
         <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
           <span>How do you deliver so fast without sacrificing quality?</span>
-          <svg class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10.14c1.057 1.455 2.302 2.764 3.702 3.893c.175.141.42.141.596 0c1.4-1.129 2.645-2.438 3.702-3.893" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
         </summary>
         <p class="pt-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
           I combine senior UI/UX architecture with AI-accelerated engineering workflows (Claude Code, GLM, and Z.ai). That cuts weeks of boilerplate down to days while keeping 95+ Core Web Vitals, full accessibility, and clean, maintainable code.
@@ -2237,8 +2206,7 @@ pre.code-wrap,
       <details class="group p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container">
         <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
           <span>What is AEO &amp; SEO, and how do you help me get found?</span>
-          <svg class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10.14c1.057 1.455 2.302 2.764 3.702 3.893c.175.141.42.141.596 0c1.4-1.129 2.645-2.438 3.702-3.893" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
         </summary>
         <p class="pt-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
           SEO gets you ranked on Google; AEO (Answer Engine Optimization) structures your site with clean semantic HTML, JSON-LD schema, and llms.txt so AI tools like ChatGPT and Perplexity understand and recommend your business accurately.
@@ -2248,8 +2216,7 @@ pre.code-wrap,
       <details class="group p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container">
         <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
           <span>For developers: how do you use Claude Code and work inside our repo?</span>
-          <svg class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10.14c1.057 1.455 2.302 2.764 3.702 3.893c.175.141.42.141.596 0c1.4-1.129 2.645-2.438 3.702-3.893" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
         </summary>
         <p class="pt-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
           As a Claude Code specialist, I write spec-first prompts and strict verification loops — not blind AI slop. I drop directly into your GitHub org, match your linter, tests, and CI across Next.js, TypeScript, Laravel, PostgreSQL, Go, and Rust, and ship small, reviewable PRs.
@@ -2259,8 +2226,7 @@ pre.code-wrap,
       <details class="group p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container">
         <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
           <span>Do I own the code, domain, and what happens after launch?</span>
-          <svg class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10.14c1.057 1.455 2.302 2.764 3.702 3.893c.175.141.42.141.596 0c1.4-1.129 2.645-2.438 3.702-3.893" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
         </summary>
         <p class="pt-3 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
           100%. You own the GitHub repo and domain, and every build includes 30 days of post-launch support. Any future developer can pick up the codebase on day one without calling me.
@@ -2277,8 +2243,7 @@ pre.code-wrap,
         </div>
         <a href="/quote" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors whitespace-nowrap">
           <span>Ask &amp; get a quote</span>
-          <svg class="material-symbols-outlined text-title-md" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3" fill="none"/></svg>
-
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
         </a>
       </div>
     </section>
@@ -2295,17 +2260,14 @@ pre.code-wrap,
           <div class="flex flex-wrap items-center gap-2.5">
             <a href="/quote" class="footer-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md hover:bg-light-primary-container dark:hover:bg-dark-primary-container">
               <span>Start a scope</span>
-              <svg class="material-symbols-outlined text-[16px] leading-none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6c2.099 1.552 3.988 3.369 5.62 5.406c.14.174.21.384.21.594m-5.83 6c2.099-1.552 3.988-3.369 5.62-5.406c.136-.168.21-.378.21-.594m0 0H3" fill="none"/></svg>
-
+              <span class="material-symbols-outlined text-[16px] leading-none" aria-hidden="true">arrow_forward</span>
             </a>
             <a href="mailto:webdevshayan@gmail.com?subject=Project%20Scope%20%E2%80%94%20Shayan%20Ali" class="footer-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface hover:border-light-outline dark:hover:border-dark-outline font-body text-label-md">
-              <svg class="material-symbols-outlined text-[15px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.803 7.762-5.508 3.505c-1.557.99-2.335 1.486-3.171 1.678c-.74.171-1.508.171-2.248 0c-.836-.192-1.614-.688-3.171-1.678L2.197 7.762m19.606 0C22 8.722 22 10.006 22 12c0 2.8 0 4.2-.545 5.27c-.479.941-1.244 1.706-2.185 2.185C18.2 20 16.8 20 14 20h-4c-2.8 0-4.2 0-5.27-.545c-.941-.479-1.706-1.244-2.185-2.185C2 16.2 2 14.8 2 12c0-1.994 0-3.278.197-4.238m19.606 0c-.068-.358-.185-.705-.348-1.032c-.479-.941-1.244-1.706-2.185-2.185C18.2 4 16.8 4 14 4h-4c-2.8 0-4.2 0-5.27.545c-.941.479-1.706 1.244-2.185 2.185c-.163.327-.28.674-.348 1.032" fill="none"/></svg>
-
+              <span class="material-symbols-outlined text-[15px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">mail</span>
               <span>Email directly</span>
             </a>
             <a href="https://instagram.com/webdevshayan" target="_blank" rel="noopener noreferrer" class="footer-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface hover:border-light-outline dark:hover:border-dark-outline font-body text-label-md">
-              <svg class="material-symbols-outlined text-[15px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8m-8 4h4m9-2c0 2.609-1.132 5.09-3.103 6.799-1.971 1.71-4.586 2.48-7.169 2.111c-1.203-.17-1.805-.255-1.964-.267-.257-.02-.165-.016-.423-.014-.159 0-.34.014-.702.04l-2.153.153c-.857.062-1.286.092-1.607-.06c-.281-.133-.508-.36-.641-.641c-.152-.32-.122-.75-.06-1.607l.153-2.153c.026-.362.04-.543.04-.702.002-.258.006-.166-.014-.423-.012-.159-.098-.76-.268-1.964c-.472-3.332.954-6.65 3.698-8.599 2.743-1.949 6.345-2.205 9.337-.663 2.991 1.542 4.872 4.624 4.876 7.99Z" fill="none"/></svg>
-
+              <span class="material-symbols-outlined text-[15px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chat</span>
               <span>Message on Instagram</span>
             </a>
           </div>
@@ -2339,4 +2301,27 @@ pre.code-wrap,
   </footer>
 
 
+<script>
+  // Quote form status flag: only visible when the redirect carries a flag,
+  // so the page stays pixel-identical otherwise.
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var ok = q.get('submitted') === '1';
+      var err = q.get('error') === '1';
+      if (!ok && !err) return;
+      var form = document.getElementById('quote-form');
+      if (!form) return;
+      var bar = document.createElement('p');
+      bar.className = ok
+        ? 'font-mono text-mono-sm px-4 py-2.5 rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container'
+        : 'font-mono text-mono-sm px-4 py-2.5 rounded-xl bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container';
+      bar.setAttribute('role', 'status');
+      bar.textContent = ok
+        ? 'Request received — reply within 4 hours.'
+        : 'Something in the form was rejected — check the fields and try again.';
+      form.insertBefore(bar, form.firstChild);
+    } catch (e) {}
+  })();
+</script>
 </body></html>
