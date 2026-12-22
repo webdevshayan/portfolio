@@ -11,14 +11,23 @@ use crate::routes;
 /// `APP_KEY` and no session storage are required - the serverless runtime has
 /// no writable filesystem outside `/tmp`.
 pub fn configure() -> ApplicationBuilder {
-    Application::configure().with_routing(|routing, _| {
-        // Groupless routes: no session, no CSRF check, no prefix. The
-        // marketing pages, the blog, and the /up health check live here.
-        routing.routes(routes::web::routes);
+    Application::configure()
+        .with_routing(|routing, _| {
+            // Groupless routes: no session, no CSRF check, no prefix. The
+            // marketing pages, the blog, and the /up health check live here.
+            routing.routes(routes::web::routes);
 
-        // Stateless API routes, served under the /api prefix.
-        routing.api(routes::api::routes);
-    })
+            // Stateless API routes, served under the /api prefix.
+            routing.api(routes::api::routes);
+        })
+        .with_middleware(|middleware, _| {
+            // The server answers for the production domain, the *.vercel.app
+            // preview domains, and localhost during development, and it keeps
+            // no host-dependent state (no sessions, no signed URLs), so any
+            // host is trusted - the same behavior the site had before the
+            // framework added its host check.
+            middleware.trust_hosts(["*"]);
+        })
 }
 
 /// Build the application, as `app::create()`.
