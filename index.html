@@ -3027,7 +3027,7 @@ pre.code-wrap,
           </ul>
         </div>
 
-        <form id="quote-form" action="mailto:webdevshayan@gmail.com" method="GET" class="lg:col-span-7 p-5 sm:p-7 rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex flex-col gap-4 border border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+        <form id="quote-form" action="/api/quote" method="POST" class="lg:col-span-7 p-5 sm:p-7 rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex flex-col gap-4 border border-light-outline-variant/40 dark:border-dark-outline-variant/40">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-3 pb-3 border-b border-light-outline-variant/25 dark:border-dark-outline-variant/25">
             <div class="min-w-0">
               <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Scope your project</h3>
@@ -3151,6 +3151,7 @@ pre.code-wrap,
           <p class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Or <a href="mailto:webdevshayan@gmail.com?subject=Project%20Scope%20%E2%80%94%20Shayan%20Ali" class="text-light-on-surface dark:text-dark-on-surface underline hover:text-light-on-surface-variant dark:hover:text-dark-on-surface-variant">email directly</a> · <a href="https://instagram.com/webdevshayan" target="_blank" rel="noopener noreferrer" class="text-light-on-surface dark:text-dark-on-surface underline hover:text-light-on-surface-variant dark:hover:text-dark-on-surface-variant">Message on Instagram</a>
           </p>
+                <p id="quote-form-status" role="status" aria-live="polite" hidden class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
         </form>
       </div>
     </section>
@@ -3212,4 +3213,26 @@ pre.code-wrap,
   </footer>
 
 
+
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(location.search);
+    var el = document.getElementById('quote-form-status');
+    if (!el) return;
+    var ok = p.get('submitted') === '1';
+    var bad = p.get('error') === '1';
+    if (!ok && !bad) return;
+    el.hidden = false;
+    if (ok) {
+      el.textContent = 'Request received — I will reply within one business day.';
+      el.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+      el.classList.add('text-light-primary', 'dark:text-dark-primary');
+    } else {
+      el.textContent = 'Something was missing — check your name and contact, then send again.';
+    }
+    history.replaceState(null, '', location.pathname + location.hash);
+  } catch (e) {}
+})();
+</script>
 </body></html>
