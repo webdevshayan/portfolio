@@ -81,7 +81,22 @@ async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
         .unwrap_or_default();
 
     let method = parts.method.clone();
-    let uri = original_uri(query.get("route"), &query);
+    let path = original_uri(query.get("route"), &query);
+
+    // Carry the visitor's own query flags (e.g. ?submitted=1 from the quote
+    // form redirect) onto the rebuilt URI; the adapter's routing params are
+    // consumed and must not leak into the app.
+    const RESERVED: [&str; 3] = ["route", "page", "slug"];
+    let extra: Vec<String> = query
+        .iter()
+        .filter(|(k, _)| !RESERVED.contains(&k.as_str()))
+        .map(|(k, v)| format!("{k}={v}"))
+        .collect();
+    let uri = if extra.is_empty() {
+        path
+    } else {
+        format!("{path}?{}", extra.join("&"))
+    };
 
     // Rebuild the request with the original headers (referer, content-type,
     // forwarded headers) so handlers see exactly what the visitor sent.

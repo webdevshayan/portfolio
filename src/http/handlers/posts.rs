@@ -4,6 +4,15 @@ use laravel::view::{Html, View};
 
 use crate::blog;
 
+/// Blog index: the stitch shell stays static, the featured card and the post
+/// grid are built here from the real posts (newest first) and injected as
+/// trusted HTML.
+pub async fn index() -> laravel::Result<View> {
+    Ok(view("pages.blog", data! {})
+        .with_html("featured_html", Html::raw(blog::featured_html()))
+        .with_html("posts_html", Html::raw(blog::posts_html())))
+}
+
 /// Render a blog post by slug: markdown from `content/blog` is rendered with
 /// comrak and poured into the `posts.show` view, so the page stays
 /// pixel-identical to the static shell it replaced.
@@ -25,13 +34,16 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<View> {
             date_iso => post.date_iso,
             date_line => post.date_line,
             tags_line => post.tags_line,
+            read_line => post.read_line,
+            toc_count => post.toc_count,
         },
     )
-    // Markdown output, navigation cards, JSON-LD, and the article tag metas
-    // are trusted HTML built here in the handler; every other value the view
-    // renders is HTML-escaped automatically.
+    // Markdown output, sidebar TOC, navigation cards, JSON-LD, and the article
+    // tag metas are trusted HTML built here in the handler; every other value
+    // the view renders is HTML-escaped automatically.
     .with_html("json_ld", Html::raw(post.json_ld))
     .with_html("article_tags", Html::raw(post.article_tags))
     .with_html("content", Html::raw(post.content))
+    .with_html("toc", Html::raw(post.toc))
     .with_html("post_nav", Html::raw(post.nav)))
 }

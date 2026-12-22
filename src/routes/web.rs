@@ -13,7 +13,10 @@ pub fn routes(route: &mut Router) {
     route.view("/process", "pages.process");
     route.view("/faq", "pages.faq");
     route.view("/quote", "pages.quote");
-    route.view("/blog", "pages.blog");
+
+    // Blog index: the shell is a static view, the featured card and the post
+    // grid come from the handler.
+    route.get("/blog", posts::index);
 
     // Blog posts: markdown from content/blog, rendered into the shared shell.
     route.get("/blog/{slug}", posts::show);
