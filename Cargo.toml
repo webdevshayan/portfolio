@@ -1,26 +1,42 @@
 [package]
-name = "portfolio-server"
+name = "portfolio"
 version = "0.1.0"
-edition = "2021"
-description = "Laravel-Rust-style full-stack backend for the portfolio: Axum + Tokio core, Vercel Rust runtime, Turso in production / SQLite in development."
+edition = "2024"
+rust-version = "1.99"
+description = "Portfolio of Shayan Ali, rebuilt as a Laravel Rust application (laravel new --rust): views in resources/views, routes in src/routes, handlers in src/http/handlers. Served on Vercel through the Rust runtime."
+publish = false
 
+# The library is always named `app` in a Laravel Rust application.
 [lib]
-name = "portfolio_server"
+name = "app"
 path = "src/lib.rs"
 
+# Vercel Rust runtime entry point. Every route flows through the Laravel
+# router; this binary is the serverless adapter that boots the app and hands
+# it each request.
 [[bin]]
 name = "index"
 path = "api/index.rs"
 
 [dependencies]
+laravel-rust = { version = "0.4", default-features = false, features = ["minijinja"] }
+mimalloc = "0.1"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tower = { version = "0.5", features = ["util"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
-vercel_runtime = "2.4"
-hyper = { version = "1", features = ["full"] }
 http = "1"
 http-body-util = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-comrak = "1.4"
+comrak = "1"
 include_dir = "0.7"
 form_urlencoded = "1"
 libsql = "0.10"
+vercel_runtime = "2.4"
+
+# Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

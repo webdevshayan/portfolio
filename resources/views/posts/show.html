@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>(function(){try{var s=localStorage.getItem('shayan_theme');if(s!=='light')document.documentElement.classList.add('dark')}catch(e){}})();</script>
-<title>{{TITLE_TAG}}</title>
-<meta name="description" content="{{DESCRIPTION}}">
+<title>{{ title_tag }}</title>
+<meta name="description" content="{{ description }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -158,32 +158,32 @@
 
 
   </style>
-<link rel="canonical" href="https://webdevshayan.vercel.app/blog/{{SLUG}}">
+<link rel="canonical" href="https://webdevshayan.vercel.app/blog/{{ slug }}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="Shayan Ali">
 <meta name="theme-color" content="#F4FCF0">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="{{HEADLINE}}">
-<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:title" content="{{ headline }}">
+<meta property="og:description" content="{{ description }}">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://webdevshayan.vercel.app/blog/{{SLUG}}">
+<meta property="og:url" content="https://webdevshayan.vercel.app/blog/{{ slug }}">
 <meta property="og:site_name" content="Shayan Ali">
 <meta property="og:image" content="https://webdevshayan.vercel.app/og-light.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="{{DATE_ISO}}">
-{{ARTICLE_TAGS}}
+<meta property="article:published_time" content="{{ date_iso }}">
+{{ article_tags }}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{HEADLINE}}">
-<meta name="twitter:description" content="{{DESCRIPTION}}">
+<meta name="twitter:title" content="{{ headline }}">
+<meta name="twitter:description" content="{{ description }}">
 <meta name="twitter:image" content="https://webdevshayan.vercel.app/og-light.jpg">
-<script type="application/ld+json">{{JSON_LD}}</script>
+<script type="application/ld+json">{{ json_ld }}</script>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/drawer.css">
-  <link rel="alternate" hreflang="en" href="https://webdevshayan.vercel.app/blog/{{SLUG}}">
-  <link rel="alternate" hreflang="x-default" href="https://webdevshayan.vercel.app/blog/{{SLUG}}">
+  <link rel="alternate" hreflang="en" href="https://webdevshayan.vercel.app/blog/{{ slug }}">
+  <link rel="alternate" hreflang="x-default" href="https://webdevshayan.vercel.app/blog/{{ slug }}">
   </head>
 <body class="relative antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[300] focus:bg-accent-btn focus:text-on-accent focus:px-4 focus:py-2">Skip to content</a>
@@ -219,13 +219,13 @@
   <article class="py-12 sm:py-16 lg:py-20">
     <div class="max-w-[760px] mx-auto px-4 sm:px-6">
       <div style="margin-bottom:32px;"><a class="link" style="font-size:14px;" href="/blog">All posts</a></div>
-      <h1 class="font-display font-medium text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight mb-6 break-words">"{{HEADLINE}}"</h1>
-      <div style="font-size:14px;color:var(--muted);margin-bottom:24px;">{{DATE_LINE}}</div>
-      <div class="pb-8 mb-10" style="border-bottom:1px solid var(--hairline);font-size:14px;color:var(--muted);">{{TAGS_LINE}}</div>
+      <h1 class="font-display font-medium text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight mb-6 break-words">"{{ headline }}"</h1>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:24px;">{{ date_line }}</div>
+      <div class="pb-8 mb-10" style="border-bottom:1px solid var(--hairline);font-size:14px;color:var(--muted);">{{ tags_line }}</div>
       <div class="article-body">
-{{CONTENT}}
+{{ content }}
       </div>
-      {{POST_NAV}}
+      {{ post_nav }}
     </div>
   </article>
 </main>

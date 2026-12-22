@@ -3,8 +3,6 @@
 // The form stays a plain HTML POST, so it works without JavaScript.
 use crate::config::DbConfig;
 use crate::models::{QuoteSubmission, REPLY_CHANNELS, SUBJECTS};
-use hyper::body::Incoming;
-use vercel_runtime::{Error, Response, ResponseBody};
 
 /// Parse and validate a urlencoded form body. Every field is bounded and the
 /// subject / reply channel must be one of the values the form actually offers.
@@ -86,16 +84,8 @@ pub async fn process(body: &[u8], referer: Option<&str>, cfg: &DbConfig) -> (u16
     }
 }
 
-/// Vercel glue around the core.
-pub async fn handle(body: Incoming, referer: Option<String>) -> Result<Response<ResponseBody>, Error> {
-    let bytes = http_body_util::BodyExt::collect(body).await?.to_bytes();
-    let (status, location) =
-        process(&bytes, referer.as_deref(), &DbConfig::from_env()).await;
-    Ok(Response::builder()
-        .status(status)
-        .header("Location", location)
-        .body(ResponseBody::from(()))?)
-}
+// The HTTP glue for this core lives in src/http/handlers/quote.rs, which is
+// the Laravel Rust convention: handlers stay thin, the logic stays testable.
 
 #[cfg(test)]
 mod tests {
