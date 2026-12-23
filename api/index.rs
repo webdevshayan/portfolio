@@ -192,7 +192,14 @@ mod tests {
     #[test]
     fn visitor_query_parameters_survive() {
         assert_eq!(
-            original_uri("GET", "post", &q(&[("slug", "aeo-get-recommended-by-chatgpt-gemini-claude"), ("utm_source", "x")])),
+            original_uri(
+                "GET",
+                "post",
+                &q(&[
+                    ("slug", "aeo-get-recommended-by-chatgpt-gemini-claude"),
+                    ("utm_source", "x")
+                ])
+            ),
             "/blog/aeo-get-recommended-by-chatgpt-gemini-claude?utm_source=x"
         );
         assert_eq!(original_uri("GET", "home", &q(&[("preview", "1")])), "/?preview=1");

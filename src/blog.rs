@@ -504,7 +504,10 @@ mod tests {
         assert!(post.nav.contains("/blog/launch-a-website-in-2-3-days"));
         assert!(post.json_ld.contains("datePublished"));
         assert!(post.date_line.contains("December 20, 2026 · Shayan Ali"));
-        assert!(post.tags_line.contains("aeo · answer engines · structured data · llms.txt"));
+        assert!(
+            post.tags_line
+                .contains("aeo · answer engines · structured data · llms.txt")
+        );
         assert!(post.article_tags.contains("article:tag"));
         assert!(post.toc.contains("href=\"#"));
         assert!(post.toc_count > 0);
