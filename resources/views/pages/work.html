@@ -2580,25 +2580,217 @@ pre.code-wrap,
     for (var i = 0; i < textEls.length; i++) {
       try { evaluateOne(textEls[i]); } catch (e) {}
     }
+    gradTextEvalAll();
   }
 
   var collectTimer = null, evalTimer = null;
   function scheduleCollect() {
     clearTimeout(collectTimer);
-    collectTimer = setTimeout(function () { collect(); evaluateAll(); }, 180);
+    collectTimer = setTimeout(function () { collect(); collectGradText(); evaluateAll(); }, 180);
   }
   function scheduleEval() {
     clearTimeout(evalTimer);
     evalTimer = setTimeout(evaluateAll, 60);
   }
 
+  /* Gradient-text adaptive contrast: glyphs painted with background-clip:text
+     re-tune their own gradient stops so every stop keeps WCAG contrast against
+     the backdrop actually painted under that glyph — ancestor backgrounds,
+     pseudo-element gradients and sibling aura layers composited bottom-up —
+     even when the text gradient was hard-coded on purpose by a dev or user. */
+  var gradTextEls = [];
+
+  function collectGradText() {
+    gradTextEls = [];
+    var all = document.body.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], cs;
+      try { cs = getComputedStyle(el); } catch (e) { continue; }
+      if (!cs || cs.display === "none" || cs.visibility === "hidden") continue;
+      var clip = ((cs.backgroundClip || cs.webkitBackgroundClip || "") + "");
+      if (clip.indexOf("text") === -1) continue;
+      if (!cs.backgroundImage || cs.backgroundImage.indexOf("gradient") === -1) continue;
+      var fg = parseColor(cs.color);
+      if (fg && fg[3] >= 0.05) continue; /* opaque color owns the glyph; solid engine covers it */
+      gradTextEls.push(el);
+    }
+  }
+
+  function cssColor(c) {
+    var r = Math.round(Math.max(0, Math.min(255, c[0])));
+    var g = Math.round(Math.max(0, Math.min(255, c[1])));
+    var b = Math.round(Math.max(0, Math.min(255, c[2])));
+    var a = Math.max(0, Math.min(1, c[3]));
+    return a >= 0.999 ? "rgb(" + r + "," + g + "," + b + ")"
+      : "rgba(" + r + "," + g + "," + b + "," + (Math.round(a * 100) / 100) + ")";
+  }
+
+  function rebuildLayer(layer, stops) {
+    var depth = 0, cut = -1;
+    for (var i = 0; i < layer.length; i++) {
+      var ch = layer.charAt(i);
+      if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+      else if (ch === "," && depth === 1) { cut = i; break; }
+    }
+    if (cut < 0) return null;
+    var parts = [];
+    for (var j = 0; j < stops.length; j++) {
+      parts.push(cssColor(stops[j].col) + " " + (Math.round(stops[j].pos * 1000) / 10) + "%");
+    }
+    return layer.slice(0, cut + 1) + " " + parts.join(", ") + ")";
+  }
+
+  function pseudoBackdrop(A, pcs, x, y) {
+    if (!pcs.backgroundImage || pcs.backgroundImage.indexOf("gradient") === -1) return null;
+    var r = A.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;
+    var ls = splitTop(pcs.backgroundImage);
+    var out = parseColor(pcs.backgroundColor) || [0, 0, 0, 0];
+    var cols = [];
+    for (var i = 0; i < ls.length; i++) {
+      var g = parseGradLayer(ls[i]);
+      cols.push(g ? gradColorAt(g, r.width, r.height, x - r.left, y - r.top) : null);
+    }
+    for (var j = cols.length - 1; j >= 0; j--) {
+      if (cols[j]) out = over(cols[j], out);
+    }
+    var op = parseFloat(pcs.opacity);
+    if (!isNaN(op)) out = [out[0], out[1], out[2], out[3] * op];
+    return out;
+  }
+
+  function gradBackdrop(el, x, y) {
+    var chain = [], node = el.parentElement;
+    while (node && node !== document.documentElement) { chain.push(node); node = node.parentNode; }
+    chain.push(document.documentElement);
+    var layers = [];
+    for (var i = chain.length - 1; i >= 0; i--) {
+      var A = chain[i];
+      var cA = elementBgAt(A, x, y);
+      if (cA) layers.push(cA);
+      var pcs = null;
+      try { pcs = getComputedStyle(A, ":before"); } catch (e) {}
+      if (pcs && pcs.display !== "none" && pcs.content !== "none") {
+        var pc = pseudoBackdrop(A, pcs, x, y);
+        if (pc) layers.push(pc);
+      }
+      pcs = null;
+      try { pcs = getComputedStyle(A, ":after"); } catch (e) {}
+      if (pcs && pcs.display !== "none" && pcs.content !== "none") {
+        var pac = pseudoBackdrop(A, pcs, x, y);
+        if (pac) layers.push(pac);
+      }
+      var kids = A.children;
+      for (var k = 0; k < kids.length; k++) {
+        var K = kids[k];
+        if (chain.indexOf(K) !== -1) continue;
+        if (el.contains(K) || K.contains(el)) continue;
+        var rk = K.getBoundingClientRect();
+        if (x < rk.left || x > rk.right || y < rk.top || y > rk.bottom) continue;
+        var kc = elementBgAt(K, x, y);
+        if (kc) layers.push(kc);
+      }
+    }
+    var out = [0, 0, 0, 0];
+    for (var li = 0; li < layers.length; li++) out = over(layers[li], out);
+    if (out[3] < 0.05) out = [255, 255, 255, 1];
+    return out;
+  }
+
+  function gradWorst(el, g, rect) {
+    var worst = null;
+    var xs = [0.3, 0.5, 0.7], ys = [0.15, 0.5, 0.85];
+    for (var xi = 0; xi < xs.length; xi++) {
+      for (var yi = 0; yi < ys.length; yi++) {
+        var x = rect.left + rect.width * xs[xi];
+        var y = rect.top + rect.height * ys[yi];
+        var bg = gradBackdrop(el, x, y);
+        bg = [bg[0], bg[1], bg[2], 1];
+        var fg = gradColorAt(g, rect.width, rect.height, x - rect.left, y - rect.top);
+        var ratio = contrast(over(fg, bg), bg);
+        if (!worst || ratio < worst.ratio) worst = { ratio: ratio, bg: bg };
+      }
+    }
+    return worst;
+  }
+
+  function gradTextEvalOne(el) {
+    var rect = el.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+    var cs;
+    try { cs = getComputedStyle(el); } catch (e) { return; }
+    if (!cs || cs.display === "none" || cs.visibility === "hidden") return;
+    var layers = splitTop(cs.backgroundImage);
+    var grads = [];
+    for (var i = 0; i < layers.length; i++) {
+      var g = parseGradLayer(layers[i]);
+      if (g) grads.push({ layer: layers[i], g: g });
+    }
+    if (!grads.length) return;
+    var size = parseFloat(cs.fontSize);
+    var weight = parseInt(cs.fontWeight, 10) || 400;
+    var large = size >= 24 || (size >= 18.66 && weight >= 700);
+    var threshold = large ? 3 : 4.5;
+    var worst = null;
+    for (var gi = 0; gi < grads.length; gi++) {
+      var w = gradWorst(el, grads[gi].g, rect);
+      if (w && (!worst || w.ratio < worst.ratio)) worst = w;
+    }
+    if (!worst) return;
+    var cur = el.style.getPropertyValue("background-image");
+    if (worst.ratio >= threshold) return; /* readable; leave the authored gradient */
+    var pick = contrast(DARK, worst.bg) >= contrast(LIGHT, worst.bg) ? DARK : LIGHT;
+    var out = [];
+    for (var li = 0; li < grads.length; li++) {
+      var stops = [];
+      for (var si = 0; si < grads[li].g.stops.length; si++) {
+        var s = grads[li].g.stops[si];
+        var col = s.col.slice();
+        for (var k = 0; k < 24 && contrast(over(col, worst.bg), worst.bg) < threshold; k++) {
+          col[0] += (pick[0] - col[0]) * 0.3;
+          col[1] += (pick[1] - col[1]) * 0.3;
+          col[2] += (pick[2] - col[2]) * 0.3;
+          col[3] = Math.min(1, col[3] + 0.3);
+        }
+        stops.push({ pos: s.pos, col: col });
+      }
+      var built = rebuildLayer(grads[li].layer, stops);
+      if (!built) return;
+      out.push(built);
+    }
+    var newImage = out.join(", ");
+    if (newImage === cur) return;
+    if (el.__gtFixed !== true) el.__gtOrig = cur || "";
+    el.__gtFixed = true;
+    el.style.setProperty("background-image", newImage, "important");
+  }
+
+  function gradTextEvalAll() {
+    for (var i = 0; i < gradTextEls.length; i++) {
+      try { gradTextEvalOne(gradTextEls[i]); } catch (e) {}
+    }
+  }
+
+  function resetGradText() {
+    for (var i = 0; i < gradTextEls.length; i++) {
+      var el = gradTextEls[i];
+      if (el.__gtFixed === true) {
+        el.__gtFixed = false;
+        if (el.__gtOrig) el.style.setProperty("background-image", el.__gtOrig, "");
+        else el.style.removeProperty("background-image");
+      }
+    }
+  }
+
   function boot() {
     collect();
+    collectGradText();
     evaluateAll();
     window.addEventListener("resize", scheduleCollect);
     window.addEventListener("load", scheduleCollect);
     document.addEventListener("change", function (ev) {
-      if (ev.target && (ev.target.id === "theme-toggle-cb" || ev.target.type === "checkbox")) scheduleEval();
+      if (ev.target && (ev.target.id === "theme-toggle-cb" || ev.target.type === "checkbox")) { resetGradText(); collectGradText(); scheduleEval(); }
     }, true);
     try {
       new MutationObserver(scheduleCollect).observe(document.documentElement,
