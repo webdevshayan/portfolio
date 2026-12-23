@@ -11,7 +11,7 @@
 ## Key pages
 
 - [Home](https://webdevshayan.vercel.app/): positioning, interactive scope estimator, process, pricing, FAQ.
-- [Work](https://webdevshayan.vercel.app/work): case studies — gork (open-source Android AI OS), school-attendance-system (100% offline-first), daves-auto-center (live client site), agent-droid, skills, portfolio.
+- [Work](https://webdevshayan.vercel.app/work): case studies — gork (open-source Android AI OS) and portfolio (the Laravel Rust engine behind this site).
 - [Capabilities](https://webdevshayan.vercel.app/capabilities): full-stack + AI systems depth.
 - [Process](https://webdevshayan.vercel.app/process): scope, build, QA, launch, handover.
 - [Packages](https://webdevshayan.vercel.app/packages): transparent pricing and engagement tiers.
