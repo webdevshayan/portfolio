@@ -87,6 +87,64 @@ fn not_found() -> Result<Response<ResponseBody>, Error> {
         .body(ResponseBody::from("Not found"))?)
 }
 
+async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
+    let Some(route) = req.uri().query().and_then(|q| {
+        q.split('&').find_map(|kv| {
+            let (key, value) = kv.split_once('=')?;
+            (key == "route").then(|| value.to_string())
+        })
+    }) else {
+        // Direct hits on /api/index carry no rewrite parameters.
+        return not_found();
+    };
+
+    let (parts, body) = req.into_parts();
+    // Vercel and uptime checkers send HEAD; axum answers it for GET routes.
+    let method = match parts.method {
+        http::Method::HEAD => "GET".to_string(),
+        ref other => other.as_str().to_string(),
+    };
+
+    let query: HashMap<String, String> = parts
+        .uri
+        .query()
+        .unwrap_or_default()
+        .split('&')
+        .filter_map(|kv| {
+            let (key, value) = kv.split_once('=')?;
+            Some((key.to_string(), value.to_string()))
+        })
+        .collect();
+    let uri = original_uri(method.as_str(), route.as_str(), &query);
+
+    // The Lambda body is fully buffered before dispatch (form posts are
+    // tiny), then rebuilt on the application's own body type, so the router
+    // sees the visitor's method, path, headers, and body unchanged.
+    let bytes = body.collect().await?.to_bytes();
+    let mut builder = http::Request::builder()
+        .method(parts.method.clone())
+        .uri(uri)
+        .version(parts.version);
+    for (key, value) in parts.headers.iter() {
+        builder = builder.header(key, value);
+    }
+    let app_request = builder.body(axum::body::Body::from(bytes))?;
+
+    // Router clones are cheap (shared internals); `oneshot` consumes the
+    // service, so each invocation gets its own handle to the same router.
+    let response = router().await.clone().oneshot(app_request).await?;
+    let (app_parts, app_body) = response.into_parts();
+    let bytes = app_body.collect().await?.to_bytes();
+
+    let mut builder = Response::builder().status(app_parts.status);
+    for (key, value) in app_parts.headers {
+        if let Some(key) = key {
+            builder = builder.header(key, value);
+        }
+    }
+    builder.body(ResponseBody::from(bytes)).map_err(Into::into)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -144,62 +202,4 @@ mod tests {
     fn unknown_routes_fall_back_to_the_404_path() {
         assert_eq!(original_uri("GET", "bogus", &q(&[])), "/route-not-found");
     }
-}
-
-async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
-    let Some(route) = req.uri().query().and_then(|q| {
-        q.split('&').find_map(|kv| {
-            let (key, value) = kv.split_once('=')?;
-            (key == "route").then(|| value.to_string())
-        })
-    }) else {
-        // Direct hits on /api/index carry no rewrite parameters.
-        return not_found();
-    };
-
-    let (parts, body) = req.into_parts();
-    // Vercel and uptime checkers send HEAD; axum answers it for GET routes.
-    let method = match parts.method {
-        http::Method::HEAD => "GET".to_string(),
-        ref other => other.as_str().to_string(),
-    };
-
-    let query: HashMap<String, String> = parts
-        .uri
-        .query()
-        .unwrap_or_default()
-        .split('&')
-        .filter_map(|kv| {
-            let (key, value) = kv.split_once('=')?;
-            Some((key.to_string(), value.to_string()))
-        })
-        .collect();
-    let uri = original_uri(method.as_str(), route.as_str(), &query);
-
-    // The Lambda body is fully buffered before dispatch (form posts are
-    // tiny), then rebuilt on the application's own body type, so the router
-    // sees the visitor's method, path, headers, and body unchanged.
-    let bytes = body.collect().await?.to_bytes();
-    let mut builder = http::Request::builder()
-        .method(parts.method.clone())
-        .uri(uri)
-        .version(parts.version);
-    for (key, value) in parts.headers.iter() {
-        builder = builder.header(key, value);
-    }
-    let app_request = builder.body(axum::body::Body::from(bytes))?;
-
-    // Router clones are cheap (shared internals); `oneshot` consumes the
-    // service, so each invocation gets its own handle to the same router.
-    let response = router().await.clone().oneshot(app_request).await?;
-    let (app_parts, app_body) = response.into_parts();
-    let bytes = app_body.collect().await?.to_bytes();
-
-    let mut builder = Response::builder().status(app_parts.status);
-    for (key, value) in app_parts.headers {
-        if let Some(key) = key {
-            builder = builder.header(key, value);
-        }
-    }
-    builder.body(ResponseBody::from(bytes)).map_err(Into::into)
 }
