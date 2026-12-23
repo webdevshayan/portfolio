@@ -10,8 +10,8 @@ pub async fn handle() -> laravel::Result<Response> {
     // path): the reachable handler itself proves the app is up. With a
     // database configured, health includes the database ping.
     let ok = if cfg.is_remote() {
-        match db::connect(&cfg).await {
-            Ok(conn) => db::ping(&conn).await.is_ok(),
+        match db::Db::connect(&cfg).await {
+            Ok(conn) => conn.ping().await.is_ok(),
             Err(_) => false,
         }
     } else {
@@ -43,7 +43,7 @@ mod tests {
 
     #[tokio::test]
     async fn local_database_pings() {
-        let conn = db::connect(&config::DbConfig::from_env()).await.expect("connect");
-        assert!(db::ping(&conn).await.is_ok(), "ping should succeed");
+        let conn = db::Db::connect(&config::DbConfig::from_env()).await.expect("connect");
+        assert!(conn.ping().await.is_ok(), "ping should succeed");
     }
 }
