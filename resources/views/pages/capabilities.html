@@ -2692,19 +2692,28 @@ pre.code-wrap,
   }
 
   function rebuildLayer(layer, stops) {
-    var depth = 0, cut = -1;
-    for (var i = 0; i < layer.length; i++) {
-      var ch = layer.charAt(i);
-      if (ch === "(") depth++;
-      else if (ch === ")") depth--;
-      else if (ch === "," && depth === 1) { cut = i; break; }
+    var m = layer.match(/^\s*(linear|radial)-gradient\((.*)\)\s*$/);
+    if (!m) return null;
+    var inner = splitTop(m[2]);
+    var first = inner[0].trim().toLowerCase();
+    var hasDir;
+    if (/^(-?[\d.]+deg)$/.test(first) || first.indexOf("to ") === 0) hasDir = true;
+    else hasDir = m[1] === "radial";
+    var head;
+    if (hasDir) {
+      var cut = layer.indexOf(",");
+      if (cut < 0) return null;
+      head = layer.slice(0, cut + 1);
+    } else {
+      var op = layer.indexOf("(");
+      if (op < 0) return null;
+      head = layer.slice(0, op + 1);
     }
-    if (cut < 0) return null;
     var parts = [];
     for (var j = 0; j < stops.length; j++) {
       parts.push(cssColor(stops[j].col) + " " + (Math.round(stops[j].pos * 1000) / 10) + "%");
     }
-    return layer.slice(0, cut + 1) + " " + parts.join(", ") + ")";
+    return head + " " + parts.join(", ") + ")";
   }
 
   function pseudoBackdrop(A, pcs, x, y) {
