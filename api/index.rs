@@ -16,7 +16,7 @@ use std::collections::HashMap;
 use http_body_util::BodyExt;
 use tokio::sync::OnceCell;
 use tower::ServiceExt;
-use vercel_runtime::{run, service_fn, Error, Request, Response, ResponseBody};
+use vercel_runtime::{Error, Request, Response, ResponseBody, run, service_fn};
 
 /// The Laravel router, built once per serverless instance and reused for
 /// every invocation on that instance (warm invocations skip the boot).
@@ -32,8 +32,7 @@ async fn main() -> Result<(), Error> {
 async fn router() -> &'static axum::Router {
     ROUTER
         .get_or_init(|| async {
-            let application =
-                app::configure().try_create().expect("the application builds");
+            let application = app::configure().try_create().expect("the application builds");
             application.boot().await.expect("the application boots");
             application.into_router()
         })
@@ -93,10 +92,7 @@ mod tests {
     use super::*;
 
     fn q(pairs: &[(&str, &str)]) -> HashMap<String, String> {
-        pairs
-            .iter()
-            .map(|(k, v)| (k.to_string(), v.to_string()))
-            .collect()
+        pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
     }
 
     #[test]
@@ -128,10 +124,7 @@ mod tests {
     #[test]
     fn embedded_public_files_pass_through() {
         assert_eq!(original_uri("GET", "/favicon.png", &q(&[])), "/favicon.png");
-        assert_eq!(
-            original_uri("GET", "/assets/shayan.jpg", &q(&[])),
-            "/assets/shayan.jpg"
-        );
+        assert_eq!(original_uri("GET", "/assets/shayan.jpg", &q(&[])), "/assets/shayan.jpg");
         assert_eq!(
             original_uri("GET", "/google975df48759d5ace6.html", &q(&[])),
             "/google975df48759d5ace6.html"
@@ -141,17 +134,10 @@ mod tests {
     #[test]
     fn visitor_query_parameters_survive() {
         assert_eq!(
-            original_uri(
-                "GET",
-                "post",
-                &q(&[("slug", "one-silent-retry"), ("utm_source", "x")])
-            ),
+            original_uri("GET", "post", &q(&[("slug", "one-silent-retry"), ("utm_source", "x")])),
             "/blog/one-silent-retry?utm_source=x"
         );
-        assert_eq!(
-            original_uri("GET", "home", &q(&[("preview", "1")])),
-            "/?preview=1"
-        );
+        assert_eq!(original_uri("GET", "home", &q(&[("preview", "1")])), "/?preview=1");
     }
 
     #[test]
