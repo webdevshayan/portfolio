@@ -2665,6 +2665,18 @@ pre.code-wrap,
       : "rgba(" + r + "," + g + "," + b + "," + (Math.round(a * 100) / 100) + ")";
   }
 
+  function solveStop(bg, pick, threshold) {
+    var target = threshold * 1.12;
+    var lo = 0, hi = 1;
+    for (var k = 0; k < 22; k++) {
+      var mid = (lo + hi) / 2;
+      var c = [bg[0] + (pick[0] - bg[0]) * mid, bg[1] + (pick[1] - bg[1]) * mid, bg[2] + (pick[2] - bg[2]) * mid, 1];
+      if (contrast(over(c, bg), bg) >= target) hi = mid; else lo = mid;
+    }
+    var f = Math.min(1, hi * 1.15 + 0.02);
+    return [bg[0] + (pick[0] - bg[0]) * f, bg[1] + (pick[1] - bg[1]) * f, bg[2] + (pick[2] - bg[2]) * f, 1];
+  }
+
   function rebuildLayer(layer, stops) {
     var m = layer.match(/^\s*(linear|radial)-gradient\((.*)\)\s*$/);
     if (!m) return null;
@@ -2795,14 +2807,7 @@ pre.code-wrap,
       var stops = [];
       for (var si = 0; si < grads[li].g.stops.length; si++) {
         var s = grads[li].g.stops[si];
-        var col = s.col.slice();
-        for (var k = 0; k < 24 && contrast(over(col, worst.bg), worst.bg) < threshold; k++) {
-          col[0] += (pick[0] - col[0]) * 0.3;
-          col[1] += (pick[1] - col[1]) * 0.3;
-          col[2] += (pick[2] - col[2]) * 0.3;
-          col[3] = Math.min(1, col[3] + 0.3);
-        }
-        stops.push({ pos: s.pos, col: col });
+        stops.push({ pos: s.pos, col: solveStop(worst.bg, pick, threshold) });
       }
       var built = rebuildLayer(grads[li].layer, stops);
       if (!built) return;
