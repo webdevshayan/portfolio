@@ -2069,6 +2069,29 @@ pre.code-wrap,
 </head>
 <body id="top" class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary dark:selection:bg-dark-primary selection:text-light-on-primary dark:selection:text-dark-on-primary transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <input type="checkbox" id="theme-toggle-cb" class="sr-only" aria-label="Toggle light and dark mode">
+  <script data-theme-persistence>
+    /* Theme persistence: re-apply the saved toggle choice before first paint
+       (this checkbox drives the whole theme via html:has(#theme-toggle-cb:checked)),
+       then save every toggle change so the choice survives reloads and navigation. */
+    (function () {
+      var KEY = "theme";
+      function apply() {
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (e) {}
+        if (saved !== "dark" && saved !== "light") return;
+        var cb = document.getElementById("theme-toggle-cb");
+        if (cb) cb.checked = (saved === "dark");
+      }
+      apply();
+      document.addEventListener("change", function (ev) {
+        var t = ev.target;
+        if (t && t.id === "theme-toggle-cb") {
+          try { localStorage.setItem(KEY, t.checked ? "dark" : "light"); } catch (e) {}
+        }
+      }, true);
+      window.addEventListener("pageshow", apply);
+    })();
+  </script>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Transparent Header -->
@@ -2158,7 +2181,7 @@ pre.code-wrap,
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[16px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.803 7.762-5.508 3.505c-1.557.99-2.335 1.486-3.171 1.678c-.74.171-1.508.171-2.248 0c-.836-.192-1.614-.688-3.171-1.678L2.197 7.762m19.606 0C22 8.722 22 10.006 22 12c0 2.8 0 4.2-.545 5.27c-.479.941-1.244 1.706-2.185 2.185C18.2 20 16.8 20 14 20h-4c-2.8 0-4.2 0-5.27-.545c-.941-.479-1.706-1.244-2.185-2.185C2 16.2 2 14.8 2 12c0-1.994 0-3.278.197-4.238m19.606 0c-.068-.358-.185-.705-.348-1.032c-.479-.941-1.244-1.706-2.185-2.185C18.2 4 16.8 4 14 4h-4c-2.8 0-4.2 0-5.27.545c-.941.479-1.706 1.244-2.185 2.185c-.163.327-.28.674-.348 1.032"/></svg>
           <span>Email</span>
         </a>
-        <a href="https://instagram.com/webdevshayan" target="_blank" rel="noopener noreferrer" class="min-h-[46px] px-3 py-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5">
+        <a href="https://instagram.com/shayanalideveloper" target="_blank" rel="noopener noreferrer" class="min-h-[46px] px-3 py-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[16px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8m-8 4h4m9-2c0 2.609-1.132 5.09-3.103 6.799-1.971 1.71-4.586 2.48-7.169 2.111c-1.203-.17-1.805-.255-1.964-.267-.257-.02-.165-.016-.423-.014-.159 0-.34.014-.702.04l-2.153.153c-.857.062-1.286.092-1.607-.06c-.281-.133-.508-.36-.641-.641c-.152-.32-.122-.75-.06-1.607l.153-2.153c.026-.362.04-.543.04-.702.002-.258.006-.166-.014-.423-.012-.159-.098-.76-.268-1.964c-.472-3.332.954-6.65 3.698-8.599 2.743-1.949 6.345-2.205 9.337-.663 2.991 1.542 4.872 4.624 4.876 7.99Z"/></svg>
           <span>Instagram</span>
         </a>
@@ -3017,7 +3040,7 @@ pre.code-wrap,
           </button>
 
           <p class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Or <a href="mailto:webdevshayan@gmail.com?subject=Project%20Scope%20%E2%80%94%20Shayan%20Ali" class="text-light-on-surface dark:text-dark-on-surface underline hover:text-light-on-surface-variant dark:hover:text-dark-on-surface-variant">email directly</a> · <a href="https://instagram.com/webdevshayan" target="_blank" rel="noopener noreferrer" class="text-light-on-surface dark:text-dark-on-surface underline hover:text-light-on-surface-variant dark:hover:text-dark-on-surface-variant">Message on Instagram</a>
+            Or <a href="mailto:webdevshayan@gmail.com?subject=Project%20Scope%20%E2%80%94%20Shayan%20Ali" class="text-light-on-surface dark:text-dark-on-surface underline hover:text-light-on-surface-variant dark:hover:text-dark-on-surface-variant">email directly</a> · <a href="https://instagram.com/shayanalideveloper" target="_blank" rel="noopener noreferrer" class="text-light-on-surface dark:text-dark-on-surface underline hover:text-light-on-surface-variant dark:hover:text-dark-on-surface-variant">Message on Instagram</a>
           </p>
         </form>
       </div>
@@ -3042,7 +3065,7 @@ pre.code-wrap,
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[15px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.803 7.762-5.508 3.505c-1.557.99-2.335 1.486-3.171 1.678c-.74.171-1.508.171-2.248 0c-.836-.192-1.614-.688-3.171-1.678L2.197 7.762m19.606 0C22 8.722 22 10.006 22 12c0 2.8 0 4.2-.545 5.27c-.479.941-1.244 1.706-2.185 2.185C18.2 20 16.8 20 14 20h-4c-2.8 0-4.2 0-5.27-.545c-.941-.479-1.706-1.244-2.185-2.185C2 16.2 2 14.8 2 12c0-1.994 0-3.278.197-4.238m19.606 0c-.068-.358-.185-.705-.348-1.032c-.479-.941-1.244-1.706-2.185-2.185C18.2 4 16.8 4 14 4h-4c-2.8 0-4.2 0-5.27.545c-.941.479-1.706 1.244-2.185 2.185c-.163.327-.28.674-.348 1.032"/></svg>
               <span>Email directly</span>
             </a>
-            <a href="https://instagram.com/webdevshayan" target="_blank" rel="noopener noreferrer" class="footer-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface hover:border-light-outline dark:hover:border-dark-outline font-body text-label-md">
+            <a href="https://instagram.com/shayanalideveloper" target="_blank" rel="noopener noreferrer" class="footer-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface hover:border-light-outline dark:hover:border-dark-outline font-body text-label-md">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-[15px] leading-none text-light-on-surface-variant dark:text-dark-on-surface-variant pika-icon" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8m-8 4h4m9-2c0 2.609-1.132 5.09-3.103 6.799-1.971 1.71-4.586 2.48-7.169 2.111c-1.203-.17-1.805-.255-1.964-.267-.257-.02-.165-.016-.423-.014-.159 0-.34.014-.702.04l-2.153.153c-.857.062-1.286.092-1.607-.06c-.281-.133-.508-.36-.641-.641c-.152-.32-.122-.75-.06-1.607l.153-2.153c.026-.362.04-.543.04-.702.002-.258.006-.166-.014-.423-.012-.159-.098-.76-.268-1.964c-.472-3.332.954-6.65 3.698-8.599 2.743-1.949 6.345-2.205 9.337-.663 2.991 1.542 4.872 4.624 4.876 7.99Z"/></svg>
               <span>Message on Instagram</span>
             </a>
