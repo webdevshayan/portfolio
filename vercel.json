@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "functions": {
     "src/main.rs": {
-      "includeFiles": ["resources/views/**", "public/**"]
+      "includeFiles": "{resources/views/**,public/**}"
     }
   },
   "env": {
