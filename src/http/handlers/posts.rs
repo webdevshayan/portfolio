@@ -8,7 +8,7 @@ use crate::blog;
 /// grid are built here from the real posts (newest first) and injected as
 /// trusted HTML.
 pub async fn index() -> laravel::Result<View> {
-    Ok(view("pages.blog", data! {})
+    Ok(view("site::pages.blog", data! {})
         .with_html("featured_html", Html::raw(blog::featured_html()))
         .with_html("posts_html", Html::raw(blog::posts_html())))
 }
@@ -25,7 +25,7 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<View> {
     };
 
     Ok(view(
-        "posts.show",
+        "site::posts.show",
         data! {
             title_tag => post.title_tag,
             headline => post.headline,

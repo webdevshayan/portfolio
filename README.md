@@ -3,10 +3,11 @@
 The portfolio as a [Laravel Rust](https://laravel.com/rust) application
 (`laravel new --rust` shape: routes in `src/routes`, handlers in
 `src/http/handlers`, server-rendered [minijinja](https://laravel.com/rust/docs/views)
-views in `resources/views`). One Rust server owns **every** request on
-Vercel — there are no static files in the deployment, so pages, the blog,
-the quote API, and assets like the favicon and OG images are all answered
-by the application itself.
+views embedded from `resources/views`). One Rust server owns **every**
+request on Vercel: there are no static files in the deployment at all —
+pages, the blog, the quote API, and files like the favicon and OG images
+are all served by the application, straight out of the compiled binary.
+The serverless bundle is the binary alone.
 
 ## Layout
 
@@ -18,8 +19,8 @@ by the application itself.
 | `src/blog.rs` | Blog engine: `.md` posts from `content/blog/`, comrak GFM, TOC, read time |
 | `src/quote.rs` | Quote form validation core (allowlists mirror the UI exactly) |
 | `src/db.rs` | Turso (libSQL) over HTTP in production, embedded SQLite in development |
-| `resources/views/` | The pages — pixel-identical to the original design |
-| `public/` | Files the framework serves inside the router: favicon, OG images, `robots.txt`, `sitemap.xml`, `llms.txt`, Google verification, photo |
+| `resources/views/` | The pages — pixel-identical to the original design, embedded into the binary at build time (`laravel::embed!`) |
+| `public/` | Files served from the binary by the allowlist handler: favicon, OG images, `robots.txt`, `sitemap.xml`, `llms.txt`, Google verification, photo |
 | `content/blog/` | Blog posts as `.md` files |
 | `.agents/skills/` | Framework guides bundled with Laravel Rust |
 

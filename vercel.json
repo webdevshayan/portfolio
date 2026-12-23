@@ -1,11 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
-  "functions": {
-    "src/main.rs": {
-      "includeFiles": "{resources/views/**,public/**}"
-    }
-  },
   "env": {
     "APP_ENV": "production",
     "APP_DEBUG": "false",

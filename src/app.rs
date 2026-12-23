@@ -15,6 +15,12 @@ use crate::routes;
 /// no writable filesystem outside `/tmp`.
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
+        .with_views(|views, _| {
+            // The pages ship embedded in the binary, so the deployed
+            // application reads no templates from disk: one serverless
+            // bundle carries code, views, blog posts, and files alike.
+            views.namespace("site", laravel::embed!("resources/views"));
+        })
         .with_routing(|routing, _| {
             // Groupless routes: no session, no CSRF check, no prefix. The
             // marketing pages, the blog, and the /up health check live here.
