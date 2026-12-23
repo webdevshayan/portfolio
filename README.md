@@ -1,0 +1,56 @@
+# Shayan Ali — Portfolio, on Laravel Rust
+
+The portfolio as a [Laravel Rust](https://laravel.com/rust) application
+(`laravel new --rust` shape: routes in `src/routes`, handlers in
+`src/http/handlers`, server-rendered [minijinja](https://laravel.com/rust/docs/views)
+views in `resources/views`). One Rust server owns **every** request on
+Vercel — there are no static files in the deployment, so pages, the blog,
+the quote API, and assets like the favicon and OG images are all answered
+by the application itself.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `src/routes/web.rs` | Marketing pages, blog, `/up`, fallback |
+| `src/routes/api.rs` | `POST /api/quote` (stateless, no CSRF, works without JavaScript) |
+| `src/http/handlers/` | Thin handlers: pages' blog engine glue, quote store, health |
+| `src/blog.rs` | Blog engine: `.md` posts from `content/blog/`, comrak GFM, TOC, read time |
+| `src/quote.rs` | Quote form validation core (allowlists mirror the UI exactly) |
+| `src/db.rs` | Turso (libSQL) over HTTP in production, embedded SQLite in development |
+| `resources/views/` | The pages — pixel-identical to the original design |
+| `public/` | Files the framework serves inside the router: favicon, OG images, `robots.txt`, `sitemap.xml`, `llms.txt`, Google verification, photo |
+| `content/blog/` | Blog posts as `.md` files |
+| `.agents/skills/` | Framework guides bundled with Laravel Rust |
+
+## Environment
+
+Copy `.env.example` to `.env` for local development:
+
+- **Production** — `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` (libSQL over HTTP).
+- **Development** — neither set: an embedded SQLite file at `DEV_DATABASE_PATH`
+  (default `data/dev.db`) is created and migrated automatically.
+
+## Run locally
+
+```shell
+cargo run --release
+# http://127.0.0.1:8000
+```
+
+## Test
+
+```shell
+cargo test
+```
+
+Feature tests drive the real router: every page, the public files, the blog
+end-to-end, and the full quote-form contract (valid submission persists,
+forged subject is rejected).
+
+## Deploy
+
+Push to `main`. GitHub Actions builds with Vercel's Rust runtime and deploys
+a prebuilt production bundle; `vercel.json` carries environment defaults,
+security headers, and the `/posts` → `/blog` redirects. The Vercel build
+cross-compiles with `cargo zigbuild`, which the workflow installs first.

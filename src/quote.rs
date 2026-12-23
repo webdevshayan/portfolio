@@ -131,25 +131,27 @@ mod tests {
     async fn ampersand_scope_value_is_accepted_verbatim() {
         let db = std::env::temp_dir().join(format!("pf-quote-amp-{}.db", std::process::id()));
         let _ = std::fs::remove_file(&db);
-        let c = dev_cfg(&db);
         let body = b"name=Hina+Raza&contact=%40hina&subject=Scope%3A%20Answer%20Engine%20Optimization%20%28Google%20AI%20%26%20ChatGPT%29&reply_via=Google+Meet";
         let parsed = parse_and_validate(body).expect("valid");
-        assert_eq!(parsed.subject, "Scope: Answer Engine Optimization (Google AI & ChatGPT)");
+        assert_eq!(
+            parsed.subject,
+            "Scope: Answer Engine Optimization (Google AI & ChatGPT)"
+        );
         assert_eq!(parsed.reply_via, "Google Meet");
         let _ = std::fs::remove_file(&db);
     }
 
     #[test]
     fn redirect_targets() {
-        assert!(redirect_target(Some("https://webdevshayan.vercel.app/quote"), true)
-            .starts_with("/quote?submitted=1"));
+        assert!(redirect_target(Some("https://webdevshayan.vercel.app/quote"), true).starts_with("/quote?submitted=1"));
         assert!(redirect_target(None, true).starts_with("/?submitted=1"));
         assert!(redirect_target(Some("https://webdevshayan.vercel.app/"), false).contains("error=1"));
     }
 
     #[test]
     fn name_must_be_long_enough() {
-        let body = b"name=a&contact=abc%40def.com&subject=Scope%3A%20Business%20Landing%20Page%20%28%24380%29&reply_via=Email";
+        let body =
+            b"name=a&contact=abc%40def.com&subject=Scope%3A%20Business%20Landing%20Page%20%28%24380%29&reply_via=Email";
         assert!(parse_and_validate(body).is_err());
     }
 }

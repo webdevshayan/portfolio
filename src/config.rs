@@ -16,8 +16,7 @@ impl DbConfig {
         Self {
             turso_url: var("TURSO_DATABASE_URL"),
             turso_token: var("TURSO_AUTH_TOKEN"),
-            dev_path: var("DEV_DATABASE_PATH")
-                .unwrap_or_else(|| "data/dev.db".to_string()),
+            dev_path: var("DEV_DATABASE_PATH").unwrap_or_else(|| "data/dev.db".to_string()),
         }
     }
 

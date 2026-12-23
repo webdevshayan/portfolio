@@ -1,0 +1,52 @@
+use laravel::testing::prelude::*;
+
+#[laravel::test]
+async fn the_home_page_renders(app: Application) {
+    app.get("/").await.assert_ok().assert_see("Shayan Ali");
+}
+
+#[laravel::test]
+async fn every_marketing_page_renders(app: Application) {
+    for path in ["/work", "/capabilities", "/packages", "/process", "/faq", "/quote"] {
+        app.get(path).await.assert_ok();
+    }
+}
+
+#[laravel::test]
+async fn the_blog_index_renders(app: Application) {
+    app.get("/blog").await.assert_ok().assert_see("FEATURED");
+}
+
+#[laravel::test]
+async fn a_blog_post_renders(app: Application) {
+    app.get("/blog/laravel-rust-monolith-compiler")
+        .await
+        .assert_ok()
+        .assert_see("Shayan Ali");
+}
+
+#[laravel::test]
+async fn an_unknown_slug_is_a_404(app: Application) {
+    app.get("/blog/does-not-exist").await.assert_status(404);
+}
+
+#[laravel::test]
+async fn the_health_endpoint_answers(app: Application) {
+    app.get("/up").await.assert_ok();
+}
+
+#[laravel::test]
+async fn public_files_are_served_by_the_application(app: Application) {
+    for path in [
+        "/favicon.png",
+        "/apple-touch-icon.png",
+        "/og-light.jpg",
+        "/og-dark.jpg",
+        "/robots.txt",
+        "/sitemap.xml",
+        "/llms.txt",
+        "/assets/shayan.jpg",
+    ] {
+        app.get(path).await.assert_ok();
+    }
+}
