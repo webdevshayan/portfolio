@@ -40,12 +40,17 @@ jobs:
                   pip3 install --quiet cargo-zigbuild ziglang \
                       || pip3 install --quiet --break-system-packages cargo-zigbuild ziglang
                   BIN_DIR="$(python3 -m site --user-base 2>/dev/null)/bin"
-                  if [ -d "$BIN_DIR" ]; then echo "$BIN_DIR" >> "$GITHUB_PATH"; fi
-                  echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
-                  echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+                  # pip's scripts directory only reaches this step's shell
+                  # through an explicit export; GITHUB_PATH appends take
+                  # effect from the next step on, so export here AND record
+                  # for the `vercel build` step that runs cargo zigbuild.
+                  export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$BIN_DIR:$PATH"
                   rustup target add x86_64-unknown-linux-gnu
                   command -v cargo-zigbuild
                   zig version
+                  for dir in "$BIN_DIR" "$HOME/.local/bin" "$HOME/.cargo/bin"; do
+                      [ -d "$dir" ] && echo "$dir" >> "$GITHUB_PATH"
+                  done
 
             - name: Install Vercel CLI
               run: npm install -g vercel@latest
