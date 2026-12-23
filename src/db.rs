@@ -42,6 +42,22 @@ impl From<std::io::Error> for DbError {
 
 pub type DbResult<T> = Result<T, DbError>;
 
+/// Turso hands out `libsql://` URLs, but the Hrana HTTP API lives on plain
+/// HTTPS at the same host. Translate the wire schemes; leave real http(s)
+/// untouched.
+fn to_http_url(url: &str) -> String {
+    let trimmed = url.trim_end_matches('/');
+    if let Some(rest) = trimmed.strip_prefix("libsql://") {
+        format!("https://{rest}")
+    } else if let Some(rest) = trimmed.strip_prefix("wss://") {
+        format!("https://{rest}")
+    } else if let Some(rest) = trimmed.strip_prefix("ws://") {
+        format!("http://{rest}")
+    } else {
+        trimmed.to_string()
+    }
+}
+
 /// Database handle. Same two modes the libsql build had, one enum.
 #[derive(Clone)]
 pub enum Db {
@@ -68,7 +84,7 @@ impl Db {
                     .build()
                     .map_err(|e| DbError(format!("http client: {e}")))?;
                 let db = Db::Remote(Turso {
-                    url: url.trim_end_matches('/').to_string(),
+                    url: to_http_url(&url),
                     token,
                     http,
                 });
@@ -421,6 +437,14 @@ mod tests {
             body: "Need a landing page".into(),
             source: "/quote".into(),
         }
+    }
+
+    #[test]
+    fn scheme_normalization() {
+        assert_eq!(to_http_url("libsql://db-org.turso.io"), "https://db-org.turso.io");
+        assert_eq!(to_http_url("libsql://db-org.turso.io/"), "https://db-org.turso.io");
+        assert_eq!(to_http_url("https://db.example.com/"), "https://db.example.com");
+        assert_eq!(to_http_url("http://127.0.0.1:8080/"), "http://127.0.0.1:8080");
     }
 
     #[tokio::test]
