@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
 default-run = "portfolio"
-description = "Portfolio of Shayan Ali as a Laravel Rust application (laravel new --rust). Server-rendered minijinja views, a working quote form on Turso (production) / SQLite (development), and a .md-file blog. Deployed to Vercel through the Rust runtime's api/index.rs function, which boots the application and hands it every request."
+description = "Portfolio of Shayan Ali as a Laravel Rust application (laravel new --rust). Server-rendered minijinja views, a working quote form on Turso over Hrana-over-HTTP (production) / a JSONL store (development), and a .md-file blog. Deployed to Vercel through the Rust runtime's api/index.rs function, which boots the application and hands it every request."
 publish = false
 
 # `default-run` names the binary `cargo run` builds for local development.
@@ -34,9 +34,20 @@ serde_json = "1"
 comrak = "1"
 include_dir = "0.7"
 form_urlencoded = "1"
-libsql = "0.10"
+# Turso Hrana-over-HTTP client rides reqwest's rustls 0.23 stack (the same
+# patched TLS the framework ships); the libsql crate pins hyper-rustls 0.25
+# -> rustls 0.22, which no release fixes (Dependabot alerts #1-#8).
+reqwest = { version = "0.13", default-features = false, features = [
+    "json",
+    "rustls-no-provider",
+] }
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
+[dev-dependencies]
+# The db unit tests build a bare reqwest client; the aws-lc-rs provider that
+# the framework installs in production must be present in tests too.
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }
+
 [profile.dev]
 debug = "line-tables-only"
 

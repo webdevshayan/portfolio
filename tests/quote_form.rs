@@ -1,12 +1,12 @@
 use laravel::testing::prelude::*;
 
 /// The full quote-form contract, over real HTTP against the router: a valid
-/// submission persists into the dev SQLite database and 303-redirects back
+/// submission persists into the dev JSONL store and 303-redirects back
 /// with `submitted=1`; a forged subject is rejected with `error=1` and
 /// nothing is stored.
 #[laravel::test]
 async fn the_quote_form_persists_and_redirects(app: Application) {
-    let db = std::env::temp_dir().join(format!("pf-quote-test-{}.db", std::process::id()));
+    let db = std::env::temp_dir().join(format!("pf-quote-test-{}.jsonl", std::process::id()));
     let _ = std::fs::remove_file(&db);
     // Safe: async tests run on a current-thread runtime, so nothing reads
     // the environment concurrently while it is updated.
@@ -24,7 +24,7 @@ async fn the_quote_form_persists_and_redirects(app: Application) {
         .await;
     ok.assert_status(303).assert_redirect_contains("submitted=1");
 
-    let conn = app::db::connect(&app::config::DbConfig::from_env())
+    let conn = app::db::Db::connect(&app::config::DbConfig::from_env())
         .await
         .expect("connect to dev database");
     assert_eq!(

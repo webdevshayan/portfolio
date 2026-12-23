@@ -74,7 +74,7 @@ pub async fn process(body: &[u8], referer: Option<&str>, cfg: &DbConfig) -> (u16
     match parse_and_validate(body) {
         Ok(mut sub) => {
             sub.source = referer_path(referer).await;
-            let ok = match crate::db::connect(cfg).await {
+            let ok = match crate::db::Db::connect(cfg).await {
                 Ok(conn) => sub.save(&conn).await.is_ok(),
                 Err(_) => false,
             };
@@ -101,35 +101,35 @@ mod tests {
 
     #[tokio::test]
     async fn valid_submission_persists() {
-        let db = std::env::temp_dir().join(format!("pf-quote-ok-{}.db", std::process::id()));
+        let db = std::env::temp_dir().join(format!("pf-quote-ok-{}.jsonl", std::process::id()));
         let _ = std::fs::remove_file(&db);
         let c = dev_cfg(&db);
         let body = b"name=Hamza+Tariq&contact=hamza%40example.com&subject=Scope%3A%20Business%20Landing%20Page%20%28%24380%29&reply_via=WhatsApp&body=Need+a+landing+page+for+a+clinic";
         let (status, loc) = process(body, Some("https://webdevshayan.vercel.app/quote"), &c).await;
         assert_eq!(status, 303);
         assert!(loc.starts_with("/quote?submitted=1#quote-form"), "loc: {loc}");
-        let conn = crate::db::connect(&c).await.expect("db");
+        let conn = crate::db::Db::connect(&c).await.expect("db");
         assert_eq!(QuoteSubmission::count(&conn).await.unwrap(), 1);
         let _ = std::fs::remove_file(&db);
     }
 
     #[tokio::test]
     async fn forged_subject_is_rejected() {
-        let db = std::env::temp_dir().join(format!("pf-quote-bad-{}.db", std::process::id()));
+        let db = std::env::temp_dir().join(format!("pf-quote-bad-{}.jsonl", std::process::id()));
         let _ = std::fs::remove_file(&db);
         let c = dev_cfg(&db);
         let body = b"name=Attacker&contact=attacker%40example.com&subject=Free+Consulting&reply_via=Email";
         let (status, loc) = process(body, None, &c).await;
         assert_eq!(status, 303);
         assert!(loc.starts_with("/?error=1#quote-form"), "loc: {loc}");
-        let conn = crate::db::connect(&c).await.expect("db");
+        let conn = crate::db::Db::connect(&c).await.expect("db");
         assert_eq!(QuoteSubmission::count(&conn).await.unwrap(), 0);
         let _ = std::fs::remove_file(&db);
     }
 
     #[tokio::test]
     async fn ampersand_scope_value_is_accepted_verbatim() {
-        let db = std::env::temp_dir().join(format!("pf-quote-amp-{}.db", std::process::id()));
+        let db = std::env::temp_dir().join(format!("pf-quote-amp-{}.jsonl", std::process::id()));
         let _ = std::fs::remove_file(&db);
         let body = b"name=Hina+Raza&contact=%40hina&subject=Scope%3A%20Answer%20Engine%20Optimization%20%28Google%20AI%20%26%20ChatGPT%29&reply_via=Google+Meet";
         let parsed = parse_and_validate(body).expect("valid");
