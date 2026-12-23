@@ -4,19 +4,29 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
 default-run = "portfolio"
-description = "Portfolio of Shayan Ali as a Laravel Rust application (laravel new --rust). Server-rendered minijinja views, a working quote form on Turso (production) / SQLite (development), and a .md-file blog. Deployed to Vercel as a standalone Rust server that owns every route."
+description = "Portfolio of Shayan Ali as a Laravel Rust application (laravel new --rust). Server-rendered minijinja views, a working quote form on Turso (production) / SQLite (development), and a .md-file blog. Deployed to Vercel through the Rust runtime's api/index.rs function, which boots the application and hands it every request."
 publish = false
 
-# `default-run` names the binary Vercel's standalone Rust runtime deploys.
-# The library is always named `app` in a Laravel Rust application.
+# `default-run` names the binary `cargo run` builds for local development.
+# Vercel deploys the other binary: its Rust runtime turns `api/*.rs` files
+# into serverless functions - the only project shape its detector picks up -
+# so `api/index.rs` is a thin adapter that boots the application and hands it
+# every request (see api/index.rs).
 [lib]
 name = "app"
 path = "src/lib.rs"
+
+[[bin]]
+name = "index"
+path = "api/index.rs"
 
 [dependencies]
 laravel-rust = { version = "0.5", default-features = false, features = ["minijinja"] }
 mimalloc = "0.1"
 http = "1"
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+vercel_runtime = "2.4"
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 serde = { version = "1", features = ["derive"] }

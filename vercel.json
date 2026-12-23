@@ -6,45 +6,43 @@
     "APP_DEBUG": "false",
     "APP_URL": "https://webdevshayan.vercel.app"
   },
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?route=home" },
+    { "source": "/work", "destination": "/api/index?route=work" },
+    { "source": "/packages", "destination": "/api/index?route=packages" },
+    { "source": "/capabilities", "destination": "/api/index?route=capabilities" },
+    { "source": "/process", "destination": "/api/index?route=process" },
+    { "source": "/faq", "destination": "/api/index?route=faq" },
+    { "source": "/quote", "destination": "/api/index?route=quote" },
+    { "source": "/blog", "destination": "/api/index?route=blog" },
+    { "source": "/blog/:slug", "destination": "/api/index?route=post&slug=:slug" },
+    { "source": "/api/quote", "destination": "/api/index?route=quote" },
+    { "source": "/up", "destination": "/api/index?route=up" },
+    { "source": "/favicon.png", "destination": "/api/index?route=/favicon.png" },
+    { "source": "/apple-touch-icon.png", "destination": "/api/index?route=/apple-touch-icon.png" },
+    { "source": "/logo.png", "destination": "/api/index?route=/logo.png" },
+    { "source": "/og-light.jpg", "destination": "/api/index?route=/og-light.jpg" },
+    { "source": "/og-dark.jpg", "destination": "/api/index?route=/og-dark.jpg" },
+    { "source": "/robots.txt", "destination": "/api/index?route=/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/api/index?route=/sitemap.xml" },
+    { "source": "/llms.txt", "destination": "/api/index?route=/llms.txt" },
+    { "source": "/google975df48759d5ace6.html", "destination": "/api/index?route=/google975df48759d5ace6.html" },
+    { "source": "/assets/shayan.jpg", "destination": "/api/index?route=/assets/shayan.jpg" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
   ],
   "redirects": [
-    {
-      "source": "/posts",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/posts/:path*",
-      "destination": "/blog/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/notes",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/notes/:path*",
-      "destination": "/blog/:path*",
-      "permanent": true
-    }
+    { "source": "/posts", "destination": "/blog", "permanent": true },
+    { "source": "/posts/:path*", "destination": "/blog/:path*", "permanent": true },
+    { "source": "/notes", "destination": "/blog", "permanent": true },
+    { "source": "/notes/:path*", "destination": "/blog/:path*", "permanent": true }
   ]
 }
