@@ -173,8 +173,8 @@ mod tests {
     #[test]
     fn blog_slugs_rebuild_the_post_path() {
         assert_eq!(
-            original_uri("GET", "post", &q(&[("slug", "renumber-is-a-migration")])),
-            "/blog/renumber-is-a-migration"
+            original_uri("GET", "post", &q(&[("slug", "how-much-does-a-website-cost-2026")])),
+            "/blog/how-much-does-a-website-cost-2026"
         );
         assert_eq!(original_uri("GET", "post", &q(&[])), "/blog");
     }
@@ -192,8 +192,8 @@ mod tests {
     #[test]
     fn visitor_query_parameters_survive() {
         assert_eq!(
-            original_uri("GET", "post", &q(&[("slug", "one-silent-retry"), ("utm_source", "x")])),
-            "/blog/one-silent-retry?utm_source=x"
+            original_uri("GET", "post", &q(&[("slug", "aeo-get-recommended-by-chatgpt-gemini-claude"), ("utm_source", "x")])),
+            "/blog/aeo-get-recommended-by-chatgpt-gemini-claude?utm_source=x"
         );
         assert_eq!(original_uri("GET", "home", &q(&[("preview", "1")])), "/?preview=1");
     }
