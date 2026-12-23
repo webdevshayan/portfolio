@@ -1,28 +1,23 @@
-node_modules/
-.next/
-.vercel/
+# Rust build artifacts + local dev database
+target/
+data/
+
+# Environment secrets - never committed
 .env
 .env.*
 !.env.example
 .secrets/
-.tmp/
-.tmp_*
-upload/
-scripts/
-work/
-sweep/
-skills/
-agent-droid/
-agent-droid.json
+
+# Vercel
+.vercel/
+
+# Node (Vercel CLI)
+node_modules/
+
+# Local scratch
 *.log
 .DS_Store
-tool-results/
+upload/
 download/
-staging/
-staging-final/
-.opt/
-.opt-go/
-
-# Rust build artifacts + local dev database
-target/
-data/
+scripts/
+tmp/

@@ -3,7 +3,7 @@
 //   - embedded SQLite file in development: data/dev.db
 // One migration API, idempotent DDL, same typed model code on both modes.
 use crate::config::DbConfig;
-use libsql::{params, Builder, Connection};
+use libsql::{Builder, Connection, params};
 
 pub const SCHEMA: &str = "CREATE TABLE IF NOT EXISTS quote_submissions (\
 id INTEGER PRIMARY KEY AUTOINCREMENT, \

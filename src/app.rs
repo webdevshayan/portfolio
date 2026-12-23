@@ -1,11 +1,14 @@
-use laravel::foundation::ApplicationBuilder;
 use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
 
 use crate::routes;
 
 /// Application configuration, in the Laravel Rust convention: routes are
 /// registered in `src/routes`, handlers live in `src/http/handlers`, and the
-/// pages themselves are views under `resources/views`.
+/// pages themselves are views under `resources/views`. Files in `public/`
+/// (favicon, OG images, robots.txt, sitemap.xml, llms.txt, the Google
+/// verification file) are served by the framework's public-file server, so
+/// every request - assets included - is answered by this application.
 ///
 /// Neither route group below mounts sessions or encrypted cookies, so no
 /// `APP_KEY` and no session storage are required - the serverless runtime has
@@ -24,8 +27,7 @@ pub fn configure() -> ApplicationBuilder {
             // The server answers for the production domain, the *.vercel.app
             // preview domains, and localhost during development, and it keeps
             // no host-dependent state (no sessions, no signed URLs), so any
-            // host is trusted - the same behavior the site had before the
-            // framework added its host check.
+            // host is trusted.
             middleware.trust_hosts(["*"]);
         })
 }

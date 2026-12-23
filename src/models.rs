@@ -2,7 +2,7 @@
 // values the quote form submits, so a crafted request can never invent a
 // scope or a reply channel that the UI does not offer.
 use crate::db;
-use libsql::{params, Connection};
+use libsql::{Connection, params};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct QuoteSubmission {
@@ -27,15 +27,20 @@ impl QuoteSubmission {
         conn.execute(
             "INSERT INTO quote_submissions (name, contact, subject, reply_via, body, source) \
              VALUES (?, ?, ?, ?, ?, ?)",
-            params![self.name.as_str(), self.contact.as_str(), self.subject.as_str(), self.reply_via.as_str(), self.body.as_str(), self.source.as_str()],
+            params![
+                self.name.as_str(),
+                self.contact.as_str(),
+                self.subject.as_str(),
+                self.reply_via.as_str(),
+                self.body.as_str(),
+                self.source.as_str()
+            ],
         )
         .await
     }
 
     pub async fn count(conn: &Connection) -> Result<i64, libsql::Error> {
-        let mut rows = conn
-            .query("SELECT COUNT(*) FROM quote_submissions", params![])
-            .await?;
+        let mut rows = conn.query("SELECT COUNT(*) FROM quote_submissions", params![]).await?;
         match rows.next().await? {
             Some(row) => Ok(row.get::<i64>(0)?),
             None => Ok(0),

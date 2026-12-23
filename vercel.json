@@ -1,10 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
-    "api/index.rs": {
-      "includeFiles": "resources/views/**"
+    "src/main.rs": {
+      "includeFiles": ["resources/views/**", "public/**"]
     }
   },
   "env": {
@@ -12,52 +11,6 @@
     "APP_DEBUG": "false",
     "APP_URL": "https://webdevshayan.vercel.app"
   },
-  "rewrites": [
-    {
-      "source": "/api/quote",
-      "destination": "/api/index?route=quote"
-    },
-    {
-      "source": "/up",
-      "destination": "/api/index?route=up"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/api/index?route=post&slug=:slug"
-    },
-    {
-      "source": "/",
-      "destination": "/api/index?route=page&page=home"
-    },
-    {
-      "source": "/work",
-      "destination": "/api/index?route=page&page=work"
-    },
-    {
-      "source": "/capabilities",
-      "destination": "/api/index?route=page&page=capabilities"
-    },
-    {
-      "source": "/packages",
-      "destination": "/api/index?route=page&page=packages"
-    },
-    {
-      "source": "/process",
-      "destination": "/api/index?route=page&page=process"
-    },
-    {
-      "source": "/faq",
-      "destination": "/api/index?route=page&page=faq"
-    },
-    {
-      "source": "/quote",
-      "destination": "/api/index?route=page&page=quote"
-    },
-    {
-      "source": "/blog",
-      "destination": "/api/index?route=page&page=blog"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -2,8 +2,8 @@
 // the binary at build time, so the function has no runtime filesystem
 // dependency). Markdown is rendered with comrak; the view data is assembled
 // here and the HTML shell lives in resources/views/posts/show.html.
-use comrak::{markdown_to_html, Options};
-use include_dir::{include_dir, Dir};
+use comrak::{Options, markdown_to_html};
+use include_dir::{Dir, include_dir};
 use serde_json::json;
 
 pub static BLOG: Dir = include_dir!("$CARGO_MANIFEST_DIR/content/blog");
@@ -63,9 +63,7 @@ pub fn split_frontmatter(raw: &str) -> Option<(PostMeta, String)> {
     let rest = raw.strip_prefix("---\n")?;
     let end = rest.find("\n---")?;
     let fm = &rest[..end];
-    let body = rest[end + 4..]
-        .trim_start_matches(['\n', '\r'])
-        .to_string();
+    let body = rest[end + 4..].trim_start_matches(['\n', '\r']).to_string();
 
     let (mut title, mut description, mut date) = (None, None, None);
     let mut tags: Vec<String> = Vec::new();
@@ -108,8 +106,18 @@ pub fn date_human(iso: &str) -> String {
         return iso.to_string();
     }
     const MONTHS: [&str; 12] = [
-        "January", "February", "March", "April", "May", "June", "July",
-        "August", "September", "October", "November", "December",
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
     ];
     match (p[0].parse::<u32>(), p[1].parse::<u32>(), p[2].parse::<u32>()) {
         (Ok(y), Ok(m), Ok(d)) if (1..=12).contains(&m) && (1..=31).contains(&d) => {
@@ -238,11 +246,7 @@ pub fn render_post(slug: &str) -> Option<RenderedPost> {
         description: esc(&meta.description),
         date_iso: meta.date.clone(),
         date_line: format!("{} · Shayan Ali", esc(&date_human(&meta.date))),
-        tags_line: esc(
-            meta.tags_line
-                .as_deref()
-                .unwrap_or(&meta.tags.join(" · ")),
-        ),
+        tags_line: esc(meta.tags_line.as_deref().unwrap_or(&meta.tags.join(" · "))),
         content,
         nav: post_nav(&meta),
         article_tags: article_tags(&meta.tags),
@@ -256,7 +260,7 @@ pub fn render_post(slug: &str) -> Option<RenderedPost> {
 /// Estimated read time: ~200 words per minute, minimum 1.
 fn read_minutes(body: &str) -> usize {
     let words = body.split_whitespace().count();
-    ((words + 199) / 200).max(1)
+    words.div_ceil(200).max(1)
 }
 
 /// Pull the h2/h3 headings (comrak emitted `id` attributes) out of the
@@ -265,11 +269,17 @@ fn extract_toc(html: &str) -> (String, usize) {
     let mut items = String::new();
     let mut rest = html;
     while let Some(pos) = rest.find("<h2 id=").or_else(|| rest.find("<h3 id=")) {
-        let Some(tag_end) = rest[pos..].find('>').map(|i| pos + i) else { break };
-        let Some(id_start) = rest[pos..].find("id=\"").map(|i| pos + i + 4) else { break };
+        let Some(tag_end) = rest[pos..].find('>').map(|i| pos + i) else {
+            break;
+        };
+        let Some(id_start) = rest[pos..].find("id=\"").map(|i| pos + i + 4) else {
+            break;
+        };
         let id = rest[id_start..].split('\"').next().unwrap_or("");
         let text_start = tag_end + 1;
-        let Some(text_end) = rest[text_start..].find("</h").map(|i| text_start + i) else { break };
+        let Some(text_end) = rest[text_start..].find("</h").map(|i| text_start + i) else {
+            break;
+        };
         let text = strip_tags(&rest[text_start..text_end]);
         if !id.is_empty() && !text.trim().is_empty() {
             items.push_str(&format!(
@@ -295,9 +305,7 @@ fn strip_tags(s: &str) -> String {
             _ => {}
         }
     }
-    out.replace("&amp;", "&")
-        .replace("&#x27;", "'")
-        .replace("&quot;", "\"")
+    out.replace("&amp;", "&").replace("&#x27;", "'").replace("&quot;", "\"")
 }
 
 /// Which filter bucket a post belongs to, following the pure-CSS filter on
@@ -331,8 +339,7 @@ fn category_label(cat: &str) -> &str {
 /// First markdown paragraph of the body, tag-free: the card summary.
 fn first_paragraph(body: &str) -> String {
     body.lines()
-        .filter(|l| !l.trim().is_empty() && !l.starts_with('#'))
-        .next()
+        .find(|l| !l.trim().is_empty() && !l.starts_with('#'))
         .map(|l| strip_tags(&markdown_to_html(l, &Options::default())))
         .map(|s| s.trim().to_string())
         .unwrap_or_default()
@@ -357,9 +364,7 @@ pub fn list_posts() -> Vec<PostSummary> {
         .files()
         .filter_map(|f| {
             let name = f.path().file_name()?.to_str()?;
-            let slug = name
-                .strip_suffix(".md")
-                .or_else(|| name.strip_suffix(".mdx"))?;
+            let slug = name.strip_suffix(".md").or_else(|| name.strip_suffix(".mdx"))?;
             let raw = std::str::from_utf8(f.contents()).ok()?;
             let (meta, body) = split_frontmatter(raw)?;
             Some((slug.to_string(), meta, body))
@@ -488,7 +493,10 @@ mod tests {
     #[test]
     fn renders_laravel_post_end_to_end() {
         let post = render_post("laravel-rust-monolith-compiler").expect("renders");
-        assert!(post.title_tag.contains("Laravel Rust: the monolith just got a compiler"));
+        assert!(
+            post.title_tag
+                .contains("Laravel Rust: the monolith just got a compiler")
+        );
         assert!(post.title_tag.ends_with("— Shayan Ali"));
         assert!(post.content.contains("What the compiler actually buys you"));
         assert!(post.content.contains("<code>Post::votes.gt(100)</code>"));
@@ -508,7 +516,7 @@ mod tests {
         let posts = list_posts();
         assert!(posts.len() >= 10, "expected the full blog index");
         for pair in posts.windows(2) {
-            assert!(pair[0].date_line.len() > 0 && pair[1].slug != "");
+            assert!(!pair[0].date_line.is_empty() && !pair[1].slug.is_empty());
         }
         let featured = featured_html();
         assert!(featured.contains("FEATURED"));

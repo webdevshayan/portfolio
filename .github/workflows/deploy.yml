@@ -26,17 +26,25 @@ jobs:
         steps:
             - uses: actions/checkout@v7
 
-            - uses: actions/setup-node@v7
-              with:
-                  node-version: 24
+            - name: Update stable toolchain
+              run: rustup update stable --no-self-update
 
-            # Vercel's Rust runtime cross-builds with `cargo zigbuild`
+            # `vercel build` outside Vercel's own builders (a prebuilt
+            # deployment) cross-compiles for Linux with `cargo zigbuild`
             # (zig is the linker). The runner ships cargo but not the
-            # cargo-zigbuild subcommand, so install it plus zig first.
+            # cargo-zigbuild subcommand, so install it plus zig first and
+            # make sure both land on PATH; the trailing version check fails
+            # this step loudly if cargo still cannot find zigbuild.
             - name: Install cargo-zigbuild and zig
               run: |
-                  pip3 install --quiet cargo-zigbuild ziglang
+                  pip3 install --quiet cargo-zigbuild ziglang \
+                      || pip3 install --quiet --break-system-packages cargo-zigbuild ziglang
+                  BIN_DIR="$(python3 -m site --user-base 2>/dev/null)/bin"
+                  if [ -d "$BIN_DIR" ]; then echo "$BIN_DIR" >> "$GITHUB_PATH"; fi
+                  echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+                  echo "$HOME/.local/bin" >> "$GITHUB_PATH"
                   rustup target add x86_64-unknown-linux-gnu
+                  cargo zigbuild --version
 
             - name: Install Vercel CLI
               run: npm install -g vercel@latest
@@ -46,24 +54,6 @@ jobs:
 
             - name: Build
               run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
-
-            # Views are read from resources/views at runtime, so they must
-            # travel inside the function bundle. includeFiles in vercel.json
-            # requests this; this copy adds them to every function bundle the
-            # build actually produced, and never invents a new one.
-            - name: Ship views into the function bundle
-              run: |
-                  set -e
-                  echo "functions/ output:"
-                  find .vercel/output/functions -maxdepth 2 | head -20
-                  found=0
-                  while IFS= read -r -d '' d; do
-                      mkdir -p "$d/resources"
-                      cp -R resources/views "$d/resources/"
-                      found=1
-                  done < <(find .vercel/output/functions -type d -name '*.func' -print0)
-                  echo "views shipped into $found bundle(s)"
-                  [ "$found" = "1" ]
 
             - name: Deploy to production
               run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

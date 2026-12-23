@@ -1,15 +1,15 @@
-node_modules
-.next
-.vercel
-.github
-.secrets
-.tmp
-.tmp_*
-upload
-scripts
-work
-sweep
-skills
-agent-droid
-agent-droid.json
+# Only the build inputs travel to the build: everything the Rust binary
+# needs at compile time, the views and public files it ships into the
+# function bundle, and the workflow configs. Nothing else becomes part of
+# the deployment, so there are no static files for Vercel to serve - every
+# request is answered by the application.
+.github/
+.agents/
+target/
+.vercel/
+data/
+.env
+.env.*
 *.log
+.DS_Store
+README.md
