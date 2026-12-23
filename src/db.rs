@@ -91,13 +91,33 @@ impl Db {
                 db.migrate().await?;
                 Ok(db)
             }
-            // Development: append-only JSONL file.
+            // Development (or an environment without Turso credentials):
+            // append-only JSONL file. Serverless filesystems expose a
+            // read-only image, so when the configured path cannot be opened
+            // the store falls back to /tmp - submissions are accepted there
+            // for the instance's lifetime instead of erroring the form.
             _ => {
                 let path = PathBuf::from(&cfg.dev_path);
                 if let Some(parent) = path.parent() {
                     let _ = std::fs::create_dir_all(parent);
                 }
-                let db = Db::Local(path);
+                let usable = if std::fs::OpenOptions::new()
+                    .create(true)
+                    .append(true)
+                    .open(&path)
+                    .is_ok()
+                {
+                    path
+                } else {
+                    let fallback = std::env::temp_dir().join("portfolio-quotes.jsonl");
+                    std::fs::OpenOptions::new()
+                        .create(true)
+                        .append(true)
+                        .open(&fallback)
+                        .map_err(|e| DbError(format!("no writable store: {e}")))?;
+                    fallback
+                };
+                let db = Db::Local(usable);
                 db.migrate().await?;
                 Ok(db)
             }
@@ -436,6 +456,28 @@ mod tests {
             reply_via: "WhatsApp".into(),
             body: "Need a landing page".into(),
             source: "/quote".into(),
+        }
+    }
+
+    #[tokio::test]
+    async fn connect_falls_back_to_temp_when_the_path_is_unwritable() {
+        // /dev/null is a file, so anything "under" it fails to open.
+        let cfg = DbConfig {
+            turso_url: None,
+            turso_token: None,
+            dev_path: "/dev/null/quotes.jsonl".to_string(),
+        };
+        match Db::connect(&cfg).await.expect("connect") {
+            Db::Local(path) => {
+                assert!(
+                    path.starts_with(std::env::temp_dir()),
+                    "expected the /tmp fallback, got {path:?}"
+                );
+            }
+            other => match other {
+                Db::Local(_) => panic!("expected the /tmp fallback, got the configured path"),
+                Db::Remote(_) => panic!("expected local mode, got remote"),
+            },
         }
     }
 

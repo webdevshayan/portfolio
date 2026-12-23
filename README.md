@@ -29,8 +29,13 @@ The serverless bundle is the binary alone.
 Copy `.env.example` to `.env` for local development:
 
 - **Production** — `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` (libSQL over HTTP).
-- **Development** — neither set: an embedded SQLite file at `DEV_DATABASE_PATH`
-  (default `data/dev.db`) is created and migrated automatically.
+  Both must be set as Vercel project environment variables for quote
+  submissions to persist durably; the Hrana-over-HTTP client accepts
+  `libsql://` URLs and translates them to `https://` automatically.
+- **Development** — neither set: an append-only JSONL store at
+  `DEV_DATABASE_PATH` (default `data/dev.db`) is created automatically. On
+  serverless filesystems without Turso credentials the store falls back to
+  `/tmp/portfolio-quotes.jsonl`, which survives only the instance lifetime.
 
 ## Run locally
 
