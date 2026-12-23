@@ -19,7 +19,7 @@ async fn the_blog_index_renders(app: Application) {
 
 #[laravel::test]
 async fn a_blog_post_renders(app: Application) {
-    app.get("/blog/laravel-rust-monolith-compiler")
+    app.get("/blog/web-development-services-2026")
         .await
         .assert_ok()
         .assert_see("Shayan Ali");

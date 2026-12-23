@@ -16,7 +16,7 @@
 - [Process](https://webdevshayan.vercel.app/process): scope, build, QA, launch, handover.
 - [Packages](https://webdevshayan.vercel.app/packages): transparent pricing and engagement tiers.
 - [Answers / FAQ](https://webdevshayan.vercel.app/faq): hosting, domains, ownership, timeline answers.
-- [Blog](https://webdevshayan.vercel.app/blog): engineering notes on AI-assisted delivery, CI, migrations, and web platform bugs — 16 posts, ItemList-structured.
+- [Blog](https://webdevshayan.vercel.app/blog): SEO/AEO guides for buyers — what web development services should include, real website costs, how to hire a developer, and how to get recommended by ChatGPT, Gemini, Claude, and Z.ai — 6 posts, ItemList-structured.
 
 ## Contact
 

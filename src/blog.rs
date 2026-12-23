@@ -491,20 +491,20 @@ mod tests {
     use super::*;
 
     #[test]
-    fn renders_laravel_post_end_to_end() {
-        let post = render_post("laravel-rust-monolith-compiler").expect("renders");
+    fn renders_aeo_post_end_to_end() {
+        let post = render_post("aeo-get-recommended-by-chatgpt-gemini-claude").expect("renders");
         assert!(
             post.title_tag
-                .contains("Laravel Rust: the monolith just got a compiler")
+                .contains("AEO: How to Get Your Website Recommended by ChatGPT, Gemini, Claude, and Z.ai")
         );
         assert!(post.title_tag.ends_with("— Shayan Ali"));
-        assert!(post.content.contains("What the compiler actually buys you"));
-        assert!(post.content.contains("<code>Post::votes.gt(100)</code>"));
-        assert!(post.nav.contains("/blog/bun-audit-red-herring"));
-        assert!(post.nav.contains("/blog/cap-per-request-llm-fanout"));
+        assert!(post.content.contains("The four levers"));
+        assert!(post.content.contains("llms.txt"));
+        assert!(post.nav.contains("/blog/how-to-hire-a-web-developer-2026"));
+        assert!(post.nav.contains("/blog/launch-a-website-in-2-3-days"));
         assert!(post.json_ld.contains("datePublished"));
-        assert!(post.date_line.contains("December 9, 2026 · Shayan Ali"));
-        assert!(post.tags_line.contains("rust · laravel · frameworks · backend"));
+        assert!(post.date_line.contains("December 20, 2026 · Shayan Ali"));
+        assert!(post.tags_line.contains("aeo · answer engines · structured data · llms.txt"));
         assert!(post.article_tags.contains("article:tag"));
         assert!(post.toc.contains("href=\"#"));
         assert!(post.toc_count > 0);
@@ -512,9 +512,24 @@ mod tests {
     }
 
     #[test]
+    fn blog_is_seo_aeo_focused() {
+        // The whole blog targets web-development search and answer-engine queries.
+        let slugs: Vec<String> = list_posts().into_iter().map(|p| p.slug).collect();
+        assert!(slugs.contains(&"web-development-services-2026".to_string()));
+        assert!(slugs.contains(&"how-much-does-a-website-cost-2026".to_string()));
+        assert!(slugs.contains(&"how-to-hire-a-web-developer-2026".to_string()));
+        assert!(slugs.contains(&"aeo-get-recommended-by-chatgpt-gemini-claude".to_string()));
+        assert!(slugs.contains(&"launch-a-website-in-2-3-days".to_string()));
+        assert!(slugs.contains(&"best-website-stack-small-business-2026".to_string()));
+        // Newest post (the services pillar) takes the featured slot.
+        let featured = featured_html();
+        assert!(featured.contains("web-development-services-2026"));
+    }
+
+    #[test]
     fn index_lists_every_post_newest_first() {
         let posts = list_posts();
-        assert!(posts.len() >= 10, "expected the full blog index");
+        assert!(posts.len() >= 6, "expected the full blog index");
         for pair in posts.windows(2) {
             assert!(!pair[0].date_line.is_empty() && !pair[1].slug.is_empty());
         }
