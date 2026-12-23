@@ -1,6 +1,6 @@
 use laravel::prelude::*;
 
-use crate::http::handlers::{assets, health, posts};
+use crate::http::handlers::{assets, health, pages, posts};
 
 /// Pages, the blog, and the application's own files, registered without a
 /// middleware group: every route here is public, stateless, and read-only.
@@ -8,14 +8,16 @@ use crate::http::handlers::{assets, health, posts};
 /// Views live under the embedded `site` namespace (see `src/app.rs`), so the
 /// deployed binary carries its own templates and reads nothing from disk.
 pub fn routes(route: &mut Router) {
-    // Marketing pages: static views, registered directly on the route.
-    route.view("/", "site::pages.home");
-    route.view("/work", "site::pages.work");
-    route.view("/capabilities", "site::pages.capabilities");
-    route.view("/packages", "site::pages.packages");
-    route.view("/process", "site::pages.process");
-    route.view("/faq", "site::pages.faq");
-    route.view("/quote", "site::pages.quote");
+    // Marketing pages: handlers render the same embedded views, and read the
+    // visitor's `theme` cookie, so the server paints the saved theme before
+    // any JavaScript runs.
+    route.get("/", pages::home);
+    route.get("/work", pages::work);
+    route.get("/capabilities", pages::capabilities);
+    route.get("/packages", pages::packages);
+    route.get("/process", pages::process);
+    route.get("/faq", pages::faq);
+    route.get("/quote", pages::quote);
 
     // Blog index: the shell is a static view, the featured card and the post
     // grid come from the handler.
