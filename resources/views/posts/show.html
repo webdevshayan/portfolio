@@ -439,7 +439,7 @@ body, .font-body, .font-title, .font-label {
   }
 
   .footer-wordmark {
-    font-size: clamp(2rem, 16vw, 2.75rem) !important;
+    font-size: clamp(2.75rem, 17.5vw, 4.25rem) !important;
   }
 }
 
@@ -1160,14 +1160,14 @@ html.dark section[class*="bg-dark-primary"] h2 {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -32%;
-  height: 132%;
+  bottom: 0;
+  height: 155%;
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(65% 58% at 16% 100%, rgba(0, 148, 122, 0.46) 0%, transparent 72%),
-    radial-gradient(65% 58% at 84% 100%, rgba(28, 166, 77, 0.42) 0%, transparent 72%),
-    linear-gradient(0deg, #0B7A3E 0%, #074D28 20%, rgba(5, 56, 29, 0.80) 42%, rgba(11, 13, 12, 0) 74%);
+    radial-gradient(75% 62% at 16% 100%, rgba(0, 148, 122, 0.5) 0%, transparent 74%),
+    radial-gradient(75% 62% at 84% 100%, rgba(28, 166, 77, 0.46) 0%, transparent 74%),
+    linear-gradient(0deg, #0B7A3E 0%, #074D28 22%, rgba(5, 56, 29, 0.85) 48%, rgba(11, 13, 12, 0) 82%);
   animation: footerGradientRise 5.5s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
@@ -1200,7 +1200,7 @@ html.dark section[class*="bg-dark-primary"] h2 {
   line-height: 1.06;
   margin-bottom: 0;
   padding-top: 1.5rem;
-  padding-bottom: 0.22em;
+  padding-bottom: clamp(1.5rem, 4vw, 2.75rem);
 }
 
 .footer-wordmark {
@@ -1211,7 +1211,7 @@ html.dark section[class*="bg-dark-primary"] h2 {
   font-family: "Wix Madefor Display", sans-serif;
   font-weight: 800;
   letter-spacing: -0.045em;
-  font-size: clamp(3.5rem, 16.5vw, 13rem);
+  font-size: clamp(3.5rem, 17.5vw, 15rem);
   line-height: 1.06;
   white-space: nowrap;
 }
