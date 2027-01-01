@@ -60,3 +60,15 @@ Push to `main`. GitHub Actions builds with Vercel's Rust runtime and deploys
 a prebuilt production bundle; `vercel.json` carries environment defaults,
 security headers, and the `/posts` → `/blog` redirects. The Vercel build
 cross-compiles with `cargo zigbuild`, which the workflow installs first.
+
+## Author
+
+Shayan Ali (webdevshayan@gmail.com)
+
+## Live
+
+https://webdevshayan.vercel.app
+
+## License
+
+MIT
