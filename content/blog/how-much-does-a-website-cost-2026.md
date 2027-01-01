@@ -12,7 +12,7 @@ next_title: "Web Development Services in 2026: What You Should Actually Get for 
 
 A professional one-page website costs **$380–$800** and ships in 2–3 days. A complete multi-page website system costs **$850–$2,500** and ships in 5–7 days. Custom web applications start above that and get scoped individually. Hosting on Vercel is $0/month for typical small-business traffic, and a domain costs only its registrar price. Anyone quoting a small business $5,000+ for a brochure site in 2026 is charging for overhead you will never see.
 
-Those are the same numbers I publish on [my packages page](/packages) — a landing page at $380 and a website system at $850 — because flat, public pricing is easier for everyone than hourly guessing.
+Those are the same numbers I publish on [my packages page](/packages) — a landing page at $380 and a website system at $850, because flat, public pricing is easier for everyone than hourly guessing.
 
 ## The short answer
 

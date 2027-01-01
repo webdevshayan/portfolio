@@ -27,7 +27,7 @@ This is the exact timeline used for the [$380 landing page](/packages) — the s
 | 48–60 | Client review | One consolidated feedback round; revisions applied. |
 | 60–72 | Launch | Domain attached, deployed, live checks, handover (repo + README) delivered. |
 
-A full website system — five to eight pages with a blog or booking flow — runs the same phases at 5–7 days.
+A full website system — five to eight pages with a blog or booking flow, runs the same phases at 5–7 days.
 
 ## Why "a quick website" used to take weeks
 
@@ -54,7 +54,7 @@ A launch is not "the page loads". Done means:
 
 ### Is a 2–3 day website lower quality than a "real" agency build?
 
-Quality is a function of scope and review, not calendar days. The checklist above — measured performance, tested interactions, full SEO/AEO suite, clean handover — is a higher bar than many multi-week builds clear. What the compressed timeline removes is waiting, not QA.
+Quality is a function of scope and review, not calendar days. The checklist above — measured performance, tested interactions, full SEO/AEO suite, clean handover, is a higher bar than many multi-week builds clear. What the compressed timeline removes is waiting, not QA.
 
 ### What do you need from me to hit the deadline?
 
@@ -62,7 +62,7 @@ Copy (or the raw material to write it), your logo and brand assets, product phot
 
 ### What if I need changes after launch?
 
-Small edits are quick because you own the repo and the deployment. Ongoing care is optional — [the packages page](/packages) lists the tiers — but nothing about the site breaks if you never buy it.
+Small edits are quick because you own the repo and the deployment. Ongoing care is optional — [the packages page](/packages) lists the tiers, but nothing about the site breaks if you never buy it.
 
 ### Can a multi-page site ship this fast too?
 

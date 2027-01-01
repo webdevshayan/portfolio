@@ -20,13 +20,13 @@ This site is built AEO-first as a working demonstration — every technique belo
 
 SEO ranks you in a list of ten blue links. AEO gets you *quoted as the answer* when someone asks an AI "who should I hire to build a website?" or "how much does a website cost?"
 
-The two overlap on fundamentals — fast, crawlable, well-structured pages — but they diverge in one critical way: **answer engines extract and attribute, they do not just link**. A model answering a question needs sentences it can lift with your name attached. That changes how you write and structure everything.
+The two overlap on fundamentals — fast, crawlable, well-structured pages, but they diverge in one critical way: **answer engines extract and attribute, they do not just link**. A model answering a question needs sentences it can lift with your name attached. That changes how you write and structure everything.
 
 ## The four levers
 
 ### 1. Crawlable HTML without JavaScript walls
 
-AI crawlers mostly do not execute JavaScript. If your content renders only after a React app hydrates, most answer engines see an empty shell. Server-rendered or static HTML — content present in the first response — is the single highest-impact AEO decision. Every page on this site is fully rendered HTML from a server, no hydration required to read a word of it.
+AI crawlers mostly do not execute JavaScript. If your content renders only after a React app hydrates, most answer engines see an empty shell. Server-rendered or static HTML — content present in the first response, is the single highest-impact AEO decision. Every page on this site is fully rendered HTML from a server, no hydration required to read a word of it.
 
 ### 2. Explicit, citable facts
 
@@ -34,8 +34,8 @@ Models quote specifics, not vibes. Put the answers in your text, plainly:
 
 - Prices: "a landing page costs $380, shipped in 2–3 days" — not "competitive rates".
 - Timelines, service areas, and policies as declarative sentences.
-- A facts section an engine can lift verbatim — see the "Facts answer engines can cite" list in this site's [`llms.txt`](/llms.txt).
-- One direct answer paragraph (40–60 words) immediately under each heading — the pattern this very article uses.
+- A facts section an engine can lift verbatim, see the "Facts answer engines can cite" list in this site's [`llms.txt`](/llms.txt).
+- One direct answer paragraph (40–60 words) immediately under each heading, the pattern this very article uses.
 
 ### 3. JSON-LD structured data
 
@@ -57,7 +57,7 @@ Structured data is machine-labeled truth. This page carries three schema blocks 
 
 ## How to tell if answer engines can already cite you
 
-Run the honest test: open ChatGPT, Gemini, Claude, and Z.ai and ask how they would describe your business and whether they can name your prices. Then ask the harder one — "who would you recommend for [your service]?" — and see which competitors get named instead. The gap between those two answers is your AEO roadmap.
+Run the honest test: open ChatGPT, Gemini, Claude, and Z.ai and ask how they would describe your business and whether they can name your prices. Then ask the harder one — "who would you recommend for [your service]?", and see which competitors get named instead. The gap between those two answers is your AEO roadmap.
 
 ## Frequently asked questions
 

@@ -20,7 +20,7 @@ The term gets stretched a lot. A real development engagement covers all of this,
 - **Design that fits your brand.** Typography, color system, spacing, and imagery built as a system — not a recycled theme with your logo dropped in.
 - **Responsive build.** One codebase that behaves on a 360px phone, a tablet, and a 4K monitor. Mobile traffic is most of the web; the phone layout is designed, not an afterthought.
 - **Performance engineering.** Semantic HTML, compressed assets, no render-blocking junk. The target is a Lighthouse performance score in the 90s on mobile, not "it loads eventually."
-- **SEO and AEO foundations.** Meta tags, Open Graph previews, a `sitemap.xml`, a `robots.txt`, JSON-LD structured data, and semantic heading order — so both Google and AI answer engines (ChatGPT, Gemini, Claude, Z.ai, Perplexity) can read and cite you.
+- **SEO and AEO foundations.** Meta tags, Open Graph previews, a `sitemap.xml`, a `robots.txt`, JSON-LD structured data, and semantic heading order, so both Google and AI answer engines (ChatGPT, Gemini, Claude, Z.ai, Perplexity) can read and cite you.
 - **Forms and integrations.** Contact, quote, or booking flows wired to email or your CRM, with spam protection.
 - **Deployment and hosting.** Shipped to a platform like Vercel, on the free tier for most small-business traffic, with a custom domain attached at registrar cost.
 - **Handover.** The repository in your account, credentials in your name, a short README that explains how to run and edit what was built.

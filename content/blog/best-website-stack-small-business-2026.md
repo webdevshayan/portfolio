@@ -29,7 +29,7 @@ The decision is less about fashion and more about matching complexity to need. H
 
 ## When a static site wins
 
-If the content is known at build time — landing pages, service pages, portfolios, local business sites, content hubs — static HTML is unbeatable. The server hands the visitor exactly one fast response; there is nothing to boot, hydrate, or query.
+If the content is known at build time — landing pages, service pages, portfolios, local business sites, content hubs, static HTML is unbeatable. The server hands the visitor exactly one fast response; there is nothing to boot, hydrate, or query.
 
 This portfolio's public pages are evidence: fully server-rendered HTML, semantic headings, JSON-LD, dark mode, and mobile-first layouts shipping from a free Vercel tier. AOE/SEO is [part of the build](/blog/aeo-get-recommended-by-chatgpt-gemini-claude), not a plugin bolted on after.
 
@@ -57,7 +57,7 @@ Static, then Next.js, then Laravel — though all three are cheap compared to ma
 
 ### Can I migrate my current site to one of these?
 
-Usually yes, and the first step is an audit of what is worth preserving — URLs, content, rankings — so the move does not burn SEO equity. [Send the domain](/quote) and you will get a same-day assessment of what a migration touches.
+Usually yes, and the first step is an audit of what is worth preserving — URLs, content, rankings, so the move does not burn SEO equity. [Send the domain](/quote) and you will get a same-day assessment of what a migration touches.
 
 ### Does the stack affect my Google and AI-engine visibility?
 

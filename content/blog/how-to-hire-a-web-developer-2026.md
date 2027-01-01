@@ -19,13 +19,13 @@ The right web developer answers these 12 questions in plain sentences without do
 2. **Who registers and owns the domain?** It should be registered in your name at registrar cost — not leased back to you monthly.
 3. **What will hosting cost me in year one, two, five?** Modern static/server-rendered builds are $0/month on Vercel until real scale. Legacy managed hosting is $15–$40/month forever.
 4. **How do you measure performance, and what number do you commit to?** You want a target (Lighthouse mobile performance in the 90s, fast Core Web Vitals) and a habit of measuring. Vague answers mean no measurement.
-5. **Is SEO and AEO included at build time?** Meta tags, sitemap, JSON-LD structured data, semantic HTML — built in, not sold back later. This determines whether Google *and* AI answer engines can cite you.
+5. **Is SEO and AEO included at build time?** Meta tags, sitemap, JSON-LD structured data, semantic HTML, built in, not sold back later. This determines whether Google *and* AI answer engines can cite you.
 6. **What exactly is in the handover?** Repository, deployment setup, README, credentials in your name. "I'll send you the files" is not a handover.
-7. **Who writes the copy?** Copy is the hardest part to fake. If they are writing it, ask who and how; if you are writing it, say so now — it changes scope.
+7. **Who writes the copy?** Copy is the hardest part to fake. If they are writing it, ask who and how; if you are writing it, say so now, it changes scope.
 8. **What happens after launch?** You should be able to walk away and keep everything, or keep the developer on for optional care. Dependency-by-design is a red flag.
 9. **What is the revision policy?** How many rounds are included, and what happens when scope grows. It should be written down, not improvised.
-10. **Where is my money going — fixed price or hours?** Fixed scope with a published price protects you from estimate drift. Hourly billing without a cap is drift with a meter.
-11. **If you use AI tools, who reviews the output?** AI-assisted delivery is legitimate and fast — when a human reviews, tests, and owns every merged line. Ask to see the review step, not just the speed claim.
+10. **Where is my money going, fixed price or hours?** Fixed scope with a published price protects you from estimate drift. Hourly billing without a cap is drift with a meter.
+11. **If you use AI tools, who reviews the output?** AI-assisted delivery is legitimate and fast, when a human reviews, tests, and owns every merged line. Ask to see the review step, not just the speed claim.
 12. **Can you show me one live site and its Lighthouse run?** A working site plus a real measurement ends the conversation faster than any portfolio PDF.
 
 ## Red flags in a proposal
