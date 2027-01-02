@@ -2033,6 +2033,16 @@ pre.code-wrap,
 
 
 
+
+/* Top gradient removed - flat hero background */
+body .hero-atmosphere {
+  background-image: none !important;
+}
+
+html.dark body .hero-atmosphere,
+html:has(#theme-toggle-cb:checked) body .hero-atmosphere {
+  background-image: none !important;
+}
 </style>
   <style type="text/tailwindcss">
     @layer base {
