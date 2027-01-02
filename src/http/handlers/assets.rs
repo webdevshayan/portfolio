@@ -19,6 +19,7 @@ const FILES: &[(&str, &str)] = &[
     ("og-light.jpg", "image/jpeg"),
     ("og-dark.jpg", "image/jpeg"),
     ("assets/shayan.jpg", "image/jpeg"),
+    ("app.css", "text/css; charset=utf-8"),
     ("robots.txt", "text/plain; charset=utf-8"),
     ("sitemap.xml", "application/xml"),
     ("llms.txt", "text/plain; charset=utf-8"),
@@ -67,6 +68,11 @@ pub async fn og_dark() -> laravel::Result<Response> {
 
 pub async fn shayan() -> laravel::Result<Response> {
     serve("assets/shayan.jpg").await
+}
+
+/// The compiled Tailwind stylesheet, built from tailwind.config.js + input.css.
+pub async fn app_css() -> laravel::Result<Response> {
+    serve("app.css").await
 }
 
 pub async fn robots_txt() -> laravel::Result<Response> {

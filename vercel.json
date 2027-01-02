@@ -23,6 +23,7 @@
     { "source": "/logo.png", "destination": "/api/index?route=/logo.png" },
     { "source": "/og-light.jpg", "destination": "/api/index?route=/og-light.jpg" },
     { "source": "/og-dark.jpg", "destination": "/api/index?route=/og-dark.jpg" },
+    { "source": "/app.css", "destination": "/api/index?route=/app.css" },
     { "source": "/robots.txt", "destination": "/api/index?route=/robots.txt" },
     { "source": "/sitemap.xml", "destination": "/api/index?route=/sitemap.xml" },
     { "source": "/llms.txt", "destination": "/api/index?route=/llms.txt" },
