@@ -524,9 +524,15 @@ mod tests {
         assert!(slugs.contains(&"aeo-get-recommended-by-chatgpt-gemini-claude".to_string()));
         assert!(slugs.contains(&"launch-a-website-in-2-3-days".to_string()));
         assert!(slugs.contains(&"best-website-stack-small-business-2026".to_string()));
-        // Newest post (the services pillar) takes the featured slot.
+        // Featured card carries the newest post, whatever it is: the blog
+        // also runs engineering write-ups from the product fleet now.
+        let newest = list_posts()
+            .first()
+            .expect("at least one post")
+            .slug
+            .clone();
         let featured = featured_html();
-        assert!(featured.contains("web-development-services-2026"));
+        assert!(featured.contains(&newest));
     }
 
     #[test]
