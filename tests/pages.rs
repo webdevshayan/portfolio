@@ -42,6 +42,7 @@ async fn public_files_are_served_by_the_application(app: Application) {
         "/apple-touch-icon.png",
         "/og-light.jpg",
         "/og-dark.jpg",
+        "/app.css",
         "/robots.txt",
         "/sitemap.xml",
         "/llms.txt",

@@ -26,16 +26,17 @@ pub fn routes(route: &mut Router) {
     // Blog posts: markdown from content/blog, rendered into the shared shell.
     route.get("/blog/{slug}", posts::show);
 
-    // The application's own files - favicon, OG images, robots.txt,
-    // sitemap.xml, llms.txt, the Google verification file, and the photo -
-    // served from the binary, so no request is ever answered by a static
-    // file server. The allowlist lives in the handler.
+    // The application's own files - favicon, OG images, the compiled
+    // stylesheet, robots.txt, sitemap.xml, llms.txt, the Google verification
+    // file, and the photo - served from the binary, so no request is ever
+    // answered by a static file server. The allowlist lives in the handler.
     route.get("/favicon.png", assets::favicon);
     route.get("/apple-touch-icon.png", assets::apple_touch_icon);
     route.get("/logo.png", assets::logo);
     route.get("/og-light.jpg", assets::og_light);
     route.get("/og-dark.jpg", assets::og_dark);
     route.get("/assets/shayan.jpg", assets::shayan);
+    route.get("/app.css", assets::app_css);
     route.get("/robots.txt", assets::robots_txt);
     route.get("/sitemap.xml", assets::sitemap_xml);
     route.get("/llms.txt", assets::llms_txt);
