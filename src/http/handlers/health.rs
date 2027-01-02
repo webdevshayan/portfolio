@@ -43,7 +43,19 @@ mod tests {
 
     #[tokio::test]
     async fn local_database_pings() {
-        let conn = db::Db::connect(&config::DbConfig::from_env()).await.expect("connect");
+        // The local JSONL store, explicitly opted in (QUOTE_LOCAL_FILE=1 in
+        // the environment): a plain from_env() build without Turso
+        // credentials now fails closed by design.
+        let cfg = config::DbConfig {
+            turso_url: None,
+            turso_token: None,
+            dev_path: std::env::temp_dir()
+                .join(format!("pf-health-{}.jsonl", std::process::id()))
+                .to_string_lossy()
+                .to_string(),
+            local_file: true,
+        };
+        let conn = db::Db::connect(&cfg).await.expect("connect");
         assert!(conn.ping().await.is_ok(), "ping should succeed");
     }
 }

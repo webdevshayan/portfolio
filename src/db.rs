@@ -22,6 +22,11 @@ body TEXT NOT NULL DEFAULT '', \
 source TEXT NOT NULL DEFAULT '', \
 created_at TEXT NOT NULL DEFAULT (datetime('now')))";
 
+/// Fail-closed error when no quote store is configured: neither Turso
+/// credentials nor the explicit QUOTE_LOCAL_FILE=1 opt-in.
+pub const NO_STORE_CONFIGURED: &str =
+    "no quote store configured: set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN, or opt in to the local JSONL store with QUOTE_LOCAL_FILE=1";
+
 /// Any database failure, as a plain message.
 #[derive(Debug)]
 pub struct DbError(pub String);
@@ -91,11 +96,17 @@ impl Db {
                 db.migrate().await?;
                 Ok(db)
             }
-            // Development (or an environment without Turso credentials):
-            // append-only JSONL file. Serverless filesystems expose a
-            // read-only image, so when the configured path cannot be opened
-            // the store falls back to /tmp - submissions are accepted there
-            // for the instance's lifetime instead of erroring the form.
+            // An environment without Turso credentials has no durable store:
+            // a serverless filesystem is read-only, so submissions would land
+            // in /tmp and vanish with the instance. Fail closed - the quote
+            // form answers with its error redirect and nothing is persisted -
+            // unless QUOTE_LOCAL_FILE=1 explicitly opts in to the local file
+            // store (the documented development workflow).
+            _ if !cfg.local_file => Err(DbError(NO_STORE_CONFIGURED.into())),
+            // Explicit opt-in (QUOTE_LOCAL_FILE=1): append-only JSONL file.
+            // Serverless filesystems expose a read-only image, so when the
+            // configured path cannot be opened the store falls back to /tmp -
+            // submissions live there for the instance's lifetime.
             _ => {
                 let path = PathBuf::from(&cfg.dev_path);
                 if let Some(parent) = path.parent() {
@@ -460,12 +471,28 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn connect_fails_closed_without_the_local_store_opt_in() {
+        let path = std::env::temp_dir().join(format!("pf-fail-closed-{}.jsonl", std::process::id()));
+        let _ = std::fs::remove_file(&path);
+        let cfg = DbConfig {
+            turso_url: None,
+            turso_token: None,
+            dev_path: path.to_string_lossy().to_string(),
+            local_file: false,
+        };
+        let err = Db::connect(&cfg).await.expect_err("no Turso credentials and no opt-in must fail");
+        assert!(err.0.contains("QUOTE_LOCAL_FILE"), "err: {err}");
+        assert!(!path.exists(), "no store file may be created");
+    }
+
+    #[tokio::test]
     async fn connect_falls_back_to_temp_when_the_path_is_unwritable() {
         // /dev/null is a file, so anything "under" it fails to open.
         let cfg = DbConfig {
             turso_url: None,
             turso_token: None,
             dev_path: "/dev/null/quotes.jsonl".to_string(),
+            local_file: true,
         };
         match Db::connect(&cfg).await.expect("connect") {
             Db::Local(path) => {

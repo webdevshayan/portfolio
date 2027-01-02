@@ -31,11 +31,15 @@ Copy `.env.example` to `.env` for local development:
 - **Production** — `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` (libSQL over HTTP).
   Both must be set as Vercel project environment variables for quote
   submissions to persist durably; the Hrana-over-HTTP client accepts
-  `libsql://` URLs and translates them to `https://` automatically.
-- **Development** — neither set: an append-only JSONL store at
-  `DEV_DATABASE_PATH` (default `data/dev.db`) is created automatically. On
-  serverless filesystems without Turso credentials the store falls back to
-  `/tmp/portfolio-quotes.jsonl`, which survives only the instance lifetime.
+  `libsql://` URLs and translates them to `https://` automatically. Without
+  them, quote submissions fail closed: the form answers with its error
+  redirect and nothing is stored.
+- **Development** — neither set, plus `QUOTE_LOCAL_FILE=1` to explicitly opt
+  in: an append-only JSONL store at `DEV_DATABASE_PATH` (default
+  `data/dev.db`). When that path is not writable — e.g. on a serverless
+  filesystem — the store falls back to `/tmp/portfolio-quotes.jsonl`, which
+  survives only the instance lifetime. Without the `QUOTE_LOCAL_FILE=1`
+  opt-in there is no store and submissions fail closed.
 
 ## Run locally
 

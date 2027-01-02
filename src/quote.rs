@@ -96,7 +96,29 @@ mod tests {
             turso_url: None,
             turso_token: None,
             dev_path: path.to_string_lossy().to_string(),
+            // Tests of the local JSONL workflow run with the opt-in enabled,
+            // matching QUOTE_LOCAL_FILE=1 in the environment.
+            local_file: true,
         }
+    }
+
+    #[tokio::test]
+    async fn submission_fails_closed_when_no_store_is_configured() {
+        // Production context: no Turso credentials and no QUOTE_LOCAL_FILE=1.
+        let db = std::env::temp_dir().join(format!("pf-quote-closed-{}.jsonl", std::process::id()));
+        let _ = std::fs::remove_file(&db);
+        let c = DbConfig {
+            turso_url: None,
+            turso_token: None,
+            dev_path: db.to_string_lossy().to_string(),
+            local_file: false,
+        };
+        let body = b"name=Hamza+Tariq&contact=hamza%40example.com&subject=Scope%3A%20Business%20Landing%20Page%20%28%24380%29&reply_via=WhatsApp&body=Need+a+landing+page";
+        let (status, loc) = process(body, Some("https://webdevshayan.vercel.app/quote"), &c).await;
+        assert_eq!(status, 303);
+        assert!(loc.starts_with("/quote?error=1#quote-form"), "loc: {loc}");
+        assert!(!db.exists(), "nothing may be persisted");
+        let _ = std::fs::remove_file(&db);
     }
 
     #[tokio::test]
