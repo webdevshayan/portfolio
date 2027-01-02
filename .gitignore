@@ -21,3 +21,12 @@ upload/
 download/
 scripts/
 tmp/
+
+# secrets & local state — fleet standard (audit 2027-01-02)
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+id_rsa*
+.aws/
