@@ -526,11 +526,7 @@ mod tests {
         assert!(slugs.contains(&"best-website-stack-small-business-2026".to_string()));
         // Featured card carries the newest post, whatever it is: the blog
         // also runs engineering write-ups from the product fleet now.
-        let newest = list_posts()
-            .first()
-            .expect("at least one post")
-            .slug
-            .clone();
+        let newest = list_posts().first().expect("at least one post").slug.clone();
         let featured = featured_html();
         assert!(featured.contains(&newest));
     }
