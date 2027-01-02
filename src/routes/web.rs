@@ -45,5 +45,9 @@ pub fn routes(route: &mut Router) {
     // application and its database are reachable, 500 otherwise.
     route.get("/up", health::handle);
 
+    // Plain /health alias of /up for uptime checkers that expect the
+    // conventional path: same handler, same answer.
+    route.get("/health", health::handle);
+
     route.fallback(async || laravel::abort(404));
 }

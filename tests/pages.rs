@@ -36,6 +36,15 @@ async fn the_health_endpoint_answers(app: Application) {
 }
 
 #[laravel::test]
+async fn the_plain_health_route_answers_the_status_json(app: Application) {
+    app.get("/health")
+        .await
+        .assert_ok()
+        .assert_see("status")
+        .assert_see("ok");
+}
+
+#[laravel::test]
 async fn public_files_are_served_by_the_application(app: Application) {
     for path in [
         "/favicon.png",
