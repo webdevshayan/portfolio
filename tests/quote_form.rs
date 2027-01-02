@@ -1,9 +1,12 @@
 use laravel::testing::prelude::*;
 
-/// The full quote-form contract, over real HTTP against the router: a valid
-/// submission persists into the dev JSONL store and 303-redirects back
+/// The full quote-form contract, over real HTTP against the router, with the
+/// local JSONL store explicitly opted in (QUOTE_LOCAL_FILE=1): a valid
+/// submission persists into the dev store and 303-redirects back
 /// with `submitted=1`; a forged subject is rejected with `error=1` and
-/// nothing is stored.
+/// nothing is stored. (Without the opt-in the store fails closed and every
+/// submission redirects with `error=1` - covered by
+/// `quote::tests::submission_fails_closed_when_no_store_is_configured`.)
 #[laravel::test]
 async fn the_quote_form_persists_and_redirects(app: Application) {
     let db = std::env::temp_dir().join(format!("pf-quote-test-{}.jsonl", std::process::id()));
@@ -11,6 +14,7 @@ async fn the_quote_form_persists_and_redirects(app: Application) {
     // Safe: async tests run on a current-thread runtime, so nothing reads
     // the environment concurrently while it is updated.
     unsafe { std::env::set_var("DEV_DATABASE_PATH", &db) };
+    unsafe { std::env::set_var("QUOTE_LOCAL_FILE", "1") };
 
     let ok = app
         .post("/api/quote")
