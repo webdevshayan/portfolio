@@ -479,9 +479,10 @@ mod tests {
             dev_path: path.to_string_lossy().to_string(),
             local_file: false,
         };
-        let err = Db::connect(&cfg)
-            .await
-            .expect_err("no Turso credentials and no opt-in must fail");
+        let err = match Db::connect(&cfg).await {
+            Ok(_) => panic!("connecting without a configured store must fail"),
+            Err(err) => err,
+        };
         assert!(err.0.contains("QUOTE_LOCAL_FILE"), "err: {err}");
         assert!(!path.exists(), "no store file may be created");
     }
