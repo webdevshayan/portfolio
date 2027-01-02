@@ -24,8 +24,7 @@ created_at TEXT NOT NULL DEFAULT (datetime('now')))";
 
 /// Fail-closed error when no quote store is configured: neither Turso
 /// credentials nor the explicit QUOTE_LOCAL_FILE=1 opt-in.
-pub const NO_STORE_CONFIGURED: &str =
-    "no quote store configured: set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN, or opt in to the local JSONL store with QUOTE_LOCAL_FILE=1";
+pub const NO_STORE_CONFIGURED: &str = "no quote store configured: set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN, or opt in to the local JSONL store with QUOTE_LOCAL_FILE=1";
 
 /// Any database failure, as a plain message.
 #[derive(Debug)]
@@ -480,7 +479,9 @@ mod tests {
             dev_path: path.to_string_lossy().to_string(),
             local_file: false,
         };
-        let err = Db::connect(&cfg).await.expect_err("no Turso credentials and no opt-in must fail");
+        let err = Db::connect(&cfg)
+            .await
+            .expect_err("no Turso credentials and no opt-in must fail");
         assert!(err.0.contains("QUOTE_LOCAL_FILE"), "err: {err}");
         assert!(!path.exists(), "no store file may be created");
     }
