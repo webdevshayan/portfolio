@@ -1,0 +1,14 @@
+{
+ "date": "2027-01-02",
+ "tool": "lighthouse@11 (Chrome for Testing 141.0.7390.54, emulated Moto G, slow 4G)",
+ "url": "https://webdevshayan.vercel.app",
+ "performance": 96,
+ "accessibility": 95,
+ "best-practices": 100,
+ "seo": 100,
+ "lcp": "2.3\u00a0s",
+ "fcp": "2.1\u00a0s",
+ "tbt": "0\u00a0ms",
+ "cls": "0.001",
+ "context": "measured after PR #71 (compiled Tailwind CSS replaced the Play CDN); prior run same tooling on the CDN build: performance 82, LCP 3.8s"
+}
