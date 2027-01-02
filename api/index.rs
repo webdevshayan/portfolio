@@ -58,8 +58,9 @@ fn original_uri(method: &str, route: &str, query: &HashMap<String, String>) -> S
             Some(slug) => format!("/blog/{slug}"),
             None => "/blog".to_string(),
         },
-        // Health check, Laravel convention.
+        // Health checks: the Laravel convention and its plain /health alias.
         (_, "up") => "/up".to_string(),
+        (_, "health") => "/health".to_string(),
         // Rewrites that already carry a path (the embedded public files)
         // pass through unchanged.
         (_, path) if path.starts_with('/') => path.to_string(),
@@ -161,6 +162,7 @@ mod tests {
         assert_eq!(original_uri("GET", "quote", &q(&[])), "/quote");
         assert_eq!(original_uri("GET", "blog", &q(&[])), "/blog");
         assert_eq!(original_uri("GET", "up", &q(&[])), "/up");
+        assert_eq!(original_uri("GET", "health", &q(&[])), "/health");
     }
 
     #[test]

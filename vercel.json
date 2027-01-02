@@ -18,6 +18,7 @@
     { "source": "/blog/:slug", "destination": "/api/index?route=post&slug=:slug" },
     { "source": "/api/quote", "destination": "/api/index?route=quote" },
     { "source": "/up", "destination": "/api/index?route=up" },
+    { "source": "/health", "destination": "/api/index?route=health" },
     { "source": "/favicon.png", "destination": "/api/index?route=/favicon.png" },
     { "source": "/apple-touch-icon.png", "destination": "/api/index?route=/apple-touch-icon.png" },
     { "source": "/logo.png", "destination": "/api/index?route=/logo.png" },
